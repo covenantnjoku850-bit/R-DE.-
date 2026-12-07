@@ -3,1893 +3,1532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RîDE</title>
+  <meta name="theme-color" content="#0b141a" />
+  <title>RîDE — Messaging & Calls</title>
   <style>
     :root {
-      --bg: #000000;
+      --bg: #0b141a;
       --surface: #111b21;
-      --surface-2: #1f2c34;
-      --border: #222e35;
+      --surface-2: #202c33;
+      --border: #2a3942;
       --text: #e9edef;
       --muted: #8696a0;
-      --green: #00a884;
-      --green-bright: #25d366;
-      --green-dark: #005c4b;
-      --white-btn: #f0f2f5;
-      --thread-bg: #0b141a;
-      --in-bubble: #1f2c34;
-      --out-bubble: #005c4b;
+      --accent: #00a884;
+      --accent-dark: #008069;
+      --danger: #ef4444;
+      --bubble-out: #005c4b;
+      --bubble-in: #202c33;
+      --radius: 14px;
     }
 
-    body.light-mode {
-      --bg: #f6f8f7;
+    body.light {
+      --bg: #efeae2;
       --surface: #ffffff;
-      --surface-2: #eef2f0;
-      --border: #dce3df;
+      --surface-2: #f0f2f5;
+      --border: #d1d7db;
       --text: #111b21;
       --muted: #54656f;
-      --green: #008069;
-      --green-bright: #00a884;
-      --green-dark: #d9fdd3;
-      --white-btn: #111b21;
-      --thread-bg: #efeae2;
-      --in-bubble: #ffffff;
-      --out-bubble: #d9fdd3;
+      --accent: #008069;
+      --accent-dark: #006653;
+      --danger: #dc2626;
+      --bubble-out: #d9fdd3;
+      --bubble-in: #ffffff;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%;
-      background: var(--bg); color: var(--text);
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
     }
-    .app-shell { position: relative; width: 100%; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--bg); overflow: hidden; }
-    .screen { position: absolute; inset: 0; display: none; flex-direction: column; background: var(--bg); overflow-y: auto; }
-    .screen.active { display: flex; }
 
-    .ri-emblem {
-      width: 84px; height: 84px; border-radius: 24px;
-      background: radial-gradient(circle at 30% 25%, #25d366 0%, #00a884 58%, #046c56 100%);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 12px 32px rgba(0, 168, 132, 0.35);
-      border: 1.5px solid rgba(255, 255, 255, 0.22); position: relative;
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      position: relative;
     }
-    .ri-mark-text { font-size: 40px; font-weight: 900; letter-spacing: -1.5px; color: #ffffff; line-height: 1; user-select: none; }
-    .ri-mark-small { width: 42px; height: 42px; border-radius: 13px; font-size: 20px; }
 
-    #splash-screen { justify-content: space-between; align-items: center; padding: 64px 24px 36px; background: #000000; color: #ffffff; cursor: pointer; }
-    .splash-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
-    .splash-name { font-size: 28px; font-weight: 800; letter-spacing: 0.6px; }
-    .splash-footer { text-align: center; color: #8696a0; font-size: 13px; line-height: 1.4; }
-    .splash-footer strong { display: block; color: #d1d7db; font-size: 15px; margin-top: 2px; }
+    header.topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
-    #welcome-screen { justify-content: space-between; padding: 44px 24px 32px; text-align: center; }
-    .welcome-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .welcome-graphic { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 28px; }
-    .badge-bubble { width: 46px; height: 46px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); color: var(--green-bright); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
-    .welcome-title { font-size: 26px; font-weight: 700; line-height: 1.25; margin: 0 0 14px; }
-    .welcome-desc { font-size: 15px; line-height: 1.48; color: var(--muted); margin: 0 0 18px; max-width: 340px; }
-    .welcome-note, .welcome-policy { font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 340px; margin: 0; }
-    .welcome-note a, .welcome-policy a { color: #53bdeb; text-decoration: none; }
-    .welcome-bottom { display: flex; flex-direction: column; gap: 18px; align-items: center; }
-    .primary-pill-btn { width: 100%; padding: 14px 20px; border-radius: 999px; border: none; background: var(--white-btn); color: var(--bg); font-size: 15px; font-weight: 700; cursor: pointer; }
-    .primary-pill-btn.muted-btn { background: var(--surface-2); color: var(--muted); }
-    .primary-pill-btn.ready-btn { background: var(--green); color: #ffffff; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
 
-    #username-screen { padding: 16px 20px 28px; justify-content: space-between; }
-    .top-icon-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .circle-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    .phone-heading { text-align: center; font-size: 22px; font-weight: 700; margin: 0 0 10px; }
-    .phone-sub { text-align: center; font-size: 14px; line-height: 1.45; color: var(--muted); margin: 0 0 24px; }
-    .username-field-wrap { border-bottom: 1.5px solid var(--green); padding: 10px 6px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .at-prefix { font-size: 20px; font-weight: 800; color: var(--green-bright); }
-    .username-field-wrap input { flex: 1; background: transparent; border: none; color: var(--text); font-size: 18px; font-weight: 600; outline: none; }
-    .username-hint { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.45; margin-bottom: 12px; }
-    .username-status { font-size: 13px; text-align: center; min-height: 18px; font-weight: 600; }
-    .username-status.err { color: #f87171; }
-    .username-status.ok { color: var(--green-bright); }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
 
-    #chats-screen, .tab-screen { padding-bottom: 84px; }
-    .chats-header { padding: 14px 16px 8px; display: flex; justify-content: space-between; align-items: center; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .green-plus-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--green-bright); color: #000000; font-size: 24px; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .chats-big-title { font-size: 32px; font-weight: 800; padding: 2px 16px 6px; margin: 0; letter-spacing: -0.4px; }
-    .me-handle-bar { padding: 0 16px 10px; font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
-    .me-handle-pill { color: var(--green-bright); font-weight: 700; }
-    .search-wrap { padding: 0 16px 12px; }
-    .search-box { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 11px 16px; color: var(--text); font-size: 15px; outline: none; }
-    .filter-pills { display: flex; gap: 8px; padding: 0 16px 10px; overflow-x: auto; scrollbar-width: none; }
-    .filter-pills::-webkit-scrollbar { display: none; }
-    .pill-btn { flex: 0 0 auto; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .pill-btn.active { background: rgba(0, 168, 132, 0.18); color: var(--green-bright); border-color: rgba(0, 168, 132, 0.4); }
-    .archived-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; color: var(--muted); font-size: 15px; font-weight: 600; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.03); }
-    .archived-row.active-arch { color: var(--green-bright); background: rgba(0, 168, 132, 0.08); }
-    .archived-left { display: flex; align-items: center; gap: 14px; }
-    .chat-list { display: flex; flex-direction: column; }
-    .chat-item { display: flex; align-items: center; gap: 13px; padding: 11px 16px; cursor: pointer; }
-    .chat-item:active { background: var(--surface); }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
 
-    .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: var(--text); flex-shrink: 0; overflow: hidden; }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .avatar.ring { box-shadow: 0 0 0 2.5px var(--green-bright); }
-    .avatar.group-av { border-radius: 16px; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
 
-    .chat-body { flex: 1; min-width: 0; }
-    .chat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 3px; }
-    .chat-name { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chat-time { font-size: 12px; color: var(--muted); flex-shrink: 0; }
-    .chat-time.unread { color: var(--green-bright); font-weight: 700; }
-    .chat-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .chat-preview { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .unread-badge { background: var(--green-bright); color: #000000; font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; flex-shrink: 0; }
+    .dot.live {
+      background: #22c55e;
+    }
 
-    .ai-fab { position: fixed; right: 18px; bottom: 84px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 16px; padding: 11px 16px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); cursor: pointer; z-index: 20; }
+    .main-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      background: var(--bg);
+    }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: 68px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 25; }
-    .nav-item { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer; position: relative; }
-    .nav-item.active { color: var(--text); }
-    .nav-icon-wrap { position: relative; font-size: 18px; line-height: 1; }
-    .nav-pill-badge { position: absolute; top: -5px; right: -11px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 999px; }
-    .nav-pill-badge.green { background: var(--green-bright); color: #000000; border: none; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
 
-    /* Thread Screen */
-    #thread-screen { background: var(--thread-bg); }
-    .thread-header { background: var(--surface); padding: 10px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); position: relative; }
-    .back-link-btn { background: transparent; border: none; color: var(--text); font-size: 20px; padding: 4px 6px; cursor: pointer; }
-    .thread-meta { flex: 1; min-width: 0; }
-    .thread-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .thread-sub { font-size: 12px; color: var(--muted); }
-    .call-action-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .thread-menu { position: absolute; right: 12px; top: 56px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 6px; display: none; flex-direction: column; gap: 2px; min-width: 170px; box-shadow: 0 12px 28px rgba(0,0,0,0.45); z-index: 40; }
-    .thread-menu.open { display: flex; }
-    .thread-menu button { background: transparent; border: none; color: var(--text); text-align: left; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .thread-menu button:active { background: var(--surface-2); }
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-    .messages-box { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .bubble { max-width: 80%; padding: 8px 11px; border-radius: 10px; font-size: 14px; line-height: 1.35; word-break: break-word; }
-    .bubble.in { align-self: flex-start; background: var(--in-bubble); border-top-left-radius: 2px; }
-    .bubble.out { align-self: flex-end; background: var(--out-bubble); border-top-right-radius: 2px; }
-    .bubble-sender { font-size: 11px; font-weight: 700; color: var(--green-bright); margin-bottom: 3px; }
-    .bubble img.chat-img { display: block; max-width: 100%; max-height: 240px; border-radius: 8px; margin-bottom: 6px; cursor: pointer; object-fit: cover; }
-    .bubble-time { font-size: 10px; color: var(--muted); text-align: right; margin-top: 3px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
-    .tick-seen { color: #38bdf8; font-weight: 700; }
-    .tick-online { color: var(--green-bright); font-weight: 700; }
-    .tick-offline { color: var(--muted); font-weight: 700; }
+    input, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.96rem;
+      outline: none;
+    }
 
-    .thread-composer { background: var(--surface); padding: 8px 10px; display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border); }
-    .thread-composer input[type="text"] { flex: 1; background: var(--surface-2); border: none; border-radius: 22px; padding: 11px 14px; color: var(--text); font-size: 14px; outline: none; }
-    .send-circle { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--green); color: #ffffff; font-size: 16px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
 
-    /* Secondary Tabs & Cards */
-    .tab-section { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
-    .card-title { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
-    .card-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .btn-sm-green { margin-top: 10px; padding: 10px 14px; border-radius: 12px; border: none; background: var(--green-bright); color: #000000; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
-    .btn-sm-sec { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; }
-    .btn-sm-danger { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(239, 68, 68, 0.12); color: #f87171; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
-    .status-strip { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 8px; }
-    .status-chip-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; flex-shrink: 0; cursor: pointer; }
-    .status-chip-item span { font-size: 11px; color: var(--muted); max-width: 66px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .profile-row { display: flex; align-items: center; gap: 14px; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--surface-2);
+      color: var(--text);
+    }
 
-    /* Call Overlay */
-    #call-overlay { position: fixed; inset: 0; background: #07100d; color: #ffffff; z-index: 75; display: none; flex-direction: column; justify-content: space-between; padding: 36px 24px 42px; }
-    #call-overlay.open { display: flex; }
-    .call-top-info { text-align: center; margin-top: 16px; }
-    .call-peer-name { font-size: 26px; font-weight: 800; margin: 14px 0 6px; }
-    .call-status-text { font-size: 14px; color: #9ab3a8; }
-    .call-videos { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 420px; width: 100%; margin: 16px auto; }
-    .call-videos video { width: 100%; max-height: 210px; border-radius: 14px; background: #111b21; object-fit: cover; display: none; }
-    .call-controls { display: flex; justify-content: center; gap: 18px; }
-    .call-ctrl-btn { width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 20px; cursor: pointer; color: #ffffff; background: #1e2d28; display: flex; align-items: center; justify-content: center; }
-    .call-ctrl-btn.accept { background: #25d366; color: #000000; font-weight: 800; }
-    .call-ctrl-btn.end { background: #ef4444; }
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
 
-    /* Modal & Lightbox */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .modal-title { font-size: 18px; font-weight: 700; margin: 0; }
-    .modal-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.4; }
-    .modal-input-wrap { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
-    .modal-input-wrap input { flex: 1; background: transparent; border: none; color: var(--text); font-size: 15px; outline: none; font-family: inherit; }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .btn-green { background: var(--green-bright); color: #000000; border: none; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    button.primary:hover {
+      background: var(--accent-dark);
+    }
 
-    #image-lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 80; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
-    #image-lightbox.open { display: flex; }
-    #image-lightbox img { max-width: 100%; max-height: 82dvh; border-radius: 12px; object-fit: contain; }
-    #close-lightbox-btn { position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #334155; background: #1e293b; color: #ffffff; font-size: 20px; cursor: pointer; }
+    button.danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
 
-    .sync-dot { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); z-index: 50; display: none; pointer-events: none; }
-    .sync-dot.on { display: block; color: var(--green-bright); }
-    .sync-dot.off { display: block; color: #f59e0b; }
+    button.icon-btn {
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar.lg {
+      width: 78px;
+      height: 78px;
+      font-size: 1.5rem;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .chat-item-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .chat-preview {
+      color: var(--muted);
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    nav.bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    nav.bottom-nav button {
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 6px;
+      font-size: 0.85rem;
+      border-bottom: 3px solid transparent;
+    }
+
+    nav.bottom-nav button.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .thread-panel {
+      position: fixed;
+      inset: 0;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      z-index: 30;
+    }
+
+    .thread-panel.open {
+      display: flex;
+    }
+
+    .messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bubble {
+      max-width: 80%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.35;
+      word-wrap: break-word;
+    }
+
+    .bubble.out {
+      align-self: flex-end;
+      background: var(--bubble-out);
+    }
+
+    .bubble.in {
+      align-self: flex-start;
+      background: var(--bubble-in);
+      border: 1px solid var(--border);
+    }
+
+    .bubble img.msg-photo {
+      max-width: 100%;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .bubble-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .status-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .call-overlay {
+      position: fixed;
+      inset: 0;
+      background: #070d11;
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .call-overlay.open {
+      display: flex;
+    }
+
+    .media-stage {
+      position: relative;
+      flex: 1;
+      margin: 14px 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #111b21;
+      border: 1px solid #2a3942;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video#remoteVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    video#localVideo {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 105px;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #00a884;
+      background: #000;
+    }
+
+    .call-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hidden-input {
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <div id="sync-dot" class="sync-dot"></div>
-  <div class="app-shell">
+  <div class="app" id="appShell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-badge">→ Rî</span>
+        <span>RîDE</span>
+      </div>
+      <div class="sync-pill" id="syncPill">
+        <span class="dot" id="syncDot"></span>
+        <span id="syncText">connecting</span>
+      </div>
+    </header>
 
-    <!-- Splash -->
-    <section id="splash-screen" class="screen active" title="Tap to continue">
-      <div class="splash-center">
-        <div class="ri-emblem"><span class="ri-mark-text">Rî</span></div>
-        <div class="splash-name">RîDE</div>
-      </div>
-      <div class="splash-footer"><span>from</span><strong>RîDE</strong></div>
-    </section>
+    <main class="main-view" id="mainView"></main>
 
-    <!-- Welcome -->
-    <section id="welcome-screen" class="screen">
-      <div class="welcome-hero">
-        <div class="welcome-graphic">
-          <div class="badge-bubble">💬</div>
-          <div class="ri-emblem ri-mark-small"><span class="ri-mark-text">Rî</span></div>
-          <div class="badge-bubble">⚡</div>
-        </div>
-        <h1 class="welcome-title">Welcome to RîDE</h1>
-        <p class="welcome-desc">Pick your @username, send photos, make calls, and read saved messages even when data is off.</p>
-        <p class="welcome-note">Your @username stays permanently signed in on this device until you explicitly log out. <a href="#learn-more" id="learn-more-link">Learn more</a></p>
-      </div>
-      <div class="welcome-bottom">
-        <p class="welcome-policy">Read our <a href="#privacy" id="privacy-link">Privacy Policy</a> and <a href="#terms" id="terms-link">Terms of Service</a>.</p>
-        <button type="button" id="agree-btn" class="primary-pill-btn">Agree and continue</button>
-      </div>
-    </section>
-
-    <!-- Username Setup -->
-    <section id="username-screen" class="screen">
-      <div>
-        <div class="top-icon-bar">
-          <button type="button" id="back-to-welcome" class="circle-btn" aria-label="Back">‹</button>
-          <div style="width:40px;"></div>
-        </div>
-        <h2 class="phone-heading">Choose your username</h2>
-        <p class="phone-sub">RîDE uses @username only — once set, it stays saved permanently until you log out.</p>
-        <div class="username-field-wrap">
-          <span class="at-prefix">@</span>
-          <input type="text" id="username-input" placeholder="your_username" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" />
-        </div>
-        <p class="username-hint">3–24 characters using letters, numbers, or underscores (e.g., <strong>lamba1</strong>).</p>
-        <div id="username-status" class="username-status"></div>
-      </div>
-      <button type="button" id="save-username-btn" class="primary-pill-btn muted-btn">Continue to RîDE</button>
-    </section>
-
-    <!-- Chats Screen -->
-    <section id="chats-screen" class="screen">
-      <div class="chats-header">
-        <button type="button" id="chats-more-btn" class="circle-btn" aria-label="Theme">🌓</button>
-        <div class="header-actions">
-          <button type="button" id="chats-profile-btn" class="circle-btn" aria-label="Profile">👤</button>
-          <button type="button" id="new-chat-btn" class="green-plus-btn" aria-label="Add by Username">+</button>
-        </div>
-      </div>
-      <h1 class="chats-big-title">Chats</h1>
-      <div class="me-handle-bar">
-        <span>Signed in as <strong id="my-username-display" class="me-handle-pill">@user</strong></span>
-        <span id="my-online-label">Online</span>
-      </div>
-      <div class="search-wrap">
-        <input type="search" id="chat-search" class="search-box" placeholder="Search name or @username..." />
-      </div>
-      <div class="filter-pills" id="filter-pills">
-        <button type="button" class="pill-btn active" data-filter="all">All</button>
-        <button type="button" class="pill-btn" data-filter="unread">Unread</button>
-        <button type="button" class="pill-btn" data-filter="favorites">Favorites</button>
-        <button type="button" class="pill-btn" data-filter="groups">Groups</button>
-      </div>
-      <div class="archived-row" id="archived-toggle">
-        <div class="archived-left"><span>📥</span><span id="archived-label">Archived</span></div>
-        <span id="archived-count">0</span>
-      </div>
-      <div id="chat-list" class="chat-list"></div>
-      <button type="button" id="ai-assistant-btn" class="ai-fab">✦ Add @Username</button>
-    </section>
-
-    <!-- Updates Screen -->
-    <section id="updates-screen" class="screen tab-screen">
-      <h1 class="chats-big-title" style="padding-top:16px;">Updates</h1>
-      <div class="tab-section">
-        <div class="status-strip" id="status-strip"></div>
-        <div class="card">
-          <p class="card-title">Post a Status Update</p>
-          <p class="card-desc">Share a quick note with people on RîDE.</p>
-          <button type="button" id="post-status-btn" class="btn-sm-green">+ New Status</button>
-        </div>
-        <div id="status-feed"></div>
-      </div>
-    </section>
-
-    <!-- Calls Screen -->
-    <section id="calls-screen" class="screen tab-screen">
-      <h1 class="chats-big-title" style="padding-top:16px;">Calls</h1>
-      <div class="tab-section">
-        <div class="card">
-          <p class="card-title">Start a @username Call</p>
-          <p class="card-desc">Call someone in your chats by voice or video.</p>
-          <button type="button" id="quick-voice-call-btn" class="btn-sm-green">📞 Voice Call</button>
-          <button type="button" id="quick-video-call-btn" class="btn-sm-sec">🎥 Video Call</button>
-        </div>
-        <div id="call-logs-list"></div>
-      </div>
-    </section>
-
-    <!-- Communities Screen -->
-    <section id="communities-screen" class="screen tab-screen">
-      <h1 class="chats-big-title" style="padding-top:16px;">Communities</h1>
-      <div class="tab-section">
-        <div class="card">
-          <p class="card-title">Create a Group</p>
-          <p class="card-desc">Create a shared group room that anyone on RîDE can join.</p>
-          <button type="button" id="create-group-btn" class="btn-sm-green">+ New Group</button>
-        </div>
-        <div id="groups-list"></div>
-      </div>
-    </section>
-
-    <!-- You / Settings Screen -->
-    <section id="you-screen" class="screen tab-screen">
-      <h1 class="chats-big-title" style="padding-top:16px;">You</h1>
-      <div class="tab-section">
-        <div class="card">
-          <div class="profile-row">
-            <div class="avatar" id="you-avatar">R</div>
-            <div>
-              <p class="card-title" id="you-username-title">@user</p>
-              <p class="card-desc">Locked Session · Stays active until you log out</p>
-            </div>
-          </div>
-          <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" />
-          <button type="button" id="change-photo-btn" class="btn-sm-green">Add / Change Picture</button>
-          <button type="button" id="change-username-btn" class="btn-sm-sec">Change @Username</button>
-          <button type="button" id="logout-btn" class="btn-sm-danger">Log Out</button>
-        </div>
-
-        <div class="card">
-          <p class="card-title">Appearance & Storage</p>
-          <p class="card-desc" id="theme-status-desc">Current theme: Dark Mode</p>
-          <button type="button" id="toggle-theme-btn" class="btn-sm-sec">Switch to Light Mode</button>
-          <button type="button" id="flush-queue-btn" class="btn-sm-sec">Sync Pending Offline Messages</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Shared Bottom Navigation -->
-    <nav id="main-bottom-nav" class="bottom-nav" aria-label="Primary Navigation" style="display:none;">
-      <button type="button" class="nav-item" data-tab="updates"><div class="nav-icon-wrap">◎</div><span>Updates</span></button>
-      <button type="button" class="nav-item" data-tab="calls"><div class="nav-icon-wrap">📞<span class="nav-pill-badge" id="nav-calls-badge">0</span></div><span>Calls</span></button>
-      <button type="button" class="nav-item" data-tab="communities"><div class="nav-icon-wrap">👥</div><span>Communities</span></button>
-      <button type="button" class="nav-item active" data-tab="chats"><div class="nav-icon-wrap">💬<span class="nav-pill-badge green" id="nav-unread-badge">0</span></div><span>Chats</span></button>
-      <button type="button" class="nav-item" data-tab="you"><div class="nav-icon-wrap">👤</div><span>You</span></button>
+    <nav class="bottom-nav" id="bottomNav" style="display:none;">
+      <button type="button" id="tabChats" class="active" onclick="switchTab('chats')">Chats</button>
+      <button type="button" id="tabUpdates" onclick="switchTab('updates')">Updates</button>
+      <button type="button" id="tabYou" onclick="switchTab('you')">You</button>
     </nav>
+  </div>
 
-    <!-- Chat Thread Screen -->
-    <section id="thread-screen" class="screen">
-      <div class="thread-header">
-        <button type="button" id="back-to-chats" class="back-link-btn" aria-label="Back to chats">←</button>
-        <div id="thread-avatar" class="avatar" style="width:38px;height:38px;font-size:16px;">R</div>
-        <div class="thread-meta">
-          <div id="thread-name" class="thread-title">Chat</div>
-          <div id="thread-sub" class="thread-sub">@username</div>
-        </div>
-        <button type="button" id="thread-video-btn" class="call-action-btn" aria-label="Video Call">🎥</button>
-        <button type="button" id="thread-voice-btn" class="call-action-btn" aria-label="Voice Call">📞</button>
-        <button type="button" id="thread-menu-btn" class="call-action-btn" aria-label="Chat Options">⋮</button>
-        <div id="thread-menu" class="thread-menu">
-          <button type="button" id="menu-fav-btn">★ Favorite Chat</button>
-          <button type="button" id="menu-archive-btn">📥 Archive Chat</button>
-          <button type="button" id="menu-clear-btn" style="color:#f87171;">🗑️ Clear Messages</button>
+  <!-- 1-on-1 Chat Thread Drawer -->
+  <section class="thread-panel" id="threadPanel">
+    <header class="topbar">
+      <div class="row" style="min-width:0;">
+        <button type="button" class="icon-btn" onclick="closeThread()">←</button>
+        <div class="avatar" id="threadAvatar">?</div>
+        <div style="min-width:0;">
+          <div class="chat-name" id="threadTitle">@user</div>
+          <div class="muted" id="threadSubtitle">Tap call to start</div>
         </div>
       </div>
-      <div id="messages-box" class="messages-box"></div>
-      <form id="thread-form" class="thread-composer">
-        <input type="file" id="chat-photo-input" accept="image/*" style="display:none;" />
-        <button type="button" id="attach-photo-btn" class="circle-btn" style="width:36px;height:36px;font-size:16px;" aria-label="Send Picture">📷</button>
-        <input type="text" id="thread-input" placeholder="Message" autocomplete="off" />
-        <button type="submit" class="send-circle" aria-label="Send">➤</button>
-      </form>
-    </section>
-
-  </div>
-
-  <!-- Call Screen Overlay -->
-  <div id="call-overlay">
-    <div class="call-top-info">
-      <div class="avatar" id="call-avatar" style="width:76px;height:76px;margin:0 auto;font-size:28px;">U</div>
-      <div class="call-peer-name" id="call-peer-title">@user</div>
-      <div class="call-status-text" id="call-status-label">Calling...</div>
-      <div class="call-videos">
-        <video id="remote-video" autoplay playsinline></video>
-        <video id="local-video" autoplay playsinline muted></video>
+      <div class="row">
+        <button type="button" class="icon-btn" title="Voice Call" onclick="initiateCall('audio')">📞</button>
+        <button type="button" class="icon-btn" title="Video Call" onclick="initiateCall('video')">📹</button>
       </div>
+    </header>
+
+    <div class="messages-area" id="messagesArea"></div>
+
+    <div class="composer">
+      <button type="button" class="icon-btn" onclick="document.getElementById('chatPhotoInput').click()">📷</button>
+      <input type="file" id="chatPhotoInput" class="hidden-input" accept="image/*" onchange="handleChatPhotoSelected(event)" />
+      <input type="text" id="messageInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()" />
+      <button type="button" class="primary" onclick="sendMessage()">Send</button>
     </div>
-    <div class="call-controls">
-      <button type="button" id="accept-call-btn" class="call-ctrl-btn accept" style="display:none;" aria-label="Accept Call">📞</button>
-      <button type="button" id="mute-call-btn" class="call-ctrl-btn" aria-label="Mute">🎙️</button>
-      <button type="button" id="flip-cam-btn" class="call-ctrl-btn" style="display:none;" aria-label="Flip Camera">🔄</button>
-      <button type="button" id="hangup-call-btn" class="call-ctrl-btn end" aria-label="End Call">✕</button>
-    </div>
-  </div>
+  </section>
 
-  <!-- Image Lightbox -->
-  <div id="image-lightbox">
-    <button type="button" id="close-lightbox-btn" aria-label="Close Image">✕</button>
-    <img id="lightbox-img" src="" alt="Full Preview" />
-  </div>
-
-  <!-- Generic Modal -->
-  <div id="add-user-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <h3 id="modal-title" class="modal-title">Add by @username</h3>
-      <p id="modal-desc" class="modal-desc">Enter the person's RîDE username to start chatting.</p>
-      <div class="modal-input-wrap" id="modal-input-box">
-        <span class="at-prefix" id="modal-prefix" style="font-size:16px;">@</span>
-        <input type="text" id="target-username-input" placeholder="enter_username" autocapitalize="none" autocorrect="off" spellcheck="false" />
+  <!-- Status Viewer Modal -->
+  <div class="modal-overlay" id="statusModal" onclick="if(event.target===this) closeStatusModal()">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div class="row">
+          <div class="avatar" id="statusModalAvatar">?</div>
+          <div>
+            <div class="chat-name" id="statusModalAuthor">@user</div>
+            <div class="muted" id="statusModalTime"></div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeStatusModal()">✕</button>
       </div>
-      <div id="add-user-feedback" class="username-status"></div>
-      <div class="modal-actions">
-        <button type="button" id="cancel-add-user" class="btn-ghost">Cancel</button>
-        <button type="button" id="confirm-add-user" class="btn-green">Continue</button>
-      </div>
+      <img id="statusModalImg" src="" alt="Status photo" style="width:100%; max-height:340px; object-fit:contain; border-radius:10px; display:none; margin-bottom:10px; background:#000;" />
+      <p id="statusModalText" style="margin:0; font-size:1rem; line-height:1.4;"></p>
     </div>
   </div>
+
+  <!-- WebRTC Call Screen -->
+  <div class="call-overlay" id="callOverlay">
+    <div>
+      <div class="row-between">
+        <div>
+          <div style="font-size:1.15rem; font-weight:700;" id="callPeerName">@peer</div>
+          <div style="color:#94a3b8; font-size:0.9rem;" id="callStateLabel">Calling...</div>
+        </div>
+        <span id="callTypeBadge" style="background:#1e293b; padding:5px 10px; border-radius:999px; font-size:0.8rem;">VOICE</span>
+      </div>
+    </div>
+
+    <div class="media-stage">
+      <video id="remoteVideo" autoplay playsinline></video>
+      <video id="localVideo" autoplay muted playsinline></video>
+      <audio id="remoteAudio" autoplay playsinline></audio>
+    </div>
+
+    <div class="call-controls" id="callControls">
+      <button type="button" class="primary" id="acceptCallBtn" style="display:none;" onclick="acceptIncomingCall()">Answer</button>
+      <button type="button" id="muteBtn" onclick="toggleMute()">Mute</button>
+      <button type="button" id="camBtn" onclick="toggleCamera()">Camera</button>
+      <button type="button" class="danger" onclick="endCurrentCall()">End</button>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
+    // Replace with your new Firebase Realtime Database project configuration
     const firebaseConfig = {
-      apiKey: "AIzaSyDLd12CHVCaoOWb3EdRT1bJotXb6Y7-37Q",
-      authDomain: "efootball-world-cup.firebaseapp.com",
-      databaseURL: "https://efootball-world-cup-default-rtdb.firebaseio.com",
-      projectId: "efootball-world-cup",
-      storageBucket: "efootball-world-cup.firebasestorage.app",
-      messagingSenderId: "860479811036",
-      appId: "1:860479811036:web:a9b9d4ae9a0720bc63f319",
-      measurementId: "G-PMGKCLW2CY"
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
-    let db = null, ref = null, set = null, get = null, update = null, push = null, remove = null, onValue = null, onDisconnect = null;
+    const rtcConfig = {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" }
+      ]
+    };
 
-    // Permanent unversioned storage keys so code updates NEVER log the user out
-    const SESSION_KEY = "ride_session_permanent";
-    const CACHE_KEY = "ride_chats_cache_permanent";
-    const MSGS_CACHE_KEY = "ride_msgs_cache_permanent";
-    const PENDING_QUEUE_KEY = "ride_pending_queue_permanent";
-    const EXTRA_KEY = "ride_extra_permanent";
-    const COOKIE_NAME = "ride_perm_session";
+    // Permanent unversioned storage keys so code updates never clear login state
+    const STORAGE_KEYS = {
+      session: "ride_session_permanent",
+      theme: "ride_theme_permanent",
+      chatsCache: "ride_chats_cache_permanent"
+    };
 
-    // Cookie backup (10 years) in case iOS Safari clears localStorage
-    function writeSessionCookie(data) {
-      try {
-        const slim = JSON.stringify({
-          userId: data.userId || null,
-          username: data.username || null,
-          theme: data.theme || "dark"
-        });
-        const maxAge = 60 * 60 * 24 * 3650;
-        document.cookie = `${COOKIE_NAME}=${encodeURIComponent(slim)}; path=/; max-age=${maxAge}; SameSite=Lax`;
-      } catch (_) {}
+    const IDB_NAME = "ride_persistent_db";
+    const IDB_STORE = "kv_store";
+
+    let db = null;
+    let currentUser = null;
+    let activeTab = "chats";
+    let activePeer = null;
+    let statusesList = [];
+    let pendingStatusPhoto = "";
+    let pendingChatPhoto = "";
+    let isMuted = false;
+    let isCameraOff = false;
+
+    // WebRTC & call state
+    let peerConnection = null;
+    let localStream = null;
+    let activeCallId = null;
+    let activeCallPeer = null;
+    let incomingCallPayload = null;
+    let callSignalRef = null;
+    let isCallInitiator = false;
+
+    // Listeners map so we don't duplicate listeners
+    const profileWatchers = new Map();
+    let messagesRef = null;
+
+    function normalizeUsername(raw) {
+      return (raw || "").trim().toLowerCase().replace(/^@+/, "").replace(/[^a-z0-9_]/g, "");
     }
 
-    function readSessionCookie() {
-      try {
-        const match = document.cookie.split("; ").find((row) => row.startsWith(COOKIE_NAME + "="));
-        if (!match) return null;
-        return JSON.parse(decodeURIComponent(match.split("=")[1]));
-      } catch (_) {
-        return null;
-      }
+    function chatRoomId(u1, u2) {
+      return [normalizeUsername(u1), normalizeUsername(u2)].sort().join("__");
     }
 
-    function clearSessionCookie() {
-      document.cookie = `${COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str || "";
+      return div.innerHTML;
     }
 
-    // IndexedDB backup so session survives even aggressive browser cache clearing
-    function openSessionIDB() {
+    // Multi-layer persistence helpers (localStorage + cookie + IndexedDB)
+    function openIdb() {
       return new Promise((resolve) => {
-        if (!window.indexedDB) return resolve(null);
-        try {
-          const req = indexedDB.open("ride_persistent_vault", 1);
-          req.onupgradeneeded = () => {
-            if (!req.result.objectStoreNames.contains("auth")) {
-              req.result.createObjectStore("auth");
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        } catch (_) {
-          resolve(null);
-        }
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+            req.result.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
       });
     }
 
-    async function writeSessionIDB(data) {
-      const idb = await openSessionIDB();
+    async function writeIdb(key, value) {
+      const idb = await openIdb();
       if (!idb) return;
-      try {
-        const tx = idb.transaction("auth", "readwrite");
-        tx.objectStore("auth").put({ ...data }, "current");
-      } catch (_) {}
+      return new Promise((resolve) => {
+        const tx = idb.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(value, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
     }
 
-    async function readSessionIDB() {
-      const idb = await openSessionIDB();
+    async function readIdb(key) {
+      const idb = await openIdb();
       if (!idb) return null;
       return new Promise((resolve) => {
-        try {
-          const tx = idb.transaction("auth", "readonly");
-          const req = tx.objectStore("auth").get("current");
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        } catch (_) {
-          resolve(null);
-        }
+        const tx = idb.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
       });
     }
 
-    async function clearSessionIDB() {
-      const idb = await openSessionIDB();
-      if (!idb) return;
+    function setCookie(name, value) {
       try {
-        const tx = idb.transaction("auth", "readwrite");
-        tx.objectStore("auth").delete("current");
+        document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; path=/; max-age=315360000; SameSite=Lax`;
       } catch (_) {}
     }
 
-    // Request persistent browser storage so iOS/Android never auto-evicts RîDE data
-    if (navigator.storage && navigator.storage.persist) {
-      navigator.storage.persist().catch(() => {});
-    }
-
-    // Load & automatically migrate any older session keys (v3, v4, etc.)
-    function loadInitialSession() {
-      const candidates = [
-        SESSION_KEY,
-        "ride_session_v4",
-        "ride_session_v3",
-        "ride_session_v2",
-        "ride_session_v1"
-      ];
-      for (const k of candidates) {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(k) || "null");
-          if (parsed && parsed.userId && parsed.username) {
-            return parsed;
-          }
-        } catch (_) {}
-      }
-      const fromCookie = readSessionCookie();
-      if (fromCookie && fromCookie.userId && fromCookie.username) {
-        return {
-          userId: fromCookie.userId,
-          username: fromCookie.username,
-          photoData: null,
-          theme: fromCookie.theme || "dark"
-        };
-      }
-      return { userId: null, username: null, photoData: null, theme: "dark" };
-    }
-
-    function loadInitialArray(primaryKey, fallbacks) {
-      for (const k of [primaryKey, ...fallbacks]) {
-        try {
-          const val = JSON.parse(localStorage.getItem(k) || "null");
-          if (Array.isArray(val) && val.length) return val;
-        } catch (_) {}
-      }
-      return [];
-    }
-
-    function loadInitialObj(primaryKey, fallbacks) {
-      for (const k of [primaryKey, ...fallbacks]) {
-        try {
-          const val = JSON.parse(localStorage.getItem(k) || "null");
-          if (val && typeof val === "object" && Object.keys(val).length) return val;
-        } catch (_) {}
-      }
-      return {};
-    }
-
-    let session = loadInitialSession();
-    let chats = loadInitialArray(CACHE_KEY, ["ride_chats_cache_v4", "ride_chats_cache_v3"]);
-    let msgsCache = loadInitialObj(MSGS_CACHE_KEY, ["ride_msgs_cache_v4", "ride_msgs_cache_v3"]);
-    let pendingQueue = loadInitialArray(PENDING_QUEUE_KEY, ["ride_pending_queue_v4", "ride_pending_queue_v3"]);
-    let extraState = JSON.parse(localStorage.getItem(EXTRA_KEY) || localStorage.getItem("ride_extra_v4") || "null") || {
-      statuses: [{ id: "st_1", author: "@rîde", text: "Welcome to RîDE ✨", time: "Now" }],
-      calls: []
-    };
-
-    let activeFilter = "all";
-    let showArchivedOnly = false;
-    let activeTab = "chats";
-    let activeChatId = null;
-    let unsubUserChats = null;
-    let unsubActiveMessages = null;
-    let unsubPeerPresence = null;
-    let unsubIncomingCall = null;
-    let unsubStatuses = null;
-    let peerOnline = false;
-    let modalMode = "add_user";
-
-    // WebRTC Call State
-    let pc = null;
-    let localStream = null;
-    let isMuted = false;
-    let facingMode = "user";
-    let activeCallRoomId = null;
-    let activeCallPeerId = null;
-    let incomingCallPayload = null;
-    let callUnsubs = [];
-
-    function persistSessionLock() {
+    function getCookie(name) {
       try {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      } catch (_) {}
-      if (session.userId && session.username) {
-        writeSessionCookie(session);
-        writeSessionIDB(session);
-      } else {
-        clearSessionCookie();
-        clearSessionIDB();
-      }
-    }
-
-    function safeSaveData(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        // Free up old cached message threads if storage quota is full, NEVER touching session
-        if (key === MSGS_CACHE_KEY) {
-          const keys = Object.keys(msgsCache);
-          if (keys.length > 1) {
-            delete msgsCache[keys[0]];
-            try { localStorage.setItem(key, JSON.stringify(msgsCache)); } catch (_) {}
-          }
+        const parts = document.cookie.split("; ");
+        for (const p of parts) {
+          const idx = p.indexOf("=");
+          if (idx === -1) continue;
+          const k = decodeURIComponent(p.slice(0, idx));
+          if (k === name) return decodeURIComponent(p.slice(idx + 1));
         }
+      } catch (_) {}
+      return null;
+    }
+
+    function clearCookie(name) {
+      try {
+        document.cookie = `${encodeURIComponent(name)}=; path=/; max-age=0; SameSite=Lax`;
+      } catch (_) {}
+    }
+
+    async function savePersistentSession(sessionObj) {
+      const serialized = JSON.stringify(sessionObj);
+      try { localStorage.setItem(STORAGE_KEYS.session, serialized); } catch (_) {}
+      setCookie(STORAGE_KEYS.session, serialized);
+      await writeIdb(STORAGE_KEYS.session, sessionObj);
+      if (navigator.storage && navigator.storage.persist) {
+        try { await navigator.storage.persist(); } catch (_) {}
       }
     }
 
-    function persistAll() {
-      persistSessionLock();
-      safeSaveData(CACHE_KEY, chats);
-      safeSaveData(MSGS_CACHE_KEY, msgsCache);
-      safeSaveData(PENDING_QUEUE_KEY, pendingQueue);
-      safeSaveData(EXTRA_KEY, extraState);
-    }
+    async function loadPersistentSession() {
+      try {
+        const ls = localStorage.getItem(STORAGE_KEYS.session);
+        if (ls) return JSON.parse(ls);
+      } catch (_) {}
 
-    // Immediately lock current session across all 3 storage layers on boot
-    if (session.userId && session.username) {
-      persistSessionLock();
-    }
-
-    // Re-save session whenever app goes to background or closes on iPhone/Android
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && session.userId && session.username) {
-        persistSessionLock();
+      const ck = getCookie(STORAGE_KEYS.session);
+      if (ck) {
+        try {
+          const parsed = JSON.parse(ck);
+          try { localStorage.setItem(STORAGE_KEYS.session, ck); } catch (_) {}
+          return parsed;
+        } catch (_) {}
       }
-    });
-    window.addEventListener("pagehide", () => {
-      if (session.userId && session.username) persistSessionLock();
-    });
 
-    function applyTheme() {
-      const isLight = session.theme === "light";
-      document.body.classList.toggle("light-mode", isLight);
-      const desc = document.getElementById("theme-status-desc");
-      const btn = document.getElementById("toggle-theme-btn");
-      if (desc) desc.textContent = "Current theme: " + (isLight ? "Light Mode" : "Dark Mode");
-      if (btn) btn.textContent = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
+      const idbVal = await readIdb(STORAGE_KEYS.session);
+      if (idbVal) {
+        try { localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(idbVal)); } catch (_) {}
+        setCookie(STORAGE_KEYS.session, JSON.stringify(idbVal));
+        return idbVal;
+      }
+      return null;
     }
 
-    function cleanUsername(raw) {
-      return String(raw || "").trim().toLowerCase().replace(/^@+/, "").replace(/[^a-z0-9_]/g, "");
+    async function clearPersistentSession() {
+      try { localStorage.removeItem(STORAGE_KEYS.session); } catch (_) {}
+      clearCookie(STORAGE_KEYS.session);
+      const idb = await openIdb();
+      if (idb) {
+        const tx = idb.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(STORAGE_KEYS.session);
+      }
     }
 
-    function isValidUsername(u) {
-      return /^[a-z0-9_]{3,24}$/.test(u);
+    function applyTheme(theme) {
+      const mode = theme === "light" ? "light" : "dark";
+      document.body.classList.toggle("light", mode === "light");
+      try { localStorage.setItem(STORAGE_KEYS.theme, mode); } catch (_) {}
     }
 
-    function usernameToId(u) {
-      return "u_handle_" + cleanUsername(u);
-    }
-
-    function buildThreadId(idA, idB) {
-      return [idA, idB].sort().join("__");
-    }
-
-    function setSyncStatus(state) {
-      const dot = document.getElementById("sync-dot");
-      dot.className = "sync-dot " + state;
-      dot.textContent = state === "on" ? "● live sync" : "● offline (cached messages ready)";
-      const lbl = document.getElementById("my-online-label");
-      if (lbl) lbl.textContent = state === "on" ? "Online" : "Offline";
-    }
-
-    function compressImageFile(file, maxSize = 640, quality = 0.72) {
+    // Image compression helper for profile photos, chat photos, and statuses
+    function compressImageFile(file, maxWidth = 720, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
             const canvas = document.createElement("canvas");
-            let w = img.width, h = img.height;
-            if (w > h && w > maxSize) {
-              h = Math.round((h * maxSize) / w);
-              w = maxSize;
-            } else if (h >= w && h > maxSize) {
-              w = Math.round((w * maxSize) / h);
-              h = maxSize;
-            }
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = reject;
-          img.src = reader.result;
+          img.src = ev.target.result;
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    async function initFirebase() {
-      try {
-        const base = "https://www.gstatic.com/firebasejs/10.14.1/";
-        const appMod = await import(base + "firebase-app.js");
-        const dbMod = await import(base + "firebase-database.js");
-        const app = appMod.initializeApp(firebaseConfig);
-        db = dbMod.getDatabase(app);
-        ref = dbMod.ref;
-        set = dbMod.set;
-        get = dbMod.get;
-        update = dbMod.update;
-        push = dbMod.push;
-        remove = dbMod.remove;
-        onValue = dbMod.onValue;
-        onDisconnect = dbMod.onDisconnect;
-
-        setSyncStatus("on");
-        if (session.userId && session.username) {
-          await registerPresenceAndProfile();
-          await flushPendingQueue();
-          startUserChatsListener();
-          startIncomingCallListener();
-          startStatusesListener();
-        }
-      } catch (err) {
-        setSyncStatus("off");
-      }
+    function setSyncStatus(isLive, label) {
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      dot.classList.toggle("live", Boolean(isLive));
+      text.textContent = label;
     }
 
-    window.addEventListener("online", async () => {
-      if (db) {
-        setSyncStatus("on");
-        await registerPresenceAndProfile();
-        await flushPendingQueue();
+    function initFirebase() {
+      if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_FIREBASE_API_KEY") {
+        setSyncStatus(false, "config needed");
+        return false;
       }
-    });
-
-    window.addEventListener("offline", () => setSyncStatus("off"));
-
-    async function registerPresenceAndProfile() {
-      if (!db || !session.userId || !session.username) return;
-      const presRef = ref(db, `presence/${session.userId}`);
-      await set(presRef, { online: true, lastSeen: Date.now() });
-      if (onDisconnect) {
-        onDisconnect(presRef).set({ online: false, lastSeen: Date.now() }).catch(() => {});
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
       }
-      await set(ref(db, `users/${session.userId}/profile`), {
-        userId: session.userId,
-        username: session.username,
-        photoData: session.photoData || null,
-        updatedAt: Date.now()
+      db = firebase.database();
+      db.ref(".info/connected").on("value", (snap) => {
+        const connected = Boolean(snap.val());
+        setSyncStatus(connected, connected ? "live sync" : "offline");
       });
-      await set(ref(db, `usernames/${session.username}`), {
-        userId: session.userId,
-        username: session.username,
-        photoData: session.photoData || null
-      });
+      return true;
     }
 
-    // ---------- Screens & Navigation ----------
-    const screens = {
-      splash: document.getElementById("splash-screen"),
-      welcome: document.getElementById("welcome-screen"),
-      username: document.getElementById("username-screen"),
-      chats: document.getElementById("chats-screen"),
-      updates: document.getElementById("updates-screen"),
-      calls: document.getElementById("calls-screen"),
-      communities: document.getElementById("communities-screen"),
-      you: document.getElementById("you-screen"),
-      thread: document.getElementById("thread-screen")
-    };
+    // Real-time profile synchronization so other users always see updated profile pictures
+    function watchPeerProfile(username, userId) {
+      const cleanName = normalizeUsername(username);
+      if (!cleanName || !db) return;
 
-    const tabScreens = ["chats", "updates", "calls", "communities", "you"];
+      const watchKey = userId ? `uid:${userId}` : `uname:${cleanName}`;
+      if (profileWatchers.has(watchKey)) return;
 
-    function showScreen(name) {
-      Object.values(screens).forEach((el) => el.classList.remove("active"));
-      if (screens[name]) screens[name].classList.add("active");
-      const nav = document.getElementById("main-bottom-nav");
-      nav.style.display = tabScreens.includes(name) ? "grid" : "none";
-      if (tabScreens.includes(name)) {
-        activeTab = name;
-        document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.tab === name));
-      }
-    }
-
-    async function finishSplash() {
-      // If localStorage/cookie was empty, recover from IndexedDB vault before showing Welcome
-      if (!session.userId || !session.username) {
-        const idbSession = await readSessionIDB();
-        if (idbSession && idbSession.userId && idbSession.username) {
-          session = { ...session, ...idbSession };
-          persistSessionLock();
+      const applyPhotoToUI = (photoData) => {
+        if (!photoData) return;
+        if (currentUser && currentUser.contacts && currentUser.contacts[cleanName]) {
+          currentUser.contacts[cleanName].photoData = photoData;
+          savePersistentSession(currentUser);
         }
-      }
-
-      if (session.userId && session.username) {
-        updateProfileUI();
-        renderChats();
-        showScreen("chats");
-        if (db) {
-          registerPresenceAndProfile();
-          startUserChatsListener();
-          startIncomingCallListener();
-          startStatusesListener();
+        if (activePeer && normalizeUsername(activePeer.username) === cleanName) {
+          activePeer.photoData = photoData;
+          renderAvatarEl(document.getElementById("threadAvatar"), activePeer.photoData, activePeer.username);
         }
-      } else {
-        showScreen("welcome");
-      }
-    }
-
-    setTimeout(() => {
-      if (screens.splash.classList.contains("active")) finishSplash();
-    }, 850);
-
-    screens.splash.addEventListener("click", finishSplash);
-    document.getElementById("agree-btn").addEventListener("click", () => {
-      document.getElementById("username-input").value = session.username || "";
-      validateUsernameInput();
-      showScreen("username");
-    });
-    document.getElementById("back-to-welcome").addEventListener("click", () => showScreen("welcome"));
-
-    document.getElementById("learn-more-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      alert("Your @username stays permanently saved on this device across updates and restarts until you log out.");
-    });
-    document.getElementById("privacy-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      alert("RîDE uses your @username so friends can find and message you.");
-    });
-    document.getElementById("terms-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      alert("Use RîDE respectfully.");
-    });
-
-    // ---------- Username Setup & Permanent Lock ----------
-    const usernameInput = document.getElementById("username-input");
-    const usernameStatus = document.getElementById("username-status");
-    const saveUsernameBtn = document.getElementById("save-username-btn");
-
-    function validateUsernameInput() {
-      const u = cleanUsername(usernameInput.value);
-      if (usernameInput.value !== u) usernameInput.value = u;
-      const valid = isValidUsername(u);
-      saveUsernameBtn.classList.toggle("muted-btn", !valid);
-      saveUsernameBtn.classList.toggle("ready-btn", valid);
-      if (!u) {
-        usernameStatus.textContent = "";
-        usernameStatus.className = "username-status";
-      } else if (!valid) {
-        usernameStatus.textContent = "Use 3–24 letters, numbers, or underscores.";
-        usernameStatus.className = "username-status err";
-      } else {
-        usernameStatus.textContent = `@${u} is ready`;
-        usernameStatus.className = "username-status ok";
-      }
-      return u;
-    }
-
-    usernameInput.addEventListener("input", validateUsernameInput);
-
-    saveUsernameBtn.addEventListener("click", async () => {
-      const u = validateUsernameInput();
-      if (!isValidUsername(u)) return;
-      const uid = usernameToId(u);
-
-      session.userId = uid;
-      session.username = u;
-      persistAll();
-      updateProfileUI();
-      renderChats();
-      showScreen("chats");
-
-      if (db) {
-        // Restore profile photo from Firebase if re-entering an existing @username
-        try {
-          const snap = await get(ref(db, `users/${uid}/profile`));
-          if (snap.exists() && snap.val().photoData && !session.photoData) {
-            session.photoData = snap.val().photoData;
-            persistAll();
-            updateProfileUI();
-          }
-        } catch (_) {}
-
-        await registerPresenceAndProfile();
-        await flushPendingQueue();
-        startUserChatsListener();
-        startIncomingCallListener();
-        startStatusesListener();
-      }
-    });
-
-    // Explicit Log Out (the ONLY way the username clears)
-    document.getElementById("logout-btn").addEventListener("click", async () => {
-      if (!confirm(`Log out of @${session.username || "user"}?`)) return;
-      if (db && session.userId) {
-        set(ref(db, `presence/${session.userId}`), { online: false, lastSeen: Date.now() }).catch(() => {});
-      }
-      if (unsubUserChats) unsubUserChats();
-      if (unsubIncomingCall) unsubIncomingCall();
-      session = { userId: null, username: null, photoData: null, theme: session.theme || "dark" };
-      persistSessionLock();
-      document.getElementById("username-input").value = "";
-      validateUsernameInput();
-      showScreen("welcome");
-    });
-
-    function renderAvatarContent(el, label, photoData) {
-      if (photoData) {
-        el.innerHTML = `<img src="${photoData}" alt="${escapeHtml(label)}" />`;
-      } else {
-        const ch = (String(label || "R").replace(/^@/, "")[0] || "R").toUpperCase();
-        el.textContent = ch;
-      }
-    }
-
-    function updateProfileUI() {
-      const handle = session.username ? `@${session.username}` : "@user";
-      document.getElementById("my-username-display").textContent = handle;
-      document.getElementById("you-username-title").textContent = handle;
-      document.getElementById("logout-btn").textContent = `Log Out (${handle})`;
-      renderAvatarContent(document.getElementById("you-avatar"), handle, session.photoData);
-    }
-
-    // ---------- Chats & Real-Time Sync ----------
-    function startUserChatsListener() {
-      if (!db || !session.userId) return;
-      if (unsubUserChats) unsubUserChats();
-
-      unsubUserChats = onValue(ref(db, `users/${session.userId}/chats`), (snap) => {
-        setSyncStatus("on");
-        if (!snap.exists()) {
-          renderChats();
-          return;
+        if (activeTab === "chats" && !activePeer) {
+          renderMainView();
         }
-        const rawObj = snap.val() || {};
-        chats = Object.entries(rawObj).map(([threadId, item]) => ({
-          id: threadId,
-          threadId,
-          peerUserId: item.peerUserId || "",
-          peerUsername: cleanUsername(item.peerUsername || ""),
-          peerPhoto: item.peerPhoto || null,
-          name: item.peerName || (item.peerUsername ? `@${cleanUsername(item.peerUsername)}` : "Chat"),
-          emoji: (cleanUsername(item.peerUsername || item.peerName || "R")[0] || "R").toUpperCase(),
-          isGroup: Boolean(item.isGroup),
-          favorite: Boolean(item.favorite),
-          archived: Boolean(item.archived),
-          unread: Number(item.unread || 0),
-          lastMessage: item.lastMessage || "",
-          lastSenderId: item.lastSenderId || "",
-          time: item.time || "",
-          updatedAt: Number(item.updatedAt || 0)
-        }));
-        persistAll();
-        renderChats();
-        renderCommunities();
-      }, () => setSyncStatus("off"));
-    }
-
-    function renderChats() {
-      const q = document.getElementById("chat-search").value.trim().toLowerCase();
-      const chatListEl = document.getElementById("chat-list");
-
-      const archivedCount = chats.filter((c) => c.archived).length;
-      document.getElementById("archived-count").textContent = String(archivedCount);
-      document.getElementById("archived-label").textContent = showArchivedOnly ? "Archived (Tap for Active)" : "Archived";
-      document.getElementById("archived-toggle").classList.toggle("active-arch", showArchivedOnly);
-
-      const filtered = chats
-        .filter((c) => {
-          if (showArchivedOnly ? !c.archived : Boolean(c.archived)) return false;
-          const matchesQuery =
-            !q ||
-            (c.name || "").toLowerCase().includes(q) ||
-            (c.peerUsername || "").toLowerCase().includes(q) ||
-            (c.lastMessage || "").toLowerCase().includes(q);
-          if (!matchesQuery) return false;
-          if (activeFilter === "unread") return c.unread > 0;
-          if (activeFilter === "favorites") return Boolean(c.favorite);
-          if (activeFilter === "groups") return Boolean(c.isGroup);
-          return true;
-        })
-        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-
-      const totalUnread = chats.reduce((sum, c) => sum + (Number(c.unread) || 0), 0);
-      const badge = document.getElementById("nav-unread-badge");
-      badge.textContent = totalUnread;
-      badge.style.display = totalUnread > 0 ? "inline-flex" : "none";
-
-      if (filtered.length === 0) {
-        const msg = showArchivedOnly
-          ? "No archived chats."
-          : "No chats yet.<br/>Tap <strong>+</strong> to add someone by <strong>@username</strong>.";
-        chatListEl.innerHTML = `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5;">${msg}</div>`;
-        return;
-      }
-
-      chatListEl.innerHTML = filtered.map((c) => {
-        const avHtml = c.peerPhoto
-          ? `<img src="${c.peerPhoto}" alt="${escapeHtml(c.name)}" />`
-          : escapeHtml(c.emoji);
-        const star = c.favorite ? "★ " : "";
-        return `
-          <div class="chat-item" data-id="${escapeHtml(c.id)}">
-            <div class="avatar ${c.isGroup ? "group-av" : ""}">${avHtml}</div>
-            <div class="chat-body">
-              <div class="chat-top">
-                <span class="chat-name">${star}${escapeHtml(c.name)}</span>
-                <span class="chat-time ${c.unread > 0 ? "unread" : ""}">${escapeHtml(c.time)}</span>
-              </div>
-              <div class="chat-bottom">
-                <span class="chat-preview">${escapeHtml(c.lastMessage || "Tap to chat")}</span>
-                ${c.unread > 0 ? `<span class="unread-badge">${c.unread}</span>` : ""}
-              </div>
-            </div>
-          </div>`;
-      }).join("");
-
-      chatListEl.querySelectorAll(".chat-item").forEach((item) => {
-        item.addEventListener("click", () => openThread(item.dataset.id));
-      });
-    }
-
-    document.getElementById("archived-toggle").addEventListener("click", () => {
-      showArchivedOnly = !showArchivedOnly;
-      renderChats();
-    });
-
-    // ---------- Modal (Add @Username, Status, Group) ----------
-    const modalBackdrop = document.getElementById("add-user-modal");
-    const targetInput = document.getElementById("target-username-input");
-    const modalFeedback = document.getElementById("add-user-feedback");
-
-    function openAppModal(mode) {
-      modalMode = mode;
-      modalFeedback.textContent = "";
-      modalFeedback.className = "username-status";
-      targetInput.value = "";
-
-      if (mode === "add_user") {
-        document.getElementById("modal-title").textContent = "Add by @username";
-        document.getElementById("modal-desc").textContent = "Enter the person's @username to start a chat.";
-        document.getElementById("modal-prefix").textContent = "@";
-        targetInput.placeholder = "enter_username";
-      } else if (mode === "status") {
-        document.getElementById("modal-title").textContent = "New Status Update";
-        document.getElementById("modal-desc").textContent = "Type a short status update.";
-        document.getElementById("modal-prefix").textContent = "✨";
-        targetInput.placeholder = "What's on your mind?";
-      } else if (mode === "group") {
-        document.getElementById("modal-title").textContent = "New Group";
-        document.getElementById("modal-desc").textContent = "Give your group a name.";
-        document.getElementById("modal-prefix").textContent = "👥";
-        targetInput.placeholder = "Group name";
-      }
-
-      modalBackdrop.classList.add("open");
-      setTimeout(() => targetInput.focus(), 50);
-    }
-
-    function closeAppModal() {
-      modalBackdrop.classList.remove("open");
-    }
-
-    document.getElementById("new-chat-btn").addEventListener("click", () => openAppModal("add_user"));
-    document.getElementById("ai-assistant-btn").addEventListener("click", () => openAppModal("add_user"));
-    document.getElementById("cancel-add-user").addEventListener("click", closeAppModal);
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeAppModal();
-    });
-
-    document.getElementById("confirm-add-user").addEventListener("click", async () => {
-      if (modalMode === "status") {
-        const text = targetInput.value.trim();
-        if (!text) return;
-        const stObj = {
-          id: "st_" + Date.now(),
-          author: session.username ? `@${session.username}` : "@user",
-          text,
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-          createdAt: Date.now()
-        };
-        extraState.statuses.unshift(stObj);
-        persistAll();
-        renderUpdates();
-        if (db) {
-          set(ref(db, `statuses/${stObj.id}`), stObj).catch(() => {});
-        }
-        closeAppModal();
-        return;
-      }
-
-      if (modalMode === "group") {
-        const name = targetInput.value.trim();
-        if (!name) return;
-        const now = Date.now();
-        const timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        const gid = "grp_" + now;
-        const groupChat = {
-          id: gid,
-          threadId: gid,
-          peerUserId: "",
-          peerUsername: "",
-          peerName: name,
-          name,
-          emoji: (name[0] || "G").toUpperCase(),
-          isGroup: true,
-          favorite: false,
-          archived: false,
-          unread: 0,
-          lastMessage: "Group created",
-          lastSenderId: session.userId || "",
-          time: timeStr,
-          updatedAt: now
-        };
-        chats.unshift(groupChat);
-        persistAll();
-        renderChats();
-        renderCommunities();
-        if (db && session.userId) {
-          set(ref(db, `users/${session.userId}/chats/${gid}`), groupChat).catch(() => {});
-        }
-        closeAppModal();
-        openThread(gid);
-        return;
-      }
-
-      const targetU = cleanUsername(targetInput.value);
-      if (!isValidUsername(targetU)) {
-        modalFeedback.textContent = "Enter a valid @username (3–24 chars).";
-        modalFeedback.className = "username-status err";
-        return;
-      }
-      if (targetU === session.username) {
-        modalFeedback.textContent = "You cannot add your own @username.";
-        modalFeedback.className = "username-status err";
-        return;
-      }
-
-      const peerUserId = usernameToId(targetU);
-      const threadId = buildThreadId(session.userId, peerUserId);
-      const now = Date.now();
-      const timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-      let peerPhoto = null;
-      if (db) {
-        try {
-          const snap = await get(ref(db, `usernames/${targetU}`));
-          if (snap.exists() && snap.val().photoData) peerPhoto = snap.val().photoData;
-          await set(ref(db, `users/${session.userId}/chats/${threadId}`), {
-            threadId, peerUserId, peerUsername: targetU, peerPhoto, peerName: `@${targetU}`,
-            unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now
-          });
-          await set(ref(db, `users/${peerUserId}/chats/${threadId}`), {
-            threadId, peerUserId: session.userId, peerUsername: session.username, peerPhoto: session.photoData || null,
-            peerName: `@${session.username}`, unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now
-          });
-        } catch (e) {}
-      }
-
-      if (!chats.some((c) => c.id === threadId)) {
-        chats.unshift({
-          id: threadId, threadId, peerUserId, peerUsername: targetU, peerPhoto,
-          name: `@${targetU}`, emoji: targetU[0].toUpperCase(), isGroup: false,
-          favorite: false, archived: false, unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now
-        });
-        persistAll();
-      }
-
-      closeAppModal();
-      openThread(threadId);
-    });
-
-    // ---------- Lightbox ----------
-    function openLightbox(src) {
-      document.getElementById("lightbox-img").src = src;
-      document.getElementById("image-lightbox").classList.add("open");
-    }
-    document.getElementById("close-lightbox-btn").addEventListener("click", () => {
-      document.getElementById("image-lightbox").classList.remove("open");
-    });
-    document.getElementById("image-lightbox").addEventListener("click", (e) => {
-      if (e.target.id === "image-lightbox") {
-        document.getElementById("image-lightbox").classList.remove("open");
-      }
-    });
-
-    // ---------- Thread, Offline Cache, Ticks & Seen ----------
-    function renderMessageBubbles(threadId, list) {
-      const box = document.getElementById("messages-box");
-      const chat = chats.find((c) => c.id === threadId || c.threadId === threadId);
-      const isGroup = Boolean(chat && chat.isGroup);
-
-      if (!list || list.length === 0) {
-        box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px;">No messages yet. Send a message or picture!</div>`;
-        return;
-      }
-
-      box.innerHTML = list.map((m) => {
-        const fromMe = m.senderId === session.userId;
-        let tickHtml = "";
-        if (fromMe) {
-          if (m.seen) {
-            tickHtml = `<span class="tick-seen">✓✓ Seen</span>`;
-          } else if (m.delivered || peerOnline) {
-            tickHtml = `<span class="tick-online">✓✓</span>`;
-          } else {
-            tickHtml = `<span class="tick-offline">✓</span>`;
-          }
-        }
-        const senderLabel = !fromMe && isGroup && m.senderUsername
-          ? `<div class="bubble-sender">@${escapeHtml(m.senderUsername)}</div>`
-          : "";
-        const imgTag = m.imageData ? `<img src="${m.imageData}" class="chat-img" alt="Photo" />` : "";
-        const textTag = m.text ? `<div>${escapeHtml(m.text)}</div>` : "";
-        return `
-          <div class="bubble ${fromMe ? "out" : "in"}">
-            ${senderLabel}
-            ${imgTag}
-            ${textTag}
-            <div class="bubble-time">${escapeHtml(m.time || "")} ${tickHtml}</div>
-          </div>`;
-      }).join("");
-
-      box.querySelectorAll("img.chat-img").forEach((imgEl) => {
-        imgEl.addEventListener("click", () => openLightbox(imgEl.src));
-      });
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function openThread(threadId) {
-      const chat = chats.find((c) => c.id === threadId || c.threadId === threadId);
-      activeChatId = threadId;
-      peerOnline = false;
-      document.getElementById("thread-menu").classList.remove("open");
-
-      if (chat && chat.unread > 0) {
-        chat.unread = 0;
-        persistAll();
-        renderChats();
-      }
-
-      const displayTitle = chat ? chat.name : "Chat";
-      const handleText = chat && chat.peerUsername ? `@${chat.peerUsername}` : (chat && chat.isGroup ? "Group" : "Chat");
-      renderAvatarContent(document.getElementById("thread-avatar"), displayTitle, chat && chat.peerPhoto);
-      document.getElementById("thread-name").textContent = displayTitle;
-      document.getElementById("thread-sub").textContent = handleText;
-
-      document.getElementById("menu-fav-btn").textContent = chat && chat.favorite ? "☆ Unfavorite Chat" : "★ Favorite Chat";
-      document.getElementById("menu-archive-btn").textContent = chat && chat.archived ? "📤 Unarchive Chat" : "📥 Archive Chat";
-
-      if (unsubActiveMessages) unsubActiveMessages();
-      if (unsubPeerPresence) unsubPeerPresence();
-
-      const cachedList = msgsCache[threadId] || [];
-      renderMessageBubbles(threadId, cachedList);
-      showScreen("thread");
-
-      if (!db) return;
-
-      if (session.userId) {
-        update(ref(db, `users/${session.userId}/chats/${threadId}`), { unread: 0 }).catch(() => {});
-      }
-
-      if (chat && chat.peerUserId) {
-        unsubPeerPresence = onValue(ref(db, `presence/${chat.peerUserId}`), (snap) => {
-          peerOnline = Boolean(snap.exists() && snap.val().online);
-          document.getElementById("thread-sub").textContent = `${handleText} · ${peerOnline ? "Online" : "Offline"}`;
-          renderMessageBubbles(threadId, msgsCache[threadId] || []);
-        });
-      }
-
-      unsubActiveMessages = onValue(ref(db, `threads/${threadId}/messages`), (snap) => {
-        if (activeChatId !== threadId) return;
-        const list = snap.exists()
-          ? Object.entries(snap.val() || {}).map(([key, val]) => ({ id: key, ...val })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
-          : [];
-        msgsCache[threadId] = list;
-        persistAll();
-        renderMessageBubbles(threadId, list);
-
-        list.forEach((m) => {
-          if (m.senderId && m.senderId !== session.userId) {
-            const updates = {};
-            if (!m.delivered) updates[`threads/${threadId}/messages/${m.id}/delivered`] = true;
-            if (!m.seen) updates[`threads/${threadId}/messages/${m.id}/seen`] = true;
-            if (Object.keys(updates).length) update(ref(db), updates).catch(() => {});
-          }
-        });
-      });
-    }
-
-    // Thread Menu Actions
-    document.getElementById("thread-menu-btn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("thread-menu").classList.toggle("open");
-    });
-
-    document.addEventListener("click", () => {
-      document.getElementById("thread-menu").classList.remove("open");
-    });
-
-    document.getElementById("menu-fav-btn").addEventListener("click", async () => {
-      const chat = chats.find((c) => c.id === activeChatId);
-      if (!chat) return;
-      chat.favorite = !chat.favorite;
-      document.getElementById("menu-fav-btn").textContent = chat.favorite ? "☆ Unfavorite Chat" : "★ Favorite Chat";
-      persistAll();
-      renderChats();
-      if (db && session.userId) {
-        update(ref(db, `users/${session.userId}/chats/${activeChatId}`), { favorite: chat.favorite }).catch(() => {});
-      }
-    });
-
-    document.getElementById("menu-archive-btn").addEventListener("click", async () => {
-      const chat = chats.find((c) => c.id === activeChatId);
-      if (!chat) return;
-      chat.archived = !chat.archived;
-      persistAll();
-      if (db && session.userId) {
-        update(ref(db, `users/${session.userId}/chats/${activeChatId}`), { archived: chat.archived }).catch(() => {});
-      }
-      document.getElementById("back-to-chats").click();
-    });
-
-    document.getElementById("menu-clear-btn").addEventListener("click", async () => {
-      if (!activeChatId) return;
-      msgsCache[activeChatId] = [];
-      const chat = chats.find((c) => c.id === activeChatId);
-      if (chat) chat.lastMessage = "";
-      persistAll();
-      renderMessageBubbles(activeChatId, []);
-      renderChats();
-      if (db) {
-        remove(ref(db, `threads/${activeChatId}/messages`)).catch(() => {});
-      }
-    });
-
-    document.getElementById("back-to-chats").addEventListener("click", () => {
-      activeChatId = null;
-      if (unsubActiveMessages) unsubActiveMessages();
-      if (unsubPeerPresence) unsubPeerPresence();
-      renderChats();
-      showScreen("chats");
-    });
-
-    async function sendChatPayload({ text = "", imageData = null }) {
-      if (!activeChatId || !session.userId) return;
-      const trimmed = (text || "").trim();
-      if (!trimmed && !imageData) return;
-
-      const now = Date.now();
-      const timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const msgId = "msg_" + now + "_" + Math.random().toString(36).slice(2, 6);
-      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId);
-      const peerUserId = chat ? chat.peerUserId : "";
-
-      const msgPayload = {
-        id: msgId,
-        senderId: session.userId,
-        senderUsername: session.username,
-        text: trimmed,
-        imageData: imageData || null,
-        time: timeStr,
-        createdAt: now,
-        delivered: Boolean(peerOnline),
-        seen: false
       };
 
-      msgsCache[activeChatId] = [...(msgsCache[activeChatId] || []), msgPayload];
-      if (chat) {
-        chat.lastMessage = imageData ? (trimmed ? `📷 ${trimmed}` : "📷 Photo") : trimmed;
-        chat.lastSenderId = session.userId;
-        chat.time = timeStr;
-        chat.updatedAt = now;
+      const unameRef = db.ref(`usernames/${cleanName}`);
+      unameRef.on("value", (snap) => {
+        const data = snap.val();
+        if (!data) return;
+        if (data.photoData) applyPhotoToUI(data.photoData);
+        if (data.userId && !profileWatchers.has(`uid:${data.userId}`)) {
+          watchPeerProfile(cleanName, data.userId);
+        }
+      });
+      profileWatchers.set(`uname:${cleanName}`, unameRef);
+
+      if (userId) {
+        const uidProfileRef = db.ref(`users/${userId}/profile`);
+        uidProfileRef.on("value", (snap) => {
+          const profile = snap.val();
+          if (profile && profile.photoData) {
+            applyPhotoToUI(profile.photoData);
+          }
+        });
+        profileWatchers.set(`uid:${userId}`, uidProfileRef);
       }
-      persistAll();
-      renderMessageBubbles(activeChatId, msgsCache[activeChatId]);
-      renderChats();
+    }
 
-      const queueItem = { threadId: activeChatId, msgId, msgPayload, peerUserId };
+    function renderAvatarEl(el, photoData, labelText) {
+      if (!el) return;
+      const letter = (normalizeUsername(labelText)[0] || "?").toUpperCase();
+      if (photoData) {
+        el.innerHTML = `<img src="${photoData}" alt="${escapeHtml(labelText)}" />`;
+      } else {
+        el.textContent = letter;
+      }
+    }
 
-      if (!db || !navigator.onLine) {
-        pendingQueue.push(queueItem);
-        persistAll();
+    async function completeLogin() {
+      const input = document.getElementById("loginUsernameInput");
+      const clean = normalizeUsername(input ? input.value : "");
+      if (!clean) {
+        alert("Enter a valid @username (letters, numbers, or underscore).");
         return;
       }
 
-      try {
-        await set(ref(db, `threads/${activeChatId}/messages/${msgId}`), msgPayload);
-        await update(ref(db, `users/${session.userId}/chats/${activeChatId}`), {
-          lastMessage: msgPayload.text || "📷 Photo",
-          lastSenderId: session.userId,
-          time: timeStr,
-          updatedAt: now,
-          unread: 0
+      const existing = (await loadPersistentSession()) || {};
+      const userId = existing.userId || `u_${clean}_${Date.now().toString(36)}`;
+      currentUser = {
+        userId,
+        username: clean,
+        photoData: existing.photoData || "",
+        contacts: existing.contacts || {}
+      };
+
+      await savePersistentSession(currentUser);
+
+      if (db) {
+        const profilePayload = {
+          userId: currentUser.userId,
+          username: currentUser.username,
+          photoData: currentUser.photoData || "",
+          updatedAt: Date.now()
+        };
+        await db.ref(`users/${currentUser.userId}/profile`).set(profilePayload);
+        await db.ref(`usernames/${currentUser.username}`).set(profilePayload);
+        listenForIncomingCalls();
+        listenForStatuses();
+      }
+
+      document.getElementById("bottomNav").style.display = "grid";
+      switchTab("chats");
+    }
+
+    async function logOutUser() {
+      if (!confirm("Log out of RîDE on this device?")) return;
+      endCurrentCall();
+      await clearPersistentSession();
+      currentUser = null;
+      activePeer = null;
+      document.getElementById("bottomNav").style.display = "none";
+      renderLoginScreen();
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.getElementById("tabChats").classList.toggle("active", tabName === "chats");
+      document.getElementById("tabUpdates").classList.toggle("active", tabName === "updates");
+      document.getElementById("tabYou").classList.toggle("active", tabName === "you");
+      renderMainView();
+    }
+
+    function renderLoginScreen() {
+      const main = document.getElementById("mainView");
+      main.innerHTML = `
+        <div class="card" style="margin-top:20px;">
+          <div class="row" style="margin-bottom:12px;">
+            <span class="logo-badge">→ Rî</span>
+            <div>
+              <h2 style="margin:0; font-size:1.25rem;">Welcome to RîDE</h2>
+              <div class="muted">Stay signed in across updates until you log out</div>
+            </div>
+          </div>
+          <label class="muted" style="display:block; margin-bottom:6px;">Choose your @username</label>
+          <input type="text" id="loginUsernameInput" placeholder="e.g. @lamba1" style="margin-bottom:12px;" />
+          <button type="button" class="primary" style="width:100%;" onclick="completeLogin()">Continue to RîDE</button>
+        </div>
+      `;
+    }
+
+    function renderMainView() {
+      if (!currentUser) {
+        renderLoginScreen();
+        return;
+      }
+      if (activeTab === "chats") renderChatsTab();
+      else if (activeTab === "updates") renderUpdatesTab();
+      else renderYouTab();
+    }
+
+    function renderChatsTab() {
+      const main = document.getElementById("mainView");
+      const contacts = Object.values(currentUser.contacts || {});
+      contacts.forEach((c) => watchPeerProfile(c.username, c.userId));
+
+      const itemsHtml = contacts.length
+        ? contacts
+            .map((c) => {
+              const letter = (c.username[0] || "?").toUpperCase();
+              const avContent = c.photoData
+                ? `<img src="${escapeHtml(c.photoData)}" alt="@${escapeHtml(c.username)}" />`
+                : escapeHtml(letter);
+              return `
+                <div class="chat-item" onclick="openThread('${escapeHtml(c.username)}')">
+                  <div class="avatar">${avContent}</div>
+                  <div class="chat-item-meta">
+                    <div class="chat-name">@${escapeHtml(c.username)}</div>
+                    <div class="chat-preview">${escapeHtml(c.lastMessage || "Tap to open chat")}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")
+        : `<div class="card"><div class="muted">No chats yet. Add a friend's @username above to start messaging.</div></div>`;
+
+      main.innerHTML = `
+        <div class="card">
+          <div class="row">
+            <input type="text" id="addPeerInput" placeholder="Add @username (e.g. @alex)" onkeydown="if(event.key==='Enter') addPeerContact()" />
+            <button type="button" class="primary" onclick="addPeerContact()">+</button>
+          </div>
+        </div>
+        ${itemsHtml}
+      `;
+    }
+
+    async function addPeerContact() {
+      const input = document.getElementById("addPeerInput");
+      const clean = normalizeUsername(input ? input.value : "");
+      if (!clean) return;
+      if (clean === currentUser.username) {
+        alert("That is already your own @username.");
+        return;
+      }
+
+      let peerPhoto = "";
+      let peerUserId = "";
+      if (db) {
+        const snap = await db.ref(`usernames/${clean}`).once("value");
+        const remote = snap.val();
+        if (remote) {
+          peerPhoto = remote.photoData || "";
+          peerUserId = remote.userId || "";
+        }
+      }
+
+      currentUser.contacts[clean] = {
+        username: clean,
+        userId: peerUserId,
+        photoData: peerPhoto,
+        lastMessage: (currentUser.contacts[clean] && currentUser.contacts[clean].lastMessage) || ""
+      };
+      await savePersistentSession(currentUser);
+      watchPeerProfile(clean, peerUserId);
+      if (input) input.value = "";
+      openThread(clean);
+    }
+
+    function openThread(peerUsername) {
+      const clean = normalizeUsername(peerUsername);
+      if (!clean) return;
+      const existing = (currentUser.contacts && currentUser.contacts[clean]) || {};
+      activePeer = {
+        username: clean,
+        userId: existing.userId || "",
+        photoData: existing.photoData || ""
+      };
+
+      watchPeerProfile(clean, activePeer.userId);
+      document.getElementById("threadTitle").textContent = `@${clean}`;
+      document.getElementById("threadSubtitle").textContent = "Direct chat & calls";
+      renderAvatarEl(document.getElementById("threadAvatar"), activePeer.photoData, clean);
+      document.getElementById("threadPanel").classList.add("open");
+
+      if (messagesRef) messagesRef.off();
+      const area = document.getElementById("messagesArea");
+      area.innerHTML = "";
+
+      if (db) {
+        const roomId = chatRoomId(currentUser.username, clean);
+        messagesRef = db.ref(`messages/${roomId}`);
+        messagesRef.on("child_added", (snap) => {
+          const msg = snap.val();
+          if (!msg) return;
+          if (msg.sender !== currentUser.username && !msg.seen) {
+            snap.ref.update({ seen: true });
+          }
+          renderMessageBubble(msg);
         });
-        if (peerUserId) {
-          const peerSnap = await get(ref(db, `users/${peerUserId}/chats/${activeChatId}`));
-          const prevUnread = peerSnap.exists() ? Number(peerSnap.val().unread || 0) : 0;
-          await set(ref(db, `users/${peerUserId}/chats/${activeChatId}`), {
-            threadId: activeChatId,
-            peerUserId: session.userId,
-            peerUsername: session.username,
-            peerPhoto: session.photoData || null,
-            peerName: `@${session.username}`,
-            lastMessage: msgPayload.text || "📷 Photo",
-            lastSenderId: session.userId,
-            time: timeStr,
-            updatedAt: now,
-            unread: prevUnread + 1
-          });
-        }
-      } catch (err) {
-        pendingQueue.push(queueItem);
-        persistAll();
       }
     }
 
-    async function flushPendingQueue() {
-      if (!db || !pendingQueue.length) return;
-      const remaining = [];
-      for (const item of pendingQueue) {
-        try {
-          await set(ref(db, `threads/${item.threadId}/messages/${item.msgId}`), item.msgPayload);
-          await update(ref(db, `users/${session.userId}/chats/${item.threadId}`), {
-            lastMessage: item.msgPayload.text || "📷 Photo",
-            lastSenderId: session.userId,
-            time: item.msgPayload.time,
-            updatedAt: item.msgPayload.createdAt
-          });
-        } catch (e) {
-          remaining.push(item);
-        }
+    function closeThread() {
+      document.getElementById("threadPanel").classList.remove("open");
+      if (messagesRef) {
+        messagesRef.off();
+        messagesRef = null;
       }
-      pendingQueue = remaining;
-      persistAll();
+      activePeer = null;
+      renderMainView();
     }
 
-    document.getElementById("thread-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("thread-input");
-      const text = input.value;
-      input.value = "";
-      await sendChatPayload({ text });
-    });
+    function renderMessageBubble(msg) {
+      const area = document.getElementById("messagesArea");
+      const isOut = msg.sender === currentUser.username;
+      const div = document.createElement("div");
+      div.className = `bubble ${isOut ? "out" : "in"}`;
 
-    const chatPhotoInput = document.getElementById("chat-photo-input");
-    document.getElementById("attach-photo-btn").addEventListener("click", () => chatPhotoInput.click());
-    chatPhotoInput.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
+      const photoHtml = msg.imageData
+        ? `<img class="msg-photo" src="${msg.imageData}" alt="Shared photo" />`
+        : "";
+      const textHtml = msg.text ? `<div>${escapeHtml(msg.text)}</div>` : "";
+      const timeStr = msg.timestamp
+        ? new Date(msg.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        : "";
+      const tickHtml = isOut ? ` • ${msg.seen ? "Seen" : "Sent"}` : "";
+
+      div.innerHTML = `${photoHtml}${textHtml}<div class="bubble-meta">${timeStr}${tickHtml}</div>`;
+      area.appendChild(div);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    async function handleChatPhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const dataUrl = await compressImageFile(file);
-      const caption = document.getElementById("thread-input").value;
-      document.getElementById("thread-input").value = "";
-      await sendChatPayload({ text: caption, imageData: dataUrl });
-      chatPhotoInput.value = "";
-    });
-
-    // ---------- Two-Way Voice & Video Call (WebRTC + Firebase) ----------
-    function clearCallListeners() {
-      callUnsubs.forEach((fn) => { try { fn(); } catch (_) {} });
-      callUnsubs = [];
+      pendingChatPhoto = await compressImageFile(file, 800, 0.72);
+      const input = document.getElementById("messageInput");
+      if (input) input.placeholder = "Photo ready — tap Send";
     }
 
-    function startIncomingCallListener() {
-      if (!db || !session.userId) return;
-      if (unsubIncomingCall) unsubIncomingCall();
+    async function sendMessage() {
+      if (!activePeer || !db) return;
+      const input = document.getElementById("messageInput");
+      const text = (input ? input.value : "").trim();
+      const imageData = pendingChatPhoto;
 
-      unsubIncomingCall = onValue(ref(db, `users/${session.userId}/incomingCall`), (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.val();
-        if (!data || !data.roomId || pc || activeCallRoomId) return;
-        if (Date.now() - (data.createdAt || 0) > 45000) return;
+      if (!text && !imageData) return;
 
-        incomingCallPayload = data;
-        activeCallRoomId = data.roomId;
-        activeCallPeerId = data.fromUserId;
+      const roomId = chatRoomId(currentUser.username, activePeer.username);
+      const payload = {
+        sender: currentUser.username,
+        recipient: activePeer.username,
+        text,
+        imageData: imageData || "",
+        seen: false,
+        timestamp: Date.now()
+      };
 
-        document.getElementById("call-peer-title").textContent = `@${data.fromUsername || "user"}`;
-        document.getElementById("call-status-label").textContent = `Incoming ${data.callType || "Voice"} call...`;
-        renderAvatarContent(document.getElementById("call-avatar"), `@${data.fromUsername || "U"}`, data.fromPhoto || null);
+      await db.ref(`messages/${roomId}`).push(payload);
+      if (currentUser.contacts[activePeer.username]) {
+        currentUser.contacts[activePeer.username].lastMessage = text || "📷 Photo";
+        await savePersistentSession(currentUser);
+      }
 
-        document.getElementById("accept-call-btn").style.display = "flex";
-        document.getElementById("flip-cam-btn").style.display = "none";
-        document.getElementById("local-video").style.display = "none";
-        document.getElementById("remote-video").style.display = "none";
-        document.getElementById("call-overlay").classList.add("open");
+      if (input) {
+        input.value = "";
+        input.placeholder = "Type a message...";
+      }
+      pendingChatPhoto = "";
+      document.getElementById("chatPhotoInput").value = "";
+    }
+
+    // Status updates with photo + text support
+    function listenForStatuses() {
+      if (!db) return;
+      db.ref("statuses").off();
+      db.ref("statuses").on("value", (snap) => {
+        const raw = snap.val() || {};
+        statusesList = Object.entries(raw)
+          .map(([id, val]) => ({ id, ...val }))
+          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+        statusesList.forEach((st) => watchPeerProfile(st.username, st.userId));
+        if (activeTab === "updates") renderUpdatesTab();
       });
     }
 
-    async function setupPeerConnection(roomId, remoteUserId, isVideo) {
-      pc = new RTCPeerConnection({
-        iceServers: [
-          { urls: "stun:stun.l.google.com:19302" },
-          { urls: "stun:stun1.l.google.com:19302" }
-        ]
+    async function handleStatusPhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      pendingStatusPhoto = await compressImageFile(file, 800, 0.72);
+      const preview = document.getElementById("statusPhotoPreview");
+      if (preview) {
+        preview.src = pendingStatusPhoto;
+        preview.style.display = "block";
+      }
+    }
+
+    async function publishStatus() {
+      if (!currentUser || !db) return;
+      const textInput = document.getElementById("statusTextInput");
+      const text = (textInput ? textInput.value : "").trim();
+      if (!text && !pendingStatusPhoto) {
+        alert("Add a photo or write a status note first.");
+        return;
+      }
+
+      await db.ref("statuses").push({
+        userId: currentUser.userId,
+        username: currentUser.username,
+        photoData: currentUser.photoData || "",
+        text,
+        imageData: pendingStatusPhoto || "",
+        timestamp: Date.now()
       });
 
-      localStream = await navigator.mediaDevices.getUserMedia({
+      if (textInput) textInput.value = "";
+      pendingStatusPhoto = "";
+      const preview = document.getElementById("statusPhotoPreview");
+      if (preview) {
+        preview.src = "";
+        preview.style.display = "none";
+      }
+      const fileEl = document.getElementById("statusPhotoInput");
+      if (fileEl) fileEl.value = "";
+    }
+
+    function openStatusModal(statusId) {
+      const st = statusesList.find((item) => item.id === statusId);
+      if (!st) return;
+
+      const latestPhoto =
+        (currentUser.contacts && currentUser.contacts[st.username] && currentUser.contacts[st.username].photoData) ||
+        st.photoData ||
+        "";
+
+      renderAvatarEl(document.getElementById("statusModalAvatar"), latestPhoto, st.username);
+      document.getElementById("statusModalAuthor").textContent = `@${st.username}`;
+      document.getElementById("statusModalTime").textContent = st.timestamp
+        ? new Date(st.timestamp).toLocaleString()
+        : "";
+
+      const imgEl = document.getElementById("statusModalImg");
+      if (st.imageData) {
+        imgEl.src = st.imageData;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.src = "";
+        imgEl.style.display = "none";
+      }
+
+      document.getElementById("statusModalText").textContent = st.text || "";
+      document.getElementById("statusModal").classList.add("open");
+    }
+
+    function closeStatusModal() {
+      document.getElementById("statusModal").classList.remove("open");
+    }
+
+    function renderUpdatesTab() {
+      const main = document.getElementById("mainView");
+      const feedHtml = statusesList.length
+        ? statusesList
+            .map((st) => {
+              const latestPhoto =
+                (currentUser.contacts &&
+                  currentUser.contacts[st.username] &&
+                  currentUser.contacts[st.username].photoData) ||
+                st.photoData ||
+                "";
+              const avHtml = latestPhoto
+                ? `<img src="${escapeHtml(latestPhoto)}" alt="@${escapeHtml(st.username)}" />`
+                : escapeHtml((st.username[0] || "?").toUpperCase());
+              const thumbHtml = st.imageData
+                ? `<img class="status-thumb" src="${escapeHtml(st.imageData)}" alt="Status" />`
+                : "";
+              return `
+                <div class="chat-item" onclick="openStatusModal('${escapeHtml(st.id)}')">
+                  <div class="avatar">${avHtml}</div>
+                  <div class="chat-item-meta">
+                    <div class="chat-name">@${escapeHtml(st.username)}</div>
+                    <div class="chat-preview">${escapeHtml(st.text || (st.imageData ? "📷 Photo status" : ""))}</div>
+                  </div>
+                  ${thumbHtml}
+                </div>
+              `;
+            })
+            .join("")
+        : `<div class="card"><div class="muted">No status updates posted yet.</div></div>`;
+
+      main.innerHTML = `
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:8px;">Post a Status</div>
+          <textarea id="statusTextInput" rows="2" placeholder="Share an update..." style="margin-bottom:8px;"></textarea>
+          <img id="statusPhotoPreview" alt="Preview" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; display:none; margin-bottom:8px;" />
+          <div class="row-between">
+            <button type="button" onclick="document.getElementById('statusPhotoInput').click()">📷 Add Photo</button>
+            <input type="file" id="statusPhotoInput" class="hidden-input" accept="image/*" onchange="handleStatusPhotoSelected(event)" />
+            <button type="button" class="primary" onclick="publishStatus()">Post Status</button>
+          </div>
+        </div>
+        ${feedHtml}
+      `;
+    }
+
+    // Profile tab with public profile photo upload & explicit Log Out
+    async function handleProfilePhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !currentUser) return;
+      const compressed = await compressImageFile(file, 512, 0.72);
+      currentUser.photoData = compressed;
+      await savePersistentSession(currentUser);
+
+      if (db) {
+        await db.ref(`users/${currentUser.userId}/profile`).update({
+          photoData: compressed,
+          username: currentUser.username,
+          updatedAt: Date.now()
+        });
+        await db.ref(`usernames/${currentUser.username}`).update({
+          photoData: compressed,
+          userId: currentUser.userId,
+          updatedAt: Date.now()
+        });
+      }
+      renderYouTab();
+    }
+
+    function renderYouTab() {
+      const main = document.getElementById("mainView");
+      const isLight = document.body.classList.contains("light");
+      const avHtml = currentUser.photoData
+        ? `<img src="${escapeHtml(currentUser.photoData)}" alt="Profile photo" />`
+        : escapeHtml((currentUser.username[0] || "?").toUpperCase());
+
+      main.innerHTML = `
+        <div class="card">
+          <div class="row" style="margin-bottom:14px;">
+            <div class="avatar lg">${avHtml}</div>
+            <div>
+              <div style="font-weight:700; font-size:1.1rem;">@${escapeHtml(currentUser.username)}</div>
+              <div class="muted">Signed in • Visible to other RîDE users</div>
+              <button type="button" style="margin-top:8px;" onclick="document.getElementById('profilePhotoInput').click()">Change Profile Picture</button>
+              <input type="file" id="profilePhotoInput" class="hidden-input" accept="image/*" onchange="handleProfilePhotoSelected(event)" />
+            </div>
+          </div>
+          <div class="row-between" style="padding-top:10px; border-top:1px solid var(--border); margin-bottom:12px;">
+            <span>Theme (${isLight ? "Light" : "Dark"})</span>
+            <button type="button" onclick="applyTheme('${isLight ? "dark" : "light"}'); renderYouTab();">
+              Switch to ${isLight ? "Dark" : "Light"}
+            </button>
+          </div>
+          <button type="button" class="danger" style="width:100%;" onclick="logOutUser()">Log Out</button>
+        </div>
+      `;
+    }
+
+    // WebRTC Voice & Video Calls with clear state and remote media binding
+    function setCallStatus(label) {
+      document.getElementById("callStateLabel").textContent = label;
+    }
+
+    function openCallOverlay(peerName, callType, stateLabel, showAccept) {
+      document.getElementById("callPeerName").textContent = `@${normalizeUsername(peerName)}`;
+      document.getElementById("callTypeBadge").textContent = callType === "video" ? "VIDEO" : "VOICE";
+      document.getElementById("camBtn").style.display = callType === "video" ? "inline-block" : "none";
+      document.getElementById("localVideo").style.display = callType === "video" ? "block" : "none";
+      document.getElementById("acceptCallBtn").style.display = showAccept ? "inline-block" : "none";
+      setCallStatus(stateLabel);
+      document.getElementById("callOverlay").classList.add("open");
+    }
+
+    function attachStreamToMediaElements(remoteStream) {
+      const remoteVideo = document.getElementById("remoteVideo");
+      const remoteAudio = document.getElementById("remoteAudio");
+      if (remoteVideo && remoteVideo.srcObject !== remoteStream) {
+        remoteVideo.srcObject = remoteStream;
+        remoteVideo.play().catch(() => {});
+      }
+      if (remoteAudio && remoteAudio.srcObject !== remoteStream) {
+        remoteAudio.srcObject = remoteStream;
+        remoteAudio.play().catch(() => {});
+      }
+    }
+
+    async function acquireLocalMedia(callType) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Media devices not supported on this browser.");
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: true,
-        video: isVideo ? { facingMode } : false
+        video: callType === "video" ? { facingMode: "user" } : false
       });
+      localStream = stream;
+      const localVideo = document.getElementById("localVideo");
+      if (localVideo && callType === "video") {
+        localVideo.srcObject = stream;
+        localVideo.play().catch(() => {});
+      }
+      return stream;
+    }
 
-      const localVid = document.getElementById("local-video");
-      const remoteVid = document.getElementById("remote-video");
-      localVid.style.display = isVideo ? "block" : "none";
-      remoteVid.style.display = isVideo ? "block" : "none";
-      localVid.srcObject = localStream;
+    function createPeerConnection(callId, callType) {
+      const pc = new RTCPeerConnection(rtcConfig);
+      const inboundStream = new MediaStream();
+      attachStreamToMediaElements(inboundStream);
 
-      localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
-
-      pc.ontrack = (ev) => {
-        if (ev.streams && ev.streams[0]) {
-          remoteVid.srcObject = ev.streams[0];
+      pc.ontrack = (event) => {
+        if (event.streams && event.streams[0]) {
+          attachStreamToMediaElements(event.streams[0]);
+        } else if (event.track) {
+          inboundStream.addTrack(event.track);
+          attachStreamToMediaElements(inboundStream);
         }
-        document.getElementById("call-status-label").textContent = "Connected";
+        setCallStatus("Connected");
+      };
+
+      pc.onicecandidate = (event) => {
+        if (event.candidate && db) {
+          const roleBranch = isCallInitiator ? "callerCandidates" : "calleeCandidates";
+          db.ref(`calls/${callId}/${roleBranch}`).push(event.candidate.toJSON());
+        }
       };
 
       pc.onconnectionstatechange = () => {
-        if (!pc) return;
         if (pc.connectionState === "connected") {
-          document.getElementById("call-status-label").textContent = "Connected";
-        } else if (pc.connectionState === "disconnected" || pc.connectionState === "failed") {
-          endCall();
+          setCallStatus("Connected");
+        } else if (pc.connectionState === "failed" || pc.connectionState === "disconnected") {
+          setCallStatus(`Connection ${pc.connectionState}`);
         }
       };
 
-      if (db && roomId) {
-        pc.onicecandidate = (ev) => {
-          if (ev.candidate) {
-            push(ref(db, `calls/${roomId}/candidates/${session.userId}`), ev.candidate.toJSON()).catch(() => {});
-          }
-        };
+      if (localStream) {
+        localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
+      }
 
-        if (remoteUserId) {
-          const unsubCand = onValue(ref(db, `calls/${roomId}/candidates/${remoteUserId}`), (snap) => {
-            if (!snap.exists() || !pc) return;
-            Object.values(snap.val() || {}).forEach((cand) => {
-              pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
-            });
-          });
-          callUnsubs.push(unsubCand);
-        }
+      return pc;
+    }
 
-        const unsubHangup = onValue(ref(db, `calls/${roomId}/ended`), (snap) => {
-          if (snap.exists() && snap.val() === true) {
-            endCall(false);
+    async function initiateCall(callType) {
+      if (!activePeer || !currentUser || !db) return;
+      endCurrentCall();
+
+      isCallInitiator = true;
+      activeCallPeer = activePeer.username;
+      activeCallId = `${chatRoomId(currentUser.username, activeCallPeer)}_${Date.now()}`;
+      openCallOverlay(activeCallPeer, callType, "Requesting microphone/camera...", false);
+
+      try {
+        await acquireLocalMedia(callType);
+        peerConnection = createPeerConnection(activeCallId, callType);
+        const offer = await peerConnection.createOffer();
+        await peerConnection.setLocalDescription(offer);
+
+        await db.ref(`calls/${activeCallId}`).set({
+          caller: currentUser.username,
+          callee: activeCallPeer,
+          callType,
+          status: "ringing",
+          offer: { type: offer.type, sdp: offer.sdp },
+          createdAt: Date.now()
+        });
+
+        setCallStatus("Ringing...");
+        callSignalRef = db.ref(`calls/${activeCallId}`);
+
+        callSignalRef.child("answer").on("value", async (snap) => {
+          const ans = snap.val();
+          if (ans && peerConnection && !peerConnection.currentRemoteDescription) {
+            await peerConnection.setRemoteDescription(new RTCSessionDescription(ans));
+            setCallStatus("Answered — connecting media...");
           }
         });
-        callUnsubs.push(unsubHangup);
+
+        callSignalRef.child("calleeCandidates").on("child_added", async (snap) => {
+          const cand = snap.val();
+          if (cand && peerConnection) {
+            try { await peerConnection.addIceCandidate(new RTCIceCandidate(cand)); } catch (_) {}
+          }
+        });
+
+        callSignalRef.child("status").on("value", (snap) => {
+          if (snap.val() === "ended") endCurrentCall(false);
+        });
+      } catch (err) {
+        setCallStatus(err.message || "Could not start call");
       }
     }
 
-    async function startCall(callType) {
-      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId) || chats.find((c) => !c.isGroup);
-      if (!chat || !chat.peerUserId) {
-        alert("Open a chat with a @username first to place a call.");
-        return;
-      }
-
-      const peerLabel = chat.name;
-      const peerUserId = chat.peerUserId;
-      const roomId = buildThreadId(session.userId, peerUserId) + "_" + Date.now();
-      const isVideo = callType === "Video";
-
-      activeCallRoomId = roomId;
-      activeCallPeerId = peerUserId;
-      incomingCallPayload = null;
-
-      document.getElementById("call-peer-title").textContent = peerLabel;
-      document.getElementById("call-status-label").textContent = `Ringing ${peerLabel}...`;
-      renderAvatarContent(document.getElementById("call-avatar"), peerLabel, chat.peerPhoto);
-      document.getElementById("accept-call-btn").style.display = "none";
-      document.getElementById("flip-cam-btn").style.display = isVideo ? "flex" : "none";
-      document.getElementById("call-overlay").classList.add("open");
-
-      extraState.calls.unshift({
-        id: "c_" + Date.now(),
-        target: peerLabel,
-        type: callType,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      persistAll();
-      renderCalls();
-
-      try {
-        await setupPeerConnection(roomId, peerUserId, isVideo);
-
-        if (db) {
-          await set(ref(db, `calls/${roomId}`), {
-            roomId,
-            callType,
-            fromUserId: session.userId,
-            fromUsername: session.username,
-            ended: false
-          });
-
-          const offer = await pc.createOffer();
-          await pc.setLocalDescription(offer);
-          await set(ref(db, `calls/${roomId}/offer`), { type: offer.type, sdp: offer.sdp });
-
-          await set(ref(db, `users/${peerUserId}/incomingCall`), {
-            roomId,
-            callType,
-            fromUserId: session.userId,
-            fromUsername: session.username,
-            fromPhoto: session.photoData || null,
-            createdAt: Date.now()
-          });
-
-          const unsubAns = onValue(ref(db, `calls/${roomId}/answer`), async (snap) => {
-            if (!snap.exists() || !pc || pc.currentRemoteDescription) return;
-            await pc.setRemoteDescription(new RTCSessionDescription(snap.val()));
-            document.getElementById("call-status-label").textContent = "Connecting audio/video...";
-          });
-          callUnsubs.push(unsubAns);
+    function listenForIncomingCalls() {
+      if (!currentUser || !db) return;
+      db.ref("calls").off();
+      db.ref("calls").on("child_added", (snap) => {
+        const data = snap.val();
+        if (!data) return;
+        if (data.callee === currentUser.username && data.status === "ringing" && !activeCallId) {
+          incomingCallPayload = { callId: snap.key, ...data };
+          activeCallId = snap.key;
+          activeCallPeer = data.caller;
+          isCallInitiator = false;
+          openCallOverlay(data.caller, data.callType || "audio", "Incoming call...", true);
         }
-      } catch (err) {
-        document.getElementById("call-status-label").textContent = "Allow microphone/camera permissions to connect calls.";
-      }
+      });
     }
 
     async function acceptIncomingCall() {
       if (!incomingCallPayload || !db) return;
-      const { roomId, callType, fromUserId } = incomingCallPayload;
-      const isVideo = callType === "Video";
-
-      document.getElementById("accept-call-btn").style.display = "none";
-      document.getElementById("flip-cam-btn").style.display = isVideo ? "flex" : "none";
-      document.getElementById("call-status-label").textContent = "Connecting...";
-
-      extraState.calls.unshift({
-        id: "c_" + Date.now(),
-        target: `@${incomingCallPayload.fromUsername || "user"}`,
-        type: `${callType} (Incoming)`,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      persistAll();
-      renderCalls();
+      const { callId, offer, callType } = incomingCallPayload;
+      document.getElementById("acceptCallBtn").style.display = "none";
+      setCallStatus("Connecting...");
 
       try {
-        await setupPeerConnection(roomId, fromUserId, isVideo);
-        const offerSnap = await get(ref(db, `calls/${roomId}/offer`));
-        if (!offerSnap.exists()) {
-          endCall();
-          return;
-        }
-        await pc.setRemoteDescription(new RTCSessionDescription(offerSnap.val()));
-        const answer = await pc.createAnswer();
-        await pc.setLocalDescription(answer);
-        await set(ref(db, `calls/${roomId}/answer`), { type: answer.type, sdp: answer.sdp });
-        await remove(ref(db, `users/${session.userId}/incomingCall`)).catch(() => {});
+        await acquireLocalMedia(callType || "audio");
+        peerConnection = createPeerConnection(callId, callType || "audio");
+        await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+        const answer = await peerConnection.createAnswer();
+        await peerConnection.setLocalDescription(answer);
+
+        callSignalRef = db.ref(`calls/${callId}`);
+        await callSignalRef.update({
+          answer: { type: answer.type, sdp: answer.sdp },
+          status: "connected"
+        });
+
+        callSignalRef.child("callerCandidates").on("child_added", async (snap) => {
+          const cand = snap.val();
+          if (cand && peerConnection) {
+            try { await peerConnection.addIceCandidate(new RTCIceCandidate(cand)); } catch (_) {}
+          }
+        });
+
+        callSignalRef.child("status").on("value", (snap) => {
+          if (snap.val() === "ended") endCurrentCall(false);
+        });
+
+        setCallStatus("Connected");
       } catch (err) {
-        document.getElementById("call-status-label").textContent = "Could not access microphone/camera.";
+        setCallStatus(err.message || "Failed to answer");
       }
     }
 
-    async function endCall(notifyRemote = true) {
-      clearCallListeners();
-      if (notifyRemote && db) {
-        if (activeCallRoomId) {
-          set(ref(db, `calls/${activeCallRoomId}/ended`), true).catch(() => {});
-        }
-        if (activeCallPeerId) {
-          remove(ref(db, `users/${activeCallPeerId}/incomingCall`)).catch(() => {});
-        }
-        if (session.userId) {
-          remove(ref(db, `users/${session.userId}/incomingCall`)).catch(() => {});
-        }
+    function toggleMute() {
+      if (!localStream) return;
+      isMuted = !isMuted;
+      localStream.getAudioTracks().forEach((t) => (t.enabled = !isMuted));
+      document.getElementById("muteBtn").textContent = isMuted ? "Unmute" : "Mute";
+    }
+
+    function toggleCamera() {
+      if (!localStream) return;
+      isCameraOff = !isCameraOff;
+      localStream.getVideoTracks().forEach((t) => (t.enabled = !isCameraOff));
+      document.getElementById("camBtn").textContent = isCameraOff ? "Cam On" : "Camera";
+    }
+
+    function endCurrentCall(notifyRemote = true) {
+      if (notifyRemote && callSignalRef && db) {
+        callSignalRef.update({ status: "ended" }).catch(() => {});
       }
-      if (pc) { try { pc.close(); } catch (_) {} pc = null; }
+      if (callSignalRef) {
+        callSignalRef.off();
+        callSignalRef = null;
+      }
+      if (peerConnection) {
+        peerConnection.close();
+        peerConnection = null;
+      }
       if (localStream) {
         localStream.getTracks().forEach((t) => t.stop());
         localStream = null;
       }
-      activeCallRoomId = null;
-      activeCallPeerId = null;
+      const rv = document.getElementById("remoteVideo");
+      const ra = document.getElementById("remoteAudio");
+      const lv = document.getElementById("localVideo");
+      if (rv) rv.srcObject = null;
+      if (ra) ra.srcObject = null;
+      if (lv) lv.srcObject = null;
+
+      activeCallId = null;
+      activeCallPeer = null;
       incomingCallPayload = null;
+      isCallInitiator = false;
       isMuted = false;
-      document.getElementById("mute-call-btn").textContent = "🎙️";
-      document.getElementById("call-overlay").classList.remove("open");
+      isCameraOff = false;
+      document.getElementById("muteBtn").textContent = "Mute";
+      document.getElementById("camBtn").textContent = "Camera";
+      document.getElementById("callOverlay").classList.remove("open");
     }
 
-    document.getElementById("thread-voice-btn").addEventListener("click", () => startCall("Voice"));
-    document.getElementById("thread-video-btn").addEventListener("click", () => startCall("Video"));
-    document.getElementById("quick-voice-call-btn").addEventListener("click", () => startCall("Voice"));
-    document.getElementById("quick-video-call-btn").addEventListener("click", () => startCall("Video"));
-    document.getElementById("accept-call-btn").addEventListener("click", acceptIncomingCall);
-    document.getElementById("hangup-call-btn").addEventListener("click", () => endCall(true));
+    // Boot sequence
+    (async function bootRide() {
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || "dark"; } catch (_) {}
+      applyTheme(savedTheme);
 
-    document.getElementById("mute-call-btn").addEventListener("click", () => {
-      if (!localStream) return;
-      isMuted = !isMuted;
-      localStream.getAudioTracks().forEach((t) => { t.enabled = !isMuted; });
-      document.getElementById("mute-call-btn").textContent = isMuted ? "🔇" : "🎙️";
-    });
+      const firebaseReady = initFirebase();
+      const restoredSession = await loadPersistentSession();
 
-    document.getElementById("flip-cam-btn").addEventListener("click", async () => {
-      if (!localStream || !pc) return;
-      facingMode = facingMode === "user" ? "environment" : "user";
-      try {
-        const newStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode } });
-        const newVideoTrack = newStream.getVideoTracks()[0];
-        const sender = pc.getSenders().find((s) => s.track && s.track.kind === "video");
-        if (sender) await sender.replaceTrack(newVideoTrack);
-        localStream.getVideoTracks().forEach((t) => t.stop());
-        localStream.removeTrack(localStream.getVideoTracks()[0]);
-        localStream.addTrack(newVideoTrack);
-        document.getElementById("local-video").srcObject = localStream;
-      } catch (_) {}
-    });
+      if (restoredSession && restoredSession.username) {
+        currentUser = {
+          userId: restoredSession.userId || `u_${restoredSession.username}`,
+          username: normalizeUsername(restoredSession.username),
+          photoData: restoredSession.photoData || "",
+          contacts: restoredSession.contacts || {}
+        };
+        await savePersistentSession(currentUser);
 
-    // ---------- Secondary Tabs (Updates, Calls, Communities, You) ----------
-    function startStatusesListener() {
-      if (!db) return;
-      if (unsubStatuses) unsubStatuses();
-      unsubStatuses = onValue(ref(db, "statuses"), (snap) => {
-        if (!snap.exists()) return;
-        const list = Object.values(snap.val() || {}).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 25);
-        if (list.length) {
-          extraState.statuses = list;
-          persistAll();
-          renderUpdates();
+        if (firebaseReady && db) {
+          await db.ref(`users/${currentUser.userId}/profile`).update({
+            userId: currentUser.userId,
+            username: currentUser.username,
+            photoData: currentUser.photoData || "",
+            updatedAt: Date.now()
+          });
+          await db.ref(`usernames/${currentUser.username}`).update({
+            userId: currentUser.userId,
+            username: currentUser.username,
+            photoData: currentUser.photoData || "",
+            updatedAt: Date.now()
+          });
+          listenForIncomingCalls();
+          listenForStatuses();
         }
-      });
-    }
 
-    function renderUpdates() {
-      const strip = document.getElementById("status-strip");
-      const feed = document.getElementById("status-feed");
-      strip.innerHTML = extraState.statuses.map((s) => `
-        <div class="status-chip-item">
-          <div class="avatar ring" style="width:48px;height:48px;font-size:16px;">${escapeHtml((s.author.replace(/^@/, "")[0] || "R").toUpperCase())}</div>
-          <span>${escapeHtml(s.author)}</span>
-        </div>`).join("");
-      feed.innerHTML = extraState.statuses.map((s) => `
-        <div class="card">
-          <p class="card-title">${escapeHtml(s.author)} <span style="font-size:12px;color:var(--muted);font-weight:400;">· ${escapeHtml(s.time)}</span></p>
-          <p class="card-desc">${escapeHtml(s.text)}</p>
-        </div>`).join("");
-    }
-
-    function renderCalls() {
-      document.getElementById("nav-calls-badge").textContent = String(extraState.calls.length);
-      const list = document.getElementById("call-logs-list");
-      if (!extraState.calls.length) {
-        list.innerHTML = `<div class="card"><p class="card-desc">No call history yet.</p></div>`;
-        return;
+        document.getElementById("bottomNav").style.display = "grid";
+        switchTab("chats");
+      } else {
+        renderLoginScreen();
       }
-      list.innerHTML = extraState.calls.map((c) => `
-        <div class="card">
-          <p class="card-title">${escapeHtml(c.target)} (${escapeHtml(c.type)})</p>
-          <p class="card-desc">${escapeHtml(c.time)}</p>
-        </div>`).join("");
-    }
-
-    function renderCommunities() {
-      const groups = chats.filter((c) => c.isGroup);
-      const list = document.getElementById("groups-list");
-      if (!groups.length) {
-        list.innerHTML = `<div class="card"><p class="card-desc">No groups yet.</p></div>`;
-        return;
-      }
-      list.innerHTML = groups.map((g) => `
-        <div class="card" style="cursor:pointer;" data-gid="${escapeHtml(g.id)}">
-          <p class="card-title">👥 ${escapeHtml(g.name)}</p>
-          <p class="card-desc">${escapeHtml(g.lastMessage || "Tap to open group")} · ${escapeHtml(g.time)}</p>
-        </div>`).join("");
-      list.querySelectorAll("[data-gid]").forEach((el) => {
-        el.addEventListener("click", () => openThread(el.dataset.gid));
-      });
-    }
-
-    document.getElementById("post-status-btn").addEventListener("click", () => openAppModal("status"));
-    document.getElementById("create-group-btn").addEventListener("click", () => openAppModal("group"));
-
-    const profilePhotoInput = document.getElementById("profile-photo-input");
-    document.getElementById("change-photo-btn").addEventListener("click", () => profilePhotoInput.click());
-    profilePhotoInput.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      session.photoData = await compressImageFile(file, 320, 0.75);
-      persistAll();
-      updateProfileUI();
-      if (db && session.userId && session.username) await registerPresenceAndProfile();
-      profilePhotoInput.value = "";
-    });
-
-    document.getElementById("change-username-btn").addEventListener("click", () => {
-      document.getElementById("username-input").value = session.username || "";
-      validateUsernameInput();
-      showScreen("username");
-    });
-
-    document.getElementById("toggle-theme-btn").addEventListener("click", () => {
-      session.theme = session.theme === "light" ? "dark" : "light";
-      persistAll();
-      applyTheme();
-    });
-
-    document.getElementById("chats-more-btn").addEventListener("click", () => {
-      session.theme = session.theme === "light" ? "dark" : "light";
-      persistAll();
-      applyTheme();
-    });
-
-    document.getElementById("chats-profile-btn").addEventListener("click", () => showScreen("you"));
-    document.getElementById("flush-queue-btn").addEventListener("click", async () => {
-      await flushPendingQueue();
-      alert("Offline queue synced.");
-    });
-
-    document.querySelectorAll(".nav-item").forEach((nav) => {
-      nav.addEventListener("click", () => {
-        const tab = nav.dataset.tab;
-        showScreen(tab);
-        if (tab === "updates") renderUpdates();
-        if (tab === "calls") renderCalls();
-        if (tab === "communities") renderCommunities();
-        if (tab === "you") updateProfileUI();
-      });
-    });
-
-    document.querySelectorAll(".pill-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        showArchivedOnly = false;
-        document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderChats();
-      });
-    });
-
-    document.getElementById("chat-search").addEventListener("input", renderChats);
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    // ---------- Boot ----------
-    applyTheme();
-    updateProfileUI();
-    renderChats();
-    renderUpdates();
-    renderCalls();
-    renderCommunities();
-    initFirebase();
+    })();
   </script>
 </body>
 </html>
