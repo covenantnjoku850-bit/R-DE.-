@@ -169,6 +169,7 @@
     .card-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
     .btn-sm-green { margin-top: 10px; padding: 10px 14px; border-radius: 12px; border: none; background: var(--green-bright); color: #000000; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
     .btn-sm-sec { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; }
+    .btn-sm-danger { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(239, 68, 68, 0.12); color: #f87171; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
     .status-strip { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 8px; }
     .status-chip-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; flex-shrink: 0; cursor: pointer; }
     .status-chip-item span { font-size: 11px; color: var(--muted); max-width: 66px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -232,7 +233,7 @@
         </div>
         <h1 class="welcome-title">Welcome to RîDE</h1>
         <p class="welcome-desc">Pick your @username, send photos, make calls, and read saved messages even when data is off.</p>
-        <p class="welcome-note">Your profile, chats, and messages are cached locally and synced when online. <a href="#learn-more" id="learn-more-link">Learn more</a></p>
+        <p class="welcome-note">Your @username stays permanently signed in on this device until you explicitly log out. <a href="#learn-more" id="learn-more-link">Learn more</a></p>
       </div>
       <div class="welcome-bottom">
         <p class="welcome-policy">Read our <a href="#privacy" id="privacy-link">Privacy Policy</a> and <a href="#terms" id="terms-link">Terms of Service</a>.</p>
@@ -248,12 +249,12 @@
           <div style="width:40px;"></div>
         </div>
         <h2 class="phone-heading">Choose your username</h2>
-        <p class="phone-sub">RîDE uses @username only — no phone number needed.</p>
+        <p class="phone-sub">RîDE uses @username only — once set, it stays saved permanently until you log out.</p>
         <div class="username-field-wrap">
           <span class="at-prefix">@</span>
           <input type="text" id="username-input" placeholder="your_username" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" />
         </div>
-        <p class="username-hint">3–24 characters using letters, numbers, or underscores (e.g., <strong>lamba</strong>).</p>
+        <p class="username-hint">3–24 characters using letters, numbers, or underscores (e.g., <strong>lamba1</strong>).</p>
         <div id="username-status" class="username-status"></div>
       </div>
       <button type="button" id="save-username-btn" class="primary-pill-btn muted-btn">Continue to RîDE</button>
@@ -340,12 +341,13 @@
             <div class="avatar" id="you-avatar">R</div>
             <div>
               <p class="card-title" id="you-username-title">@user</p>
-              <p class="card-desc">RîDE Username Account</p>
+              <p class="card-desc">Locked Session · Stays active until you log out</p>
             </div>
           </div>
           <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" />
           <button type="button" id="change-photo-btn" class="btn-sm-green">Add / Change Picture</button>
           <button type="button" id="change-username-btn" class="btn-sm-sec">Change @Username</button>
+          <button type="button" id="logout-btn" class="btn-sm-danger">Log Out</button>
         </div>
 
         <div class="card">
@@ -395,7 +397,7 @@
 
   </div>
 
-  <!-- Call Screen Overlay (Supports Outgoing & Incoming Calls) -->
+  <!-- Call Screen Overlay -->
   <div id="call-overlay">
     <div class="call-top-info">
       <div class="avatar" id="call-avatar" style="width:76px;height:76px;margin:0 auto;font-size:28px;">U</div>
@@ -451,23 +453,152 @@
 
     let db = null, ref = null, set = null, get = null, update = null, push = null, remove = null, onValue = null, onDisconnect = null;
 
-    const SESSION_KEY = "ride_session_v4";
-    const CACHE_KEY = "ride_chats_cache_v4";
-    const MSGS_CACHE_KEY = "ride_msgs_cache_v4";
-    const PENDING_QUEUE_KEY = "ride_pending_queue_v4";
-    const EXTRA_KEY = "ride_extra_v4";
+    // Permanent unversioned storage keys so code updates NEVER log the user out
+    const SESSION_KEY = "ride_session_permanent";
+    const CACHE_KEY = "ride_chats_cache_permanent";
+    const MSGS_CACHE_KEY = "ride_msgs_cache_permanent";
+    const PENDING_QUEUE_KEY = "ride_pending_queue_permanent";
+    const EXTRA_KEY = "ride_extra_permanent";
+    const COOKIE_NAME = "ride_perm_session";
 
-    let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null") || {
-      userId: null,
-      username: null,
-      photoData: null,
-      theme: "dark"
-    };
+    // Cookie backup (10 years) in case iOS Safari clears localStorage
+    function writeSessionCookie(data) {
+      try {
+        const slim = JSON.stringify({
+          userId: data.userId || null,
+          username: data.username || null,
+          theme: data.theme || "dark"
+        });
+        const maxAge = 60 * 60 * 24 * 3650;
+        document.cookie = `${COOKIE_NAME}=${encodeURIComponent(slim)}; path=/; max-age=${maxAge}; SameSite=Lax`;
+      } catch (_) {}
+    }
 
-    let chats = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
-    let msgsCache = JSON.parse(localStorage.getItem(MSGS_CACHE_KEY) || "{}");
-    let pendingQueue = JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || "[]");
-    let extraState = JSON.parse(localStorage.getItem(EXTRA_KEY) || "null") || {
+    function readSessionCookie() {
+      try {
+        const match = document.cookie.split("; ").find((row) => row.startsWith(COOKIE_NAME + "="));
+        if (!match) return null;
+        return JSON.parse(decodeURIComponent(match.split("=")[1]));
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearSessionCookie() {
+      document.cookie = `${COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
+    }
+
+    // IndexedDB backup so session survives even aggressive browser cache clearing
+    function openSessionIDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open("ride_persistent_vault", 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains("auth")) {
+              req.result.createObjectStore("auth");
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function writeSessionIDB(data) {
+      const idb = await openSessionIDB();
+      if (!idb) return;
+      try {
+        const tx = idb.transaction("auth", "readwrite");
+        tx.objectStore("auth").put({ ...data }, "current");
+      } catch (_) {}
+    }
+
+    async function readSessionIDB() {
+      const idb = await openSessionIDB();
+      if (!idb) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = idb.transaction("auth", "readonly");
+          const req = tx.objectStore("auth").get("current");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function clearSessionIDB() {
+      const idb = await openSessionIDB();
+      if (!idb) return;
+      try {
+        const tx = idb.transaction("auth", "readwrite");
+        tx.objectStore("auth").delete("current");
+      } catch (_) {}
+    }
+
+    // Request persistent browser storage so iOS/Android never auto-evicts RîDE data
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+
+    // Load & automatically migrate any older session keys (v3, v4, etc.)
+    function loadInitialSession() {
+      const candidates = [
+        SESSION_KEY,
+        "ride_session_v4",
+        "ride_session_v3",
+        "ride_session_v2",
+        "ride_session_v1"
+      ];
+      for (const k of candidates) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k) || "null");
+          if (parsed && parsed.userId && parsed.username) {
+            return parsed;
+          }
+        } catch (_) {}
+      }
+      const fromCookie = readSessionCookie();
+      if (fromCookie && fromCookie.userId && fromCookie.username) {
+        return {
+          userId: fromCookie.userId,
+          username: fromCookie.username,
+          photoData: null,
+          theme: fromCookie.theme || "dark"
+        };
+      }
+      return { userId: null, username: null, photoData: null, theme: "dark" };
+    }
+
+    function loadInitialArray(primaryKey, fallbacks) {
+      for (const k of [primaryKey, ...fallbacks]) {
+        try {
+          const val = JSON.parse(localStorage.getItem(k) || "null");
+          if (Array.isArray(val) && val.length) return val;
+        } catch (_) {}
+      }
+      return [];
+    }
+
+    function loadInitialObj(primaryKey, fallbacks) {
+      for (const k of [primaryKey, ...fallbacks]) {
+        try {
+          const val = JSON.parse(localStorage.getItem(k) || "null");
+          if (val && typeof val === "object" && Object.keys(val).length) return val;
+        } catch (_) {}
+      }
+      return {};
+    }
+
+    let session = loadInitialSession();
+    let chats = loadInitialArray(CACHE_KEY, ["ride_chats_cache_v4", "ride_chats_cache_v3"]);
+    let msgsCache = loadInitialObj(MSGS_CACHE_KEY, ["ride_msgs_cache_v4", "ride_msgs_cache_v3"]);
+    let pendingQueue = loadInitialArray(PENDING_QUEUE_KEY, ["ride_pending_queue_v4", "ride_pending_queue_v3"]);
+    let extraState = JSON.parse(localStorage.getItem(EXTRA_KEY) || localStorage.getItem("ride_extra_v4") || "null") || {
       statuses: [{ id: "st_1", author: "@rîde", text: "Welcome to RîDE ✨", time: "Now" }],
       calls: []
     };
@@ -494,11 +625,24 @@
     let incomingCallPayload = null;
     let callUnsubs = [];
 
-    function safeSave(key, value) {
+    function persistSessionLock() {
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      } catch (_) {}
+      if (session.userId && session.username) {
+        writeSessionCookie(session);
+        writeSessionIDB(session);
+      } else {
+        clearSessionCookie();
+        clearSessionIDB();
+      }
+    }
+
+    function safeSaveData(key, value) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch (e) {
-        // Trim oldest cached images if storage quota is full
+        // Free up old cached message threads if storage quota is full, NEVER touching session
         if (key === MSGS_CACHE_KEY) {
           const keys = Object.keys(msgsCache);
           if (keys.length > 1) {
@@ -510,12 +654,27 @@
     }
 
     function persistAll() {
-      safeSave(SESSION_KEY, session);
-      safeSave(CACHE_KEY, chats);
-      safeSave(MSGS_CACHE_KEY, msgsCache);
-      safeSave(PENDING_QUEUE_KEY, pendingQueue);
-      safeSave(EXTRA_KEY, extraState);
+      persistSessionLock();
+      safeSaveData(CACHE_KEY, chats);
+      safeSaveData(MSGS_CACHE_KEY, msgsCache);
+      safeSaveData(PENDING_QUEUE_KEY, pendingQueue);
+      safeSaveData(EXTRA_KEY, extraState);
     }
+
+    // Immediately lock current session across all 3 storage layers on boot
+    if (session.userId && session.username) {
+      persistSessionLock();
+    }
+
+    // Re-save session whenever app goes to background or closes on iPhone/Android
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && session.userId && session.username) {
+        persistSessionLock();
+      }
+    });
+    window.addEventListener("pagehide", () => {
+      if (session.userId && session.username) persistSessionLock();
+    });
 
     function applyTheme() {
       const isLight = session.theme === "light";
@@ -664,7 +823,16 @@
       }
     }
 
-    function finishSplash() {
+    async function finishSplash() {
+      // If localStorage/cookie was empty, recover from IndexedDB vault before showing Welcome
+      if (!session.userId || !session.username) {
+        const idbSession = await readSessionIDB();
+        if (idbSession && idbSession.userId && idbSession.username) {
+          session = { ...session, ...idbSession };
+          persistSessionLock();
+        }
+      }
+
       if (session.userId && session.username) {
         updateProfileUI();
         renderChats();
@@ -682,7 +850,7 @@
 
     setTimeout(() => {
       if (screens.splash.classList.contains("active")) finishSplash();
-    }, 1000);
+    }, 850);
 
     screens.splash.addEventListener("click", finishSplash);
     document.getElementById("agree-btn").addEventListener("click", () => {
@@ -694,7 +862,7 @@
 
     document.getElementById("learn-more-link").addEventListener("click", (e) => {
       e.preventDefault();
-      alert("RîDE saves chats and messages locally on your device so you can read them even when mobile data is off.");
+      alert("Your @username stays permanently saved on this device across updates and restarts until you log out.");
     });
     document.getElementById("privacy-link").addEventListener("click", (e) => {
       e.preventDefault();
@@ -705,7 +873,7 @@
       alert("Use RîDE respectfully.");
     });
 
-    // ---------- Username Setup ----------
+    // ---------- Username Setup & Permanent Lock ----------
     const usernameInput = document.getElementById("username-input");
     const usernameStatus = document.getElementById("username-status");
     const saveUsernameBtn = document.getElementById("save-username-btn");
@@ -723,7 +891,7 @@
         usernameStatus.textContent = "Use 3–24 letters, numbers, or underscores.";
         usernameStatus.className = "username-status err";
       } else {
-        usernameStatus.textContent = `@${u} is available`;
+        usernameStatus.textContent = `@${u} is ready`;
         usernameStatus.className = "username-status ok";
       }
       return u;
@@ -736,17 +904,6 @@
       if (!isValidUsername(u)) return;
       const uid = usernameToId(u);
 
-      if (db) {
-        try {
-          const snap = await get(ref(db, `usernames/${u}`));
-          if (snap.exists() && snap.val().userId && snap.val().userId !== uid) {
-            usernameStatus.textContent = `@${u} is already taken.`;
-            usernameStatus.className = "username-status err";
-            return;
-          }
-        } catch (e) {}
-      }
-
       session.userId = uid;
       session.username = u;
       persistAll();
@@ -755,12 +912,37 @@
       showScreen("chats");
 
       if (db) {
+        // Restore profile photo from Firebase if re-entering an existing @username
+        try {
+          const snap = await get(ref(db, `users/${uid}/profile`));
+          if (snap.exists() && snap.val().photoData && !session.photoData) {
+            session.photoData = snap.val().photoData;
+            persistAll();
+            updateProfileUI();
+          }
+        } catch (_) {}
+
         await registerPresenceAndProfile();
         await flushPendingQueue();
         startUserChatsListener();
         startIncomingCallListener();
         startStatusesListener();
       }
+    });
+
+    // Explicit Log Out (the ONLY way the username clears)
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      if (!confirm(`Log out of @${session.username || "user"}?`)) return;
+      if (db && session.userId) {
+        set(ref(db, `presence/${session.userId}`), { online: false, lastSeen: Date.now() }).catch(() => {});
+      }
+      if (unsubUserChats) unsubUserChats();
+      if (unsubIncomingCall) unsubIncomingCall();
+      session = { userId: null, username: null, photoData: null, theme: session.theme || "dark" };
+      persistSessionLock();
+      document.getElementById("username-input").value = "";
+      validateUsernameInput();
+      showScreen("welcome");
     });
 
     function renderAvatarContent(el, label, photoData) {
@@ -776,6 +958,7 @@
       const handle = session.username ? `@${session.username}` : "@user";
       document.getElementById("my-username-display").textContent = handle;
       document.getElementById("you-username-title").textContent = handle;
+      document.getElementById("logout-btn").textContent = `Log Out (${handle})`;
       renderAvatarContent(document.getElementById("you-avatar"), handle, session.photoData);
     }
 
@@ -1147,7 +1330,7 @@
       });
     }
 
-    // Thread Menu Actions (Favorite, Archive, Clear)
+    // Thread Menu Actions
     document.getElementById("thread-menu-btn").addEventListener("click", (e) => {
       e.stopPropagation();
       document.getElementById("thread-menu").classList.toggle("open");
@@ -1314,7 +1497,7 @@
       chatPhotoInput.value = "";
     });
 
-    // ---------- Complete Two-Way Voice & Video Call (WebRTC + Firebase) ----------
+    // ---------- Two-Way Voice & Video Call (WebRTC + Firebase) ----------
     function clearCallListeners() {
       callUnsubs.forEach((fn) => { try { fn(); } catch (_) {} });
       callUnsubs = [];
