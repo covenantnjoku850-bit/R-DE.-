@@ -16,7 +16,27 @@
       --green-bright: #25d366;
       --green-dark: #005c4b;
       --white-btn: #f0f2f5;
+      --thread-bg: #0b141a;
+      --in-bubble: #1f2c34;
+      --out-bubble: #005c4b;
     }
+
+    body.light-mode {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-2: #eef2f0;
+      --border: #dce3df;
+      --text: #111b21;
+      --muted: #54656f;
+      --green: #008069;
+      --green-bright: #00a884;
+      --green-dark: #d9fdd3;
+      --white-btn: #111b21;
+      --thread-bg: #efeae2;
+      --in-bubble: #ffffff;
+      --out-bubble: #d9fdd3;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
@@ -35,219 +55,211 @@
       box-shadow: 0 12px 32px rgba(0, 168, 132, 0.35);
       border: 1.5px solid rgba(255, 255, 255, 0.22); position: relative;
     }
-    .ri-emblem::after { content: ""; position: absolute; inset: 4px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.14); pointer-events: none; }
-    .ri-mark-text { font-size: 40px; font-weight: 900; letter-spacing: -1.5px; color: #ffffff; line-height: 1; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); user-select: none; }
-    .ri-mark-small { width: 42px; height: 42px; border-radius: 13px; font-size: 20px; box-shadow: 0 4px 12px rgba(0, 168, 132, 0.25); }
+    .ri-mark-text { font-size: 40px; font-weight: 900; letter-spacing: -1.5px; color: #ffffff; line-height: 1; user-select: none; }
+    .ri-mark-small { width: 42px; height: 42px; border-radius: 13px; font-size: 20px; }
 
-    #splash-screen { justify-content: space-between; align-items: center; padding: 64px 24px 36px; background: #000000; cursor: pointer; }
+    #splash-screen { justify-content: space-between; align-items: center; padding: 64px 24px 36px; background: #000000; color: #ffffff; cursor: pointer; }
     .splash-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
-    .splash-name { font-size: 28px; font-weight: 800; letter-spacing: 0.6px; color: #ffffff; }
-    .splash-footer { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.4; }
-    .splash-footer strong { display: block; color: #d1d7db; font-size: 15px; letter-spacing: 0.3px; margin-top: 2px; }
+    .splash-name { font-size: 28px; font-weight: 800; letter-spacing: 0.6px; }
+    .splash-footer { text-align: center; color: #8696a0; font-size: 13px; line-height: 1.4; }
+    .splash-footer strong { display: block; color: #d1d7db; font-size: 15px; margin-top: 2px; }
 
     #welcome-screen { justify-content: space-between; padding: 44px 24px 32px; text-align: center; }
     .welcome-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .welcome-graphic { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 28px; }
-    .badge-bubble { width: 46px; height: 46px; border-radius: 14px; background: #142620; border: 1px solid #1f3d33; color: var(--green-bright); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
-    .welcome-title { font-size: 26px; font-weight: 700; line-height: 1.25; margin: 0 0 14px; color: #ffffff; }
+    .badge-bubble { width: 46px; height: 46px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); color: var(--green-bright); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+    .welcome-title { font-size: 26px; font-weight: 700; line-height: 1.25; margin: 0 0 14px; }
     .welcome-desc { font-size: 15px; line-height: 1.48; color: var(--muted); margin: 0 0 18px; max-width: 340px; }
-    .welcome-note { font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 340px; margin: 0; }
+    .welcome-note, .welcome-policy { font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 340px; margin: 0; }
     .welcome-note a, .welcome-policy a { color: #53bdeb; text-decoration: none; }
-    .welcome-bottom { display: flex; flex-direction: column; gap: 18px; }
-    .welcome-policy { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
-    .primary-pill-btn { width: 100%; padding: 14px 20px; border-radius: 999px; border: none; background: var(--white-btn); color: #0b141a; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .primary-pill-btn.muted-btn { background: #1f2c34; color: #667781; }
-    .primary-pill-btn.ready-btn { background: var(--green); color: #06100d; }
+    .welcome-bottom { display: flex; flex-direction: column; gap: 18px; align-items: center; }
+    .primary-pill-btn { width: 100%; padding: 14px 20px; border-radius: 999px; border: none; background: var(--white-btn); color: var(--bg); font-size: 15px; font-weight: 700; cursor: pointer; }
+    .primary-pill-btn.muted-btn { background: var(--surface-2); color: var(--muted); }
+    .primary-pill-btn.ready-btn { background: var(--green); color: #ffffff; }
 
-    #phone-screen, #username-screen { padding: 16px 20px 28px; justify-content: space-between; }
+    #username-screen { padding: 16px 20px 28px; justify-content: space-between; }
     .top-icon-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .circle-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: #182229; color: var(--text); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .circle-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .phone-heading { text-align: center; font-size: 22px; font-weight: 700; margin: 0 0 10px; }
-    .phone-sub { text-align: center; font-size: 14px; line-height: 1.45; color: #d1d7db; margin: 0 0 24px; }
-    .phone-sub span { color: var(--muted); display: block; margin-top: 2px; }
-    .country-box { border-bottom: 1.5px solid var(--green); padding: 12px 4px; display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 600; margin-bottom: 14px; }
-    .country-box select { background: transparent; color: #ffffff; border: none; font-size: 17px; font-weight: 600; width: 100%; outline: none; }
-    .number-row { display: flex; align-items: center; gap: 10px; border-bottom: 1.5px solid #2a3942; padding: 10px 4px; margin-bottom: 16px; }
-    .dial-code { min-width: 66px; padding: 8px 10px; border-radius: 8px; background: #182229; color: var(--muted); font-size: 16px; font-weight: 600; text-align: center; }
-    .number-row input { flex: 1; background: transparent; border: none; color: #ffffff; font-size: 18px; outline: none; }
-    .quick-numbers { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
-    .num-chip { background: #182229; color: #e9edef; border: 1px solid #26343d; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
-
+    .phone-sub { text-align: center; font-size: 14px; line-height: 1.45; color: var(--muted); margin: 0 0 24px; }
     .username-field-wrap { border-bottom: 1.5px solid var(--green); padding: 10px 6px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
     .at-prefix { font-size: 20px; font-weight: 800; color: var(--green-bright); }
-    .username-field-wrap input { flex: 1; background: transparent; border: none; color: #ffffff; font-size: 18px; font-weight: 600; outline: none; }
+    .username-field-wrap input { flex: 1; background: transparent; border: none; color: var(--text); font-size: 18px; font-weight: 600; outline: none; }
     .username-hint { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.45; margin-bottom: 12px; }
     .username-status { font-size: 13px; text-align: center; min-height: 18px; font-weight: 600; }
-    .username-status.err { color: #f59e9e; }
-    .username-status.ok { color: #7ef9c0; }
+    .username-status.err { color: #f87171; }
+    .username-status.ok { color: var(--green-bright); }
 
-    #chats-screen { padding-bottom: 76px; }
+    #chats-screen, .tab-screen { padding-bottom: 84px; }
     .chats-header { padding: 14px 16px 8px; display: flex; justify-content: space-between; align-items: center; }
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .green-plus-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--green-bright); color: #000000; font-size: 24px; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .chats-big-title { font-size: 32px; font-weight: 800; padding: 2px 16px 4px; margin: 0; letter-spacing: -0.4px; }
+    .chats-big-title { font-size: 32px; font-weight: 800; padding: 2px 16px 6px; margin: 0; letter-spacing: -0.4px; }
     .me-handle-bar { padding: 0 16px 10px; font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
-    .me-handle-pill { color: #7ef9c0; font-weight: 700; }
+    .me-handle-pill { color: var(--green-bright); font-weight: 700; }
     .search-wrap { padding: 0 16px 12px; }
-    .search-box { width: 100%; background: #1c272e; border: none; border-radius: 999px; padding: 11px 16px; color: var(--text); font-size: 15px; outline: none; }
+    .search-box { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 11px 16px; color: var(--text); font-size: 15px; outline: none; }
     .filter-pills { display: flex; gap: 8px; padding: 0 16px 10px; overflow-x: auto; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
-    .pill-btn { flex: 0 0 auto; background: #182229; color: var(--muted); border: none; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .pill-btn.active { background: #14362b; color: #7ef9c0; }
+    .pill-btn { flex: 0 0 auto; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .pill-btn.active { background: rgba(0, 168, 132, 0.18); color: var(--green-bright); border-color: rgba(0, 168, 132, 0.4); }
     .archived-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; color: var(--muted); font-size: 15px; font-weight: 600; cursor: pointer; }
     .archived-left { display: flex; align-items: center; gap: 20px; }
     .chat-list { display: flex; flex-direction: column; }
-    .chat-item { display: flex; align-items: center; gap: 13px; padding: 11px 16px; cursor: pointer; transition: background 0.12s ease; }
-    .chat-item:active { background: #111b21; }
-    .avatar { width: 52px; height: 52px; border-radius: 50%; background: #23313a; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #ffffff; flex-shrink: 0; }
+    .chat-item { display: flex; align-items: center; gap: 13px; padding: 11px 16px; cursor: pointer; }
+    .chat-item:active { background: var(--surface); }
+
+    .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: var(--text); flex-shrink: 0; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar.ring { box-shadow: 0 0 0 2.5px var(--green-bright); }
-    .avatar.group-av { background: #173a32; color: #4be89c; border-radius: 16px; }
+    .avatar.group-av { border-radius: 16px; }
+
     .chat-body { flex: 1; min-width: 0; }
     .chat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 3px; }
-    .chat-name { font-size: 16px; font-weight: 600; color: #f5f7f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-name { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .chat-sub-handle { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 6px; }
     .chat-time { font-size: 12px; color: var(--muted); flex-shrink: 0; }
     .chat-time.unread { color: var(--green-bright); font-weight: 700; }
     .chat-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .chat-preview { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .unread-badge { background: var(--green-bright); color: #000000; font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; flex-shrink: 0; }
-    .ai-fab { position: fixed; right: 18px; bottom: 84px; background: #182229; border: 1px solid #2b3942; color: #e9edef; border-radius: 16px; padding: 11px 16px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55); cursor: pointer; z-index: 20; }
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: 68px; background: rgba(11, 20, 26, 0.96); border-top: 1px solid #1d2930; display: grid; grid-template-columns: repeat(5, 1fr); z-index: 25; }
-    .nav-item { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer; position: relative; }
-    .nav-item.active { color: #ffffff; }
-    .nav-icon-wrap { position: relative; font-size: 18px; line-height: 1; }
-    .nav-pill-badge { position: absolute; top: -5px; right: -11px; background: #23313a; color: #e9edef; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 999px; }
-    .nav-pill-badge.green { background: var(--green-bright); color: #000000; }
 
-    #thread-screen { background: #0b141a; }
+    .ai-fab { position: fixed; right: 18px; bottom: 84px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 16px; padding: 11px 16px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); cursor: pointer; z-index: 20; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: 68px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 25; }
+    .nav-item { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer; position: relative; }
+    .nav-item.active { color: var(--text); }
+    .nav-icon-wrap { position: relative; font-size: 18px; line-height: 1; }
+    .nav-pill-badge { position: absolute; top: -5px; right: -11px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 999px; }
+    .nav-pill-badge.green { background: var(--green-bright); color: #000000; border: none; }
+
+    /* Thread Screen */
+    #thread-screen { background: var(--thread-bg); }
     .thread-header { background: var(--surface); padding: 10px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
     .back-link-btn { background: transparent; border: none; color: var(--text); font-size: 20px; padding: 4px 6px; cursor: pointer; }
     .thread-meta { flex: 1; min-width: 0; }
     .thread-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .thread-sub { font-size: 12px; color: var(--muted); }
+    .call-action-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+
     .messages-box { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
     .bubble { max-width: 80%; padding: 8px 11px; border-radius: 10px; font-size: 14px; line-height: 1.35; word-break: break-word; }
-    .bubble.in { align-self: flex-start; background: var(--surface-2); border-top-left-radius: 2px; }
-    .bubble.out { align-self: flex-end; background: var(--green-dark); border-top-right-radius: 2px; }
-    .bubble-time { font-size: 10px; color: rgba(233, 237, 239, 0.65); text-align: right; margin-top: 3px; }
-    .thread-composer { background: var(--surface); padding: 8px 10px; display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border); }
-    .thread-composer input { flex: 1; background: var(--surface-2); border: none; border-radius: 22px; padding: 11px 14px; color: var(--text); font-size: 14px; outline: none; }
-    .send-circle { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--green); color: #06100d; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .bubble.in { align-self: flex-start; background: var(--in-bubble); border-top-left-radius: 2px; }
+    .bubble.out { align-self: flex-end; background: var(--out-bubble); border-top-right-radius: 2px; }
+    .bubble img.chat-img { display: block; max-width: 100%; max-height: 240px; border-radius: 8px; margin-bottom: 6px; cursor: pointer; object-fit: cover; }
+    .bubble-time { font-size: 10px; color: var(--muted); text-align: right; margin-top: 3px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .tick-seen { color: #38bdf8; font-weight: 700; }
+    .tick-online { color: var(--green-bright); font-weight: 700; }
+    .tick-offline { color: var(--muted); font-weight: 700; }
 
+    .thread-composer { background: var(--surface); padding: 8px 10px; display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border); }
+    .thread-composer input[type="text"] { flex: 1; background: var(--surface-2); border: none; border-radius: 22px; padding: 11px 14px; color: var(--text); font-size: 14px; outline: none; }
+    .send-circle { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--green); color: #ffffff; font-size: 16px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+
+    /* Secondary Tabs & Cards */
+    .tab-section { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .card-title { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+    .card-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .btn-sm-green { margin-top: 10px; padding: 10px 14px; border-radius: 12px; border: none; background: var(--green-bright); color: #000000; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
+    .btn-sm-sec { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; }
+    .status-strip { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 8px; }
+    .status-chip-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; flex-shrink: 0; cursor: pointer; }
+    .status-chip-item span { font-size: 11px; color: var(--muted); max-width: 66px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-row { display: flex; align-items: center; gap: 14px; }
+
+    /* Call Overlay */
+    #call-overlay { position: fixed; inset: 0; background: #07100d; color: #ffffff; z-index: 75; display: none; flex-direction: column; justify-content: space-between; padding: 36px 24px 42px; }
+    #call-overlay.open { display: flex; }
+    .call-top-info { text-align: center; margin-top: 24px; }
+    .call-peer-name { font-size: 26px; font-weight: 800; margin: 14px 0 6px; }
+    .call-status-text { font-size: 14px; color: #9ab3a8; }
+    .call-videos { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 420px; width: 100%; margin: 16px auto; }
+    .call-videos video { width: 100%; max-height: 220px; border-radius: 14px; background: #111b21; object-fit: cover; }
+    .call-controls { display: flex; justify-content: center; gap: 20px; }
+    .call-ctrl-btn { width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 20px; cursor: pointer; color: #ffffff; background: #1e2d28; }
+    .call-ctrl-btn.end { background: #ef4444; }
+
+    /* Modal & Lightbox */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
     .modal-title { font-size: 18px; font-weight: 700; margin: 0; }
     .modal-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.4; }
-    .modal-input-wrap { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid #2b3b45; border-radius: 12px; padding: 10px 12px; }
-    .modal-input-wrap input { flex: 1; background: transparent; border: none; color: #ffffff; font-size: 15px; outline: none; }
+    .modal-input-wrap { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .modal-input-wrap input, .modal-input-wrap textarea { flex: 1; background: transparent; border: none; color: var(--text); font-size: 15px; outline: none; font-family: inherit; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
-    .btn-ghost { background: #182229; color: var(--text); border: none; border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .btn-green { background: var(--green-bright); color: #000000; border: none; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
 
-    .sync-dot { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; padding: 3px 10px; border-radius: 999px; background: #182229; color: var(--muted); z-index: 50; display: none; }
-    .sync-dot.on { display: block; color: #7ef9c0; }
-    .sync-dot.off { display: block; color: #f5a97f; }
+    .sync-dot { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); z-index: 50; display: none; }
+    .sync-dot.on { display: block; color: var(--green-bright); }
+    .sync-dot.off { display: block; color: #f59e0b; }
   </style>
 </head>
 <body>
   <div id="sync-dot" class="sync-dot"></div>
   <div class="app-shell">
 
+    <!-- Splash -->
     <section id="splash-screen" class="screen active" title="Tap to continue">
       <div class="splash-center">
-        <div class="ri-emblem" aria-label="Rî icon"><span class="ri-mark-text">Rî</span></div>
+        <div class="ri-emblem"><span class="ri-mark-text">Rî</span></div>
         <div class="splash-name">RîDE</div>
       </div>
       <div class="splash-footer"><span>from</span><strong>RîDE</strong></div>
     </section>
 
+    <!-- Welcome -->
     <section id="welcome-screen" class="screen">
       <div class="welcome-hero">
         <div class="welcome-graphic">
           <div class="badge-bubble">💬</div>
-          <div class="ri-emblem ri-mark-small" aria-hidden="true"><span class="ri-mark-text">Rî</span></div>
+          <div class="ri-emblem ri-mark-small"><span class="ri-mark-text">Rî</span></div>
           <div class="badge-bubble">⚡</div>
         </div>
         <h1 class="welcome-title">Welcome to RîDE</h1>
-        <p class="welcome-desc">Pick your username, add friends by @username, and chat live with saved history.</p>
-        <p class="welcome-note">
-          Your profile, chats, and messages are saved permanently so you can pick up right where you left off. <a href="#learn-more" id="learn-more-link">Learn more</a>
-        </p>
+        <p class="welcome-desc">Pick your @username, send photos, make calls, and read saved messages even when data is off.</p>
+        <p class="welcome-note">Your profile, chats, and messages are cached locally and synced when online. <a href="#learn-more" id="learn-more-link">Learn more</a></p>
       </div>
       <div class="welcome-bottom">
-        <p class="welcome-policy">
-          Please read our <a href="#privacy" id="privacy-link">RîDE Privacy Policy</a>. By continuing, you agree to the <a href="#terms" id="terms-link">RîDE Terms of Service</a>.
-        </p>
+        <p class="welcome-policy">Read our <a href="#privacy" id="privacy-link">Privacy Policy</a> and <a href="#terms" id="terms-link">Terms of Service</a>.</p>
         <button type="button" id="agree-btn" class="primary-pill-btn">Agree and continue</button>
       </div>
     </section>
 
-    <section id="phone-screen" class="screen">
-      <div>
-        <div class="top-icon-bar">
-          <button type="button" id="back-to-welcome" class="circle-btn" aria-label="Back">‹</button>
-          <button type="button" id="phone-menu-btn" class="circle-btn" aria-label="More">•••</button>
-        </div>
-        <h2 class="phone-heading">Enter your phone number</h2>
-        <p class="phone-sub">
-          RîDE links your phone number to your account.
-          <span>Next, you will choose your own @username.</span>
-        </p>
-        <div class="country-box">
-          <select id="country-select" aria-label="Country">
-            <option value="+234" data-name="Nigeria" selected>🇳🇬 Nigeria</option>
-            <option value="+62" data-name="Indonesia">🇮🇩 Indonesia</option>
-            <option value="+233" data-name="Ghana">🇬🇭 Ghana</option>
-            <option value="+44" data-name="United Kingdom">🇬🇧 United Kingdom</option>
-            <option value="+1" data-name="United States">🇺🇸 United States</option>
-          </select>
-          <span>›</span>
-        </div>
-        <div class="number-row">
-          <div id="dial-code-display" class="dial-code">+234</div>
-          <input type="tel" id="phone-input" placeholder="your phone number" autocomplete="tel" />
-        </div>
-        <div class="quick-numbers">
-          <button type="button" class="num-chip" data-code="+234" data-num="815 063 4410">+234 815 063 4410</button>
-          <button type="button" class="num-chip" data-code="+62" data-num="831-9983-2932">+62 831-9983-2932</button>
-        </div>
-      </div>
-      <button type="button" id="phone-next-btn" class="primary-pill-btn muted-btn">Next</button>
-    </section>
-
+    <!-- Username Setup -->
     <section id="username-screen" class="screen">
       <div>
         <div class="top-icon-bar">
-          <button type="button" id="back-to-phone" class="circle-btn" aria-label="Back">‹</button>
+          <button type="button" id="back-to-welcome" class="circle-btn" aria-label="Back">‹</button>
           <div style="width:40px;"></div>
         </div>
         <h2 class="phone-heading">Choose your username</h2>
-        <p class="phone-sub">
-          Other RîDE users will search your @username to add you and text you directly.
-        </p>
+        <p class="phone-sub">RîDE uses @username only — no phone number needed.</p>
         <div class="username-field-wrap">
           <span class="at-prefix">@</span>
           <input type="text" id="username-input" placeholder="your_username" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" />
         </div>
-        <p class="username-hint">3–24 characters using letters, numbers, or underscores (e.g., <strong>alex_01</strong>). Saved permanently to your profile.</p>
+        <p class="username-hint">3–24 characters using letters, numbers, or underscores (e.g., <strong>lamba</strong>).</p>
         <div id="username-status" class="username-status"></div>
       </div>
       <button type="button" id="save-username-btn" class="primary-pill-btn muted-btn">Continue to RîDE</button>
     </section>
 
+    <!-- Chats Screen -->
     <section id="chats-screen" class="screen">
       <div class="chats-header">
-        <button type="button" id="chats-more-btn" class="circle-btn" aria-label="Menu">•••</button>
+        <button type="button" id="chats-more-btn" class="circle-btn" aria-label="Theme">🌓</button>
         <div class="header-actions">
-          <button type="button" id="chats-cam-btn" class="circle-btn" aria-label="Switch / Edit Profile">👤</button>
+          <button type="button" id="chats-profile-btn" class="circle-btn" aria-label="Profile">👤</button>
           <button type="button" id="new-chat-btn" class="green-plus-btn" aria-label="Add by Username">+</button>
         </div>
       </div>
       <h1 class="chats-big-title">Chats</h1>
       <div class="me-handle-bar">
         <span>Signed in as <strong id="my-username-display" class="me-handle-pill">@user</strong></span>
-        <span id="my-phone-display"></span>
+        <span id="my-online-label">Online</span>
       </div>
       <div class="search-wrap">
         <input type="search" id="chat-search" class="search-box" placeholder="Search name or @username..." />
@@ -264,52 +276,142 @@
       </div>
       <div id="chat-list" class="chat-list"></div>
       <button type="button" id="ai-assistant-btn" class="ai-fab">✦ Add @Username</button>
-      <nav class="bottom-nav" aria-label="Primary Navigation">
-        <button type="button" class="nav-item" data-tab="updates"><div class="nav-icon-wrap">◎</div><span>Updates</span></button>
-        <button type="button" class="nav-item" data-tab="calls"><div class="nav-icon-wrap">📞<span class="nav-pill-badge">0</span></div><span>Calls</span></button>
-        <button type="button" class="nav-item" data-tab="communities"><div class="nav-icon-wrap">👥</div><span>Communities</span></button>
-        <button type="button" class="nav-item active" data-tab="chats"><div class="nav-icon-wrap">💬<span class="nav-pill-badge green" id="nav-unread-badge">0</span></div><span>Chats</span></button>
-        <button type="button" class="nav-item" data-tab="you"><div class="nav-icon-wrap">👤</div><span>You</span></button>
-      </nav>
     </section>
 
+    <!-- Updates Screen -->
+    <section id="updates-screen" class="screen tab-screen">
+      <h1 class="chats-big-title" style="padding-top:16px;">Updates</h1>
+      <div class="tab-section">
+        <div class="status-strip" id="status-strip"></div>
+        <div class="card">
+          <p class="card-title">Post a Status Update</p>
+          <p class="card-desc">Share a quick note with people on RîDE.</p>
+          <button type="button" id="post-status-btn" class="btn-sm-green">+ New Status</button>
+        </div>
+        <div id="status-feed"></div>
+      </div>
+    </section>
+
+    <!-- Calls Screen -->
+    <section id="calls-screen" class="screen tab-screen">
+      <h1 class="chats-big-title" style="padding-top:16px;">Calls</h1>
+      <div class="tab-section">
+        <div class="card">
+          <p class="card-title">Start a @username Call</p>
+          <p class="card-desc">Call someone in your chats by voice or video.</p>
+          <button type="button" id="quick-voice-call-btn" class="btn-sm-green">📞 Voice Call</button>
+          <button type="button" id="quick-video-call-btn" class="btn-sm-sec">🎥 Video Call</button>
+        </div>
+        <div id="call-logs-list"></div>
+      </div>
+    </section>
+
+    <!-- Communities Screen -->
+    <section id="communities-screen" class="screen tab-screen">
+      <h1 class="chats-big-title" style="padding-top:16px;">Communities</h1>
+      <div class="tab-section">
+        <div class="card">
+          <p class="card-title">Create a Group</p>
+          <p class="card-desc">Add a group chat to your Chats list.</p>
+          <button type="button" id="create-group-btn" class="btn-sm-green">+ New Group</button>
+        </div>
+        <div id="groups-list"></div>
+      </div>
+    </section>
+
+    <!-- You / Settings Screen -->
+    <section id="you-screen" class="screen tab-screen">
+      <h1 class="chats-big-title" style="padding-top:16px;">You</h1>
+      <div class="tab-section">
+        <div class="card">
+          <div class="profile-row">
+            <div class="avatar" id="you-avatar">R</div>
+            <div>
+              <p class="card-title" id="you-username-title">@user</p>
+              <p class="card-desc">RîDE Username Account</p>
+            </div>
+          </div>
+          <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" />
+          <button type="button" id="change-photo-btn" class="btn-sm-green">Add / Change Picture</button>
+          <button type="button" id="change-username-btn" class="btn-sm-sec">Change @Username</button>
+        </div>
+
+        <div class="card">
+          <p class="card-title">Appearance & Storage</p>
+          <p class="card-desc" id="theme-status-desc">Current theme: Dark Mode</p>
+          <button type="button" id="toggle-theme-btn" class="btn-sm-sec">Switch to Light Mode</button>
+          <button type="button" id="flush-queue-btn" class="btn-sm-sec">Sync Pending Offline Messages</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Bottom Navigation -->
+    <nav id="main-bottom-nav" class="bottom-nav" aria-label="Primary Navigation" style="display:none;">
+      <button type="button" class="nav-item" data-tab="updates"><div class="nav-icon-wrap">◎</div><span>Updates</span></button>
+      <button type="button" class="nav-item" data-tab="calls"><div class="nav-icon-wrap">📞<span class="nav-pill-badge" id="nav-calls-badge">0</span></div><span>Calls</span></button>
+      <button type="button" class="nav-item" data-tab="communities"><div class="nav-icon-wrap">👥</div><span>Communities</span></button>
+      <button type="button" class="nav-item active" data-tab="chats"><div class="nav-icon-wrap">💬<span class="nav-pill-badge green" id="nav-unread-badge">0</span></div><span>Chats</span></button>
+      <button type="button" class="nav-item" data-tab="you"><div class="nav-icon-wrap">👤</div><span>You</span></button>
+    </nav>
+
+    <!-- Chat Thread Screen -->
     <section id="thread-screen" class="screen">
       <div class="thread-header">
         <button type="button" id="back-to-chats" class="back-link-btn" aria-label="Back to chats">←</button>
         <div id="thread-avatar" class="avatar" style="width:38px;height:38px;font-size:16px;">R</div>
         <div class="thread-meta">
           <div id="thread-name" class="thread-title">Chat</div>
-          <div id="thread-sub" class="thread-sub">@username · saved live</div>
+          <div id="thread-sub" class="thread-sub">@username</div>
         </div>
+        <button type="button" id="thread-video-btn" class="call-action-btn" aria-label="Video Call">🎥</button>
+        <button type="button" id="thread-voice-btn" class="call-action-btn" aria-label="Voice Call">📞</button>
       </div>
       <div id="messages-box" class="messages-box"></div>
       <form id="thread-form" class="thread-composer">
-        <input type="text" id="thread-input" placeholder="Message" autocomplete="off" required />
+        <input type="file" id="chat-photo-input" accept="image/*" style="display:none;" />
+        <button type="button" id="attach-photo-btn" class="circle-btn" style="width:36px;height:36px;font-size:16px;" aria-label="Send Picture">📷</button>
+        <input type="text" id="thread-input" placeholder="Message" autocomplete="off" />
         <button type="submit" class="send-circle" aria-label="Send">➤</button>
       </form>
     </section>
 
   </div>
 
-  <!-- Add User by @Username Modal -->
-  <div id="add-user-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+  <!-- Call Screen Overlay -->
+  <div id="call-overlay">
+    <div class="call-top-info">
+      <div class="avatar" id="call-avatar" style="width:76px;height:76px;margin:0 auto;font-size:28px;">U</div>
+      <div class="call-peer-name" id="call-peer-title">@user</div>
+      <div class="call-status-text" id="call-status-label">Calling...</div>
+      <div class="call-videos">
+        <video id="remote-video" autoplay playsinline></video>
+        <video id="local-video" autoplay playsinline muted></video>
+      </div>
+    </div>
+    <div class="call-controls">
+      <button type="button" id="mute-call-btn" class="call-ctrl-btn" aria-label="Mute">🎙️</button>
+      <button type="button" id="hangup-call-btn" class="call-ctrl-btn end" aria-label="End Call">✕</button>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="add-user-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h3 id="add-modal-title" class="modal-title">Add by @username</h3>
-      <p class="modal-desc">Enter the person's RîDE username to connect directly and start texting.</p>
-      <div class="modal-input-wrap">
-        <span class="at-prefix" style="font-size:16px;">@</span>
+      <h3 id="modal-title" class="modal-title">Add by @username</h3>
+      <p id="modal-desc" class="modal-desc">Enter the person's RîDE username to start chatting.</p>
+      <div class="modal-input-wrap" id="modal-input-box">
+        <span class="at-prefix" id="modal-prefix" style="font-size:16px;">@</span>
         <input type="text" id="target-username-input" placeholder="enter_username" autocapitalize="none" autocorrect="off" spellcheck="false" />
       </div>
       <div id="add-user-feedback" class="username-status"></div>
       <div class="modal-actions">
         <button type="button" id="cancel-add-user" class="btn-ghost">Cancel</button>
-        <button type="button" id="confirm-add-user" class="btn-green">Start Chat</button>
+        <button type="button" id="confirm-add-user" class="btn-green">Continue</button>
       </div>
     </div>
   </div>
 
   <script>
-    // ---------- Firebase Config ----------
     const firebaseConfig = {
       apiKey: "AIzaSyDLd12CHVCaoOWb3EdRT1bJotXb6Y7-37Q",
       authDomain: "efootball-world-cup.firebaseapp.com",
@@ -321,48 +423,69 @@
       measurementId: "G-PMGKCLW2CY"
     };
 
-    let db = null, ref = null, set = null, get = null, update = null, push = null, onValue = null;
+    let db = null, ref = null, set = null, get = null, update = null, push = null, onValue = null, onDisconnect = null;
 
-    // ---------- Persistent Session & Local Storage Keys ----------
-    const SESSION_KEY = "ride_session_v2";
-    const CACHE_KEY = "ride_chats_cache_v2";
+    const SESSION_KEY = "ride_session_v3";
+    const CACHE_KEY = "ride_chats_cache_v3";
+    const MSGS_CACHE_KEY = "ride_msgs_cache_v3";
+    const PENDING_QUEUE_KEY = "ride_pending_queue_v3";
+    const EXTRA_KEY = "ride_extra_v3";
 
     let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null") || {
-      phone: null,
       userId: null,
-      username: null
+      username: null,
+      photoData: null,
+      theme: "dark"
     };
 
-    let pendingPhone = session.phone || null;
     let chats = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
+    let msgsCache = JSON.parse(localStorage.getItem(MSGS_CACHE_KEY) || "{}");
+    let pendingQueue = JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || "[]");
+    let extraState = JSON.parse(localStorage.getItem(EXTRA_KEY) || "null") || {
+      statuses: [{ id: "st_1", author: "@rîde", text: "Welcome to RîDE ✨", time: "Now" }],
+      calls: []
+    };
+
     let activeFilter = "all";
+    let activeTab = "chats";
     let activeChatId = null;
     let unsubUserChats = null;
     let unsubActiveMessages = null;
+    let unsubPeerPresence = null;
+    let unsubCallSignal = null;
+    let peerOnline = false;
+    let modalMode = "add_user";
+    let pc = null;
+    let localStream = null;
+    let isMuted = false;
 
-    function saveSession() {
+    function persistAll() {
       localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    }
-
-    function saveCache() {
       localStorage.setItem(CACHE_KEY, JSON.stringify(chats));
+      localStorage.setItem(MSGS_CACHE_KEY, JSON.stringify(msgsCache));
+      localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(pendingQueue));
+      localStorage.setItem(EXTRA_KEY, JSON.stringify(extraState));
     }
 
-    function normalizePhoneToId(phoneStr) {
-      const digits = String(phoneStr || "").replace(/\D/g, "");
-      return digits ? "u_" + digits : null;
+    function applyTheme() {
+      const isLight = session.theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      const desc = document.getElementById("theme-status-desc");
+      const btn = document.getElementById("toggle-theme-btn");
+      if (desc) desc.textContent = "Current theme: " + (isLight ? "Light Mode" : "Dark Mode");
+      if (btn) btn.textContent = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
     }
 
     function cleanUsername(raw) {
-      return String(raw || "")
-        .trim()
-        .toLowerCase()
-        .replace(/^@+/, "")
-        .replace(/[^a-z0-9_]/g, "");
+      return String(raw || "").trim().toLowerCase().replace(/^@+/, "").replace(/[^a-z0-9_]/g, "");
     }
 
     function isValidUsername(u) {
       return /^[a-z0-9_]{3,24}$/.test(u);
+    }
+
+    function usernameToId(u) {
+      return "u_handle_" + cleanUsername(u);
     }
 
     function buildThreadId(idA, idB) {
@@ -372,7 +495,38 @@
     function setSyncStatus(state) {
       const dot = document.getElementById("sync-dot");
       dot.className = "sync-dot " + state;
-      dot.textContent = state === "on" ? "● live sync" : state === "off" ? "● offline / local saved" : "";
+      dot.textContent = state === "on" ? "● live sync" : "● offline (cached messages ready)";
+      const lbl = document.getElementById("my-online-label");
+      if (lbl) lbl.textContent = state === "on" ? "Online" : "Offline";
+    }
+
+    function compressImageFile(file, maxSize = 640, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h >= w && h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     async function initFirebase() {
@@ -388,48 +542,86 @@
         update = dbMod.update;
         push = dbMod.push;
         onValue = dbMod.onValue;
-
-        try {
-          const an = await import(base + "firebase-analytics.js");
-          if (await an.isSupported()) an.getAnalytics(app);
-        } catch (e) {}
+        onDisconnect = dbMod.onDisconnect;
 
         setSyncStatus("on");
         if (session.userId && session.username) {
-          await ensureUserProfileInDb();
+          await registerPresenceAndProfile();
+          await flushPendingQueue();
           startUserChatsListener();
         }
       } catch (err) {
-        console.warn("Firebase offline:", err);
         setSyncStatus("off");
       }
     }
 
-    // ---------- Screens ----------
+    window.addEventListener("online", async () => {
+      if (db) {
+        setSyncStatus("on");
+        await registerPresenceAndProfile();
+        await flushPendingQueue();
+      }
+    });
+
+    window.addEventListener("offline", () => {
+      setSyncStatus("off");
+    });
+
+    async function registerPresenceAndProfile() {
+      if (!db || !session.userId || !session.username) return;
+      const presRef = ref(db, `presence/${session.userId}`);
+      await set(presRef, { online: true, lastSeen: Date.now() });
+      if (onDisconnect) {
+        onDisconnect(presRef).set({ online: false, lastSeen: Date.now() }).catch(() => {});
+      }
+      await set(ref(db, `users/${session.userId}/profile`), {
+        userId: session.userId,
+        username: session.username,
+        photoData: session.photoData || null,
+        updatedAt: Date.now()
+      });
+      await set(ref(db, `usernames/${session.username}`), {
+        userId: session.userId,
+        username: session.username,
+        photoData: session.photoData || null
+      });
+    }
+
+    // ---------- Screens & Navigation ----------
     const screens = {
       splash: document.getElementById("splash-screen"),
       welcome: document.getElementById("welcome-screen"),
-      phone: document.getElementById("phone-screen"),
       username: document.getElementById("username-screen"),
       chats: document.getElementById("chats-screen"),
+      updates: document.getElementById("updates-screen"),
+      calls: document.getElementById("calls-screen"),
+      communities: document.getElementById("communities-screen"),
+      you: document.getElementById("you-screen"),
       thread: document.getElementById("thread-screen")
     };
+
+    const tabScreens = ["chats", "updates", "calls", "communities", "you"];
 
     function showScreen(name) {
       Object.values(screens).forEach((el) => el.classList.remove("active"));
       if (screens[name]) screens[name].classList.add("active");
-    }
-
-    function hasCompletedOnboarding() {
-      return Boolean(session.phone && session.userId && session.username);
+      const nav = document.getElementById("main-bottom-nav");
+      nav.style.display = tabScreens.includes(name) ? "grid" : "none";
+      if (tabScreens.includes(name)) {
+        activeTab = name;
+        document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.tab === name));
+      }
     }
 
     function finishSplash() {
-      if (hasCompletedOnboarding()) {
-        updateProfileHeaders();
+      if (session.userId && session.username) {
+        updateProfileUI();
         renderChats();
         showScreen("chats");
-        if (db) startUserChatsListener();
+        if (db) {
+          registerPresenceAndProfile();
+          startUserChatsListener();
+        }
       } else {
         showScreen("welcome");
       }
@@ -437,85 +629,37 @@
 
     setTimeout(() => {
       if (screens.splash.classList.contains("active")) finishSplash();
-    }, 1500);
+    }, 1200);
 
     screens.splash.addEventListener("click", finishSplash);
-    document.getElementById("agree-btn").addEventListener("click", () => showScreen("phone"));
-    document.getElementById("back-to-welcome").addEventListener("click", () => showScreen("welcome"));
-    document.getElementById("back-to-phone").addEventListener("click", () => showScreen("phone"));
-
-    document.getElementById("learn-more-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      alert("RîDE stores your @username profile, chats, and messages permanently so nothing is wiped when you leave the app.");
-    });
-    document.getElementById("privacy-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      alert("RîDE Privacy Policy: Your @username lets others add you directly to chat.");
-    });
-    document.getElementById("terms-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      alert("RîDE Terms of Service: Keep conversations respectful across RîDE.");
-    });
-
-    // ---------- Phone Step ----------
-    const countrySelect = document.getElementById("country-select");
-    const dialCodeDisplay = document.getElementById("dial-code-display");
-    const phoneInput = document.getElementById("phone-input");
-    const phoneNextBtn = document.getElementById("phone-next-btn");
-
-    function updateNextButtonState() {
-      const hasNum = phoneInput.value.trim().length >= 5;
-      phoneNextBtn.classList.toggle("muted-btn", !hasNum);
-      phoneNextBtn.classList.toggle("ready-btn", hasNum);
-    }
-
-    countrySelect.addEventListener("change", () => { dialCodeDisplay.textContent = countrySelect.value; });
-    phoneInput.addEventListener("input", updateNextButtonState);
-
-    document.querySelectorAll(".num-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const code = chip.dataset.code;
-        countrySelect.value = code;
-        dialCodeDisplay.textContent = code;
-        phoneInput.value = chip.dataset.num;
-        updateNextButtonState();
-      });
-    });
-
-    phoneNextBtn.addEventListener("click", async () => {
-      const clean = phoneInput.value.trim();
-      if (clean.length < 5) {
-        alert("Enter a phone number or tap one of the quick numbers.");
-        return;
-      }
-      pendingPhone = `${dialCodeDisplay.textContent} ${clean}`;
-      const uid = normalizePhoneToId(pendingPhone);
-
-      const uInput = document.getElementById("username-input");
-      if (session.userId === uid && session.username) {
-        uInput.value = session.username;
-      } else if (db && uid) {
-        try {
-          const snap = await get(ref(db, `users/${uid}/profile`));
-          if (snap.exists() && snap.val().username) {
-            uInput.value = snap.val().username;
-          }
-        } catch (e) {}
-      }
+    document.getElementById("agree-btn").addEventListener("click", () => {
+      document.getElementById("username-input").value = session.username || "";
       validateUsernameInput();
       showScreen("username");
     });
+    document.getElementById("back-to-welcome").addEventListener("click", () => showScreen("welcome"));
 
-    // ---------- Username Step ----------
+    document.getElementById("learn-more-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      alert("RîDE saves chats and messages locally on your device so you can read them even when mobile data is off.");
+    });
+    document.getElementById("privacy-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      alert("RîDE uses your @username so friends can find and message you.");
+    });
+    document.getElementById("terms-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      alert("Use RîDE respectfully.");
+    });
+
+    // ---------- Username Setup ----------
     const usernameInput = document.getElementById("username-input");
     const usernameStatus = document.getElementById("username-status");
     const saveUsernameBtn = document.getElementById("save-username-btn");
 
     function validateUsernameInput() {
       const u = cleanUsername(usernameInput.value);
-      if (usernameInput.value !== u) {
-        usernameInput.value = u;
-      }
+      if (usernameInput.value !== u) usernameInput.value = u;
       const valid = isValidUsername(u);
       saveUsernameBtn.classList.toggle("muted-btn", !valid);
       saveUsernameBtn.classList.toggle("ready-btn", valid);
@@ -526,7 +670,7 @@
         usernameStatus.textContent = "Use 3–24 letters, numbers, or underscores.";
         usernameStatus.className = "username-status err";
       } else {
-        usernameStatus.textContent = `@${u} looks good`;
+        usernameStatus.textContent = `@${u} is available`;
         usernameStatus.className = "username-status ok";
       }
       return u;
@@ -534,133 +678,83 @@
 
     usernameInput.addEventListener("input", validateUsernameInput);
 
-    async function ensureUserProfileInDb() {
-      if (!db || !session.userId || !session.username) return;
-      await set(ref(db, `users/${session.userId}/profile`), {
-        userId: session.userId,
-        phone: session.phone,
-        username: session.username,
-        displayName: "@" + session.username,
-        updatedAt: Date.now()
-      });
-      await set(ref(db, `usernames/${session.username}`), {
-        userId: session.userId,
-        username: session.username,
-        phone: session.phone
-      });
-    }
-
     saveUsernameBtn.addEventListener("click", async () => {
       const u = validateUsernameInput();
-      if (!isValidUsername(u)) {
-        usernameStatus.textContent = "Please enter a valid username (3–24 chars: a-z, 0-9, _).";
-        usernameStatus.className = "username-status err";
-        return;
-      }
-
-      const fullPhone = pendingPhone || session.phone;
-      const uid = normalizePhoneToId(fullPhone);
-      if (!uid) {
-        showScreen("phone");
-        return;
-      }
+      if (!isValidUsername(u)) return;
+      const uid = usernameToId(u);
 
       if (db) {
         try {
-          const ownerSnap = await get(ref(db, `usernames/${u}`));
-          if (ownerSnap.exists() && ownerSnap.val().userId !== uid) {
-            usernameStatus.textContent = `@${u} is already taken by another user.`;
+          const snap = await get(ref(db, `usernames/${u}`));
+          if (snap.exists() && snap.val().userId && snap.val().userId !== uid) {
+            usernameStatus.textContent = `@${u} is already taken.`;
             usernameStatus.className = "username-status err";
             return;
           }
-        } catch (err) {
-          console.warn("Could not check username uniqueness:", err);
-        }
+        } catch (e) {}
       }
 
-      const prevUserId = session.userId;
-      session = {
-        phone: fullPhone,
-        userId: uid,
-        username: u
-      };
-      saveSession();
-
-      if (prevUserId !== uid) {
-        chats = [];
-        saveCache();
-      }
-
-      updateProfileHeaders();
-
-      if (db) {
-        try {
-          await ensureUserProfileInDb();
-          startUserChatsListener();
-        } catch (err) {
-          console.error("Error saving profile:", err);
-        }
-      }
-
+      session.userId = uid;
+      session.username = u;
+      persistAll();
+      updateProfileUI();
       renderChats();
       showScreen("chats");
+
+      if (db) {
+        await registerPresenceAndProfile();
+        await flushPendingQueue();
+        startUserChatsListener();
+      }
     });
 
-    function updateProfileHeaders() {
-      document.getElementById("my-username-display").textContent = session.username ? `@${session.username}` : "@user";
-      document.getElementById("my-phone-display").textContent = session.phone || "";
+    function renderAvatarContent(el, label, photoData) {
+      if (photoData) {
+        el.innerHTML = `<img src="${photoData}" alt="${escapeHtml(label)}" />`;
+      } else {
+        const ch = (String(label || "R").replace(/^@/, "")[0] || "R").toUpperCase();
+        el.textContent = ch;
+      }
     }
 
-    // ---------- Real-Time User Chats & Shared Threads ----------
+    function updateProfileUI() {
+      const handle = session.username ? `@${session.username}` : "@user";
+      document.getElementById("my-username-display").textContent = handle;
+      document.getElementById("you-username-title").textContent = handle;
+      renderAvatarContent(document.getElementById("you-avatar"), handle, session.photoData);
+    }
+
+    // ---------- Chats & Real-Time Sync ----------
     function startUserChatsListener() {
       if (!db || !session.userId) return;
-      if (unsubUserChats) {
-        unsubUserChats();
-        unsubUserChats = null;
-      }
+      if (unsubUserChats) unsubUserChats();
 
-      const myChatsRef = ref(db, `users/${session.userId}/chats`);
-      unsubUserChats = onValue(
-        myChatsRef,
-        (snap) => {
-          setSyncStatus("on");
-          if (!snap.exists()) {
-            chats = [];
-            saveCache();
-            renderChats();
-            return;
-          }
-          const rawObj = snap.val() || {};
-          chats = Object.entries(rawObj).map(([threadId, item]) => ({
-            id: threadId,
-            threadId,
-            peerUserId: item.peerUserId || "",
-            peerUsername: cleanUsername(item.peerUsername || ""),
-            name: item.peerName || (item.peerUsername ? `@${cleanUsername(item.peerUsername)}` : "Chat"),
-            emoji: (cleanUsername(item.peerUsername || item.peerName || "R")[0] || "R").toUpperCase(),
-            ring: false,
-            isGroup: Boolean(item.isGroup),
-            favorite: Boolean(item.favorite),
-            unread: Number(item.unread || 0),
-            lastMessage: item.lastMessage || "",
-            lastSenderId: item.lastSenderId || "",
-            time: item.time || "",
-            updatedAt: Number(item.updatedAt || 0)
-          }));
-          saveCache();
+      unsubUserChats = onValue(ref(db, `users/${session.userId}/chats`), (snap) => {
+        setSyncStatus("on");
+        if (!snap.exists()) {
           renderChats();
-        },
-        (err) => {
-          console.error("Chats listener error:", err);
-          setSyncStatus("off");
+          return;
         }
-      );
-    }
-
-    function getLastMessagePreview(chat) {
-      if (!chat.lastMessage) return "Tap to start chatting";
-      const mine = chat.lastSenderId === session.userId;
-      return (mine ? "✓ " : "") + chat.lastMessage;
+        const rawObj = snap.val() || {};
+        chats = Object.entries(rawObj).map(([threadId, item]) => ({
+          id: threadId,
+          threadId,
+          peerUserId: item.peerUserId || "",
+          peerUsername: cleanUsername(item.peerUsername || ""),
+          peerPhoto: item.peerPhoto || null,
+          name: item.peerName || (item.peerUsername ? `@${cleanUsername(item.peerUsername)}` : "Chat"),
+          emoji: (cleanUsername(item.peerUsername || item.peerName || "R")[0] || "R").toUpperCase(),
+          isGroup: Boolean(item.isGroup),
+          favorite: Boolean(item.favorite),
+          unread: Number(item.unread || 0),
+          lastMessage: item.lastMessage || "",
+          lastSenderId: item.lastSenderId || "",
+          time: item.time || "",
+          updatedAt: Number(item.updatedAt || 0)
+        }));
+        persistAll();
+        renderChats();
+      }, () => setSyncStatus("off"));
     }
 
     function renderChats() {
@@ -688,279 +782,326 @@
       badge.style.display = totalUnread > 0 ? "inline-flex" : "none";
 
       if (filtered.length === 0) {
-        chatListEl.innerHTML = `
-          <div style="padding:36px 20px;text-align:center;color:#8696a0;font-size:14px;line-height:1.5;">
-            No chats yet.<br/>Tap <strong>+</strong> above to add someone by their <strong>@username</strong> and start texting.
-          </div>`;
+        chatListEl.innerHTML = `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5;">No chats yet.<br/>Tap <strong>+</strong> to add someone by <strong>@username</strong>.</div>`;
         return;
       }
 
-      chatListEl.innerHTML = filtered
-        .map((c) => `
+      chatListEl.innerHTML = filtered.map((c) => {
+        const avHtml = c.peerPhoto
+          ? `<img src="${c.peerPhoto}" alt="${escapeHtml(c.name)}" />`
+          : escapeHtml(c.emoji);
+        return `
           <div class="chat-item" data-id="${escapeHtml(c.id)}">
-            <div class="avatar ${c.ring ? "ring" : ""} ${c.isGroup ? "group-av" : ""}">${escapeHtml(c.emoji)}</div>
+            <div class="avatar ${c.isGroup ? "group-av" : ""}">${avHtml}</div>
             <div class="chat-body">
               <div class="chat-top">
-                <span class="chat-name">
-                  ${escapeHtml(c.name)}
-                  ${c.peerUsername ? `<span class="chat-sub-handle">@${escapeHtml(c.peerUsername)}</span>` : ""}
-                </span>
+                <span class="chat-name">${escapeHtml(c.name)}</span>
                 <span class="chat-time ${c.unread > 0 ? "unread" : ""}">${escapeHtml(c.time)}</span>
               </div>
               <div class="chat-bottom">
-                <span class="chat-preview">${escapeHtml(getLastMessagePreview(c))}</span>
+                <span class="chat-preview">${escapeHtml(c.lastMessage || "Tap to chat")}</span>
                 ${c.unread > 0 ? `<span class="unread-badge">${c.unread}</span>` : ""}
               </div>
             </div>
-          </div>`)
-        .join("");
+          </div>`;
+      }).join("");
 
       chatListEl.querySelectorAll(".chat-item").forEach((item) => {
         item.addEventListener("click", () => openThread(item.dataset.id));
       });
     }
 
-    // ---------- Add User by @Username Flow ----------
-    const addModal = document.getElementById("add-user-modal");
-    const targetUsernameInput = document.getElementById("target-username-input");
-    const addUserFeedback = document.getElementById("add-user-feedback");
+    // ---------- Modal (Add @Username, Status, Group) ----------
+    const modalBackdrop = document.getElementById("add-user-modal");
+    const targetInput = document.getElementById("target-username-input");
+    const modalFeedback = document.getElementById("add-user-feedback");
 
-    function openAddUserModal() {
-      if (!session.userId || !session.username) {
-        alert("Please set your phone number and @username first.");
-        showScreen("phone");
-        return;
+    function openAppModal(mode) {
+      modalMode = mode;
+      modalFeedback.textContent = "";
+      modalFeedback.className = "username-status";
+      targetInput.value = "";
+
+      if (mode === "add_user") {
+        document.getElementById("modal-title").textContent = "Add by @username";
+        document.getElementById("modal-desc").textContent = "Enter the person's @username to start a chat.";
+        document.getElementById("modal-prefix").textContent = "@";
+        targetInput.placeholder = "enter_username";
+      } else if (mode === "status") {
+        document.getElementById("modal-title").textContent = "New Status Update";
+        document.getElementById("modal-desc").textContent = "Type a short status update.";
+        document.getElementById("modal-prefix").textContent = "✨";
+        targetInput.placeholder = "What's on your mind?";
+      } else if (mode === "group") {
+        document.getElementById("modal-title").textContent = "New Group";
+        document.getElementById("modal-desc").textContent = "Give your group a name.";
+        document.getElementById("modal-prefix").textContent = "👥";
+        targetInput.placeholder = "Group name";
       }
-      targetUsernameInput.value = "";
-      addUserFeedback.textContent = "";
-      addUserFeedback.className = "username-status";
-      addModal.classList.add("open");
-      setTimeout(() => targetUsernameInput.focus(), 50);
+
+      modalBackdrop.classList.add("open");
+      setTimeout(() => targetInput.focus(), 50);
     }
 
-    function closeAddUserModal() {
-      addModal.classList.remove("open");
+    function closeAppModal() {
+      modalBackdrop.classList.remove("open");
     }
 
-    document.getElementById("new-chat-btn").addEventListener("click", openAddUserModal);
-    document.getElementById("ai-assistant-btn").addEventListener("click", openAddUserModal);
-    document.getElementById("cancel-add-user").addEventListener("click", closeAddUserModal);
-
-    addModal.addEventListener("click", (e) => {
-      if (e.target === addModal) closeAddUserModal();
+    document.getElementById("new-chat-btn").addEventListener("click", () => openAppModal("add_user"));
+    document.getElementById("ai-assistant-btn").addEventListener("click", () => openAppModal("add_user"));
+    document.getElementById("cancel-add-user").addEventListener("click", closeAppModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeAppModal();
     });
 
     document.getElementById("confirm-add-user").addEventListener("click", async () => {
-      const targetU = cleanUsername(targetUsernameInput.value);
-      targetUsernameInput.value = targetU;
+      if (modalMode === "status") {
+        const text = targetInput.value.trim();
+        if (!text) return;
+        extraState.statuses.unshift({
+          id: "st_" + Date.now(),
+          author: session.username ? `@${session.username}` : "@user",
+          text,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        persistAll();
+        renderUpdates();
+        closeAppModal();
+        return;
+      }
 
+      if (modalMode === "group") {
+        const name = targetInput.value.trim();
+        if (!name) return;
+        const gid = "grp_" + Date.now();
+        chats.unshift({
+          id: gid,
+          threadId: gid,
+          peerUserId: "",
+          peerUsername: "",
+          name,
+          emoji: (name[0] || "G").toUpperCase(),
+          isGroup: true,
+          favorite: false,
+          unread: 0,
+          lastMessage: "Group created",
+          lastSenderId: session.userId || "",
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          updatedAt: Date.now()
+        });
+        persistAll();
+        renderChats();
+        renderCommunities();
+        closeAppModal();
+        return;
+      }
+
+      const targetU = cleanUsername(targetInput.value);
       if (!isValidUsername(targetU)) {
-        addUserFeedback.textContent = "Enter a valid @username (3–24 letters, numbers, or _).";
-        addUserFeedback.className = "username-status err";
+        modalFeedback.textContent = "Enter a valid @username (3–24 chars).";
+        modalFeedback.className = "username-status err";
         return;
       }
-
       if (targetU === session.username) {
-        addUserFeedback.textContent = "You can't add your own @username as a separate chat.";
-        addUserFeedback.className = "username-status err";
+        modalFeedback.textContent = "You cannot add your own @username.";
+        modalFeedback.className = "username-status err";
         return;
       }
 
-      if (!db) {
-        addUserFeedback.textContent = "Connect to Firebase first to look up @usernames.";
-        addUserFeedback.className = "username-status err";
-        return;
-      }
+      const peerUserId = usernameToId(targetU);
+      const threadId = buildThreadId(session.userId, peerUserId);
+      const now = Date.now();
+      const timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-      addUserFeedback.textContent = `Looking up @${targetU}...`;
-      addUserFeedback.className = "username-status";
-
-      try {
-        const snap = await get(ref(db, `usernames/${targetU}`));
-        if (!snap.exists() || !snap.val().userId) {
-          addUserFeedback.textContent = `@${targetU} hasn't signed up on RîDE yet.`;
-          addUserFeedback.className = "username-status err";
-          return;
-        }
-
-        const peerData = snap.val();
-        const peerUserId = peerData.userId;
-        const threadId = buildThreadId(session.userId, peerUserId);
-        const now = Date.now();
-        const timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-        // Ensure chat entry exists for current user (without wiping existing metadata)
-        const myExistingSnap = await get(ref(db, `users/${session.userId}/chats/${threadId}`));
-        if (!myExistingSnap.exists()) {
+      let peerPhoto = null;
+      if (db) {
+        try {
+          const snap = await get(ref(db, `usernames/${targetU}`));
+          if (snap.exists() && snap.val().photoData) peerPhoto = snap.val().photoData;
           await set(ref(db, `users/${session.userId}/chats/${threadId}`), {
-            threadId,
-            peerUserId,
-            peerUsername: targetU,
-            peerName: `@${targetU}`,
-            unread: 0,
-            lastMessage: "",
-            lastSenderId: "",
-            time: timeStr,
-            updatedAt: now
+            threadId, peerUserId, peerUsername: targetU, peerPhoto, peerName: `@${targetU}`,
+            unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now
           });
-        }
-
-        // Ensure chat entry exists for peer user so they see the conversation too
-        const peerExistingSnap = await get(ref(db, `users/${peerUserId}/chats/${threadId}`));
-        if (!peerExistingSnap.exists()) {
           await set(ref(db, `users/${peerUserId}/chats/${threadId}`), {
-            threadId,
-            peerUserId: session.userId,
-            peerUsername: session.username,
-            peerName: `@${session.username}`,
-            unread: 0,
-            lastMessage: "",
-            lastSenderId: "",
-            time: timeStr,
-            updatedAt: now
+            threadId, peerUserId: session.userId, peerUsername: session.username, peerPhoto: session.photoData || null,
+            peerName: `@${session.username}`, unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now
           });
-        }
-
-        closeAddUserModal();
-        openThread(threadId);
-      } catch (err) {
-        console.error("Failed adding user:", err);
-        addUserFeedback.textContent = "Could not connect right now. Check connection/rules.";
-        addUserFeedback.className = "username-status err";
+        } catch (e) {}
       }
+
+      if (!chats.some((c) => c.id === threadId)) {
+        chats.unshift({
+          id: threadId, threadId, peerUserId, peerUsername: targetU, peerPhoto,
+          name: `@${targetU}`, emoji: targetU[0].toUpperCase(), isGroup: false,
+          favorite: false, unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now
+        });
+        persistAll();
+      }
+
+      closeAppModal();
+      openThread(threadId);
     });
 
-    // ---------- Shared Thread & Persistent Messages ----------
+    // ---------- Thread, Offline Cache, Ticks & Seen ----------
+    function renderMessageBubbles(threadId, list) {
+      const box = document.getElementById("messages-box");
+      if (!list || list.length === 0) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px;">No messages yet. Send a message or picture!</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map((m) => {
+        const fromMe = m.senderId === session.userId;
+        let tickHtml = "";
+        if (fromMe) {
+          if (m.seen) {
+            tickHtml = `<span class="tick-seen">✓✓ Seen</span>`;
+          } else if (m.delivered || peerOnline) {
+            tickHtml = `<span class="tick-online">✓✓</span>`;
+          } else {
+            tickHtml = `<span class="tick-offline">✓</span>`;
+          }
+        }
+        const imgTag = m.imageData ? `<img src="${m.imageData}" class="chat-img" alt="Photo" onclick="window.open(this.src, '_blank')" />` : "";
+        const textTag = m.text ? `<div>${escapeHtml(m.text)}</div>` : "";
+        return `
+          <div class="bubble ${fromMe ? "out" : "in"}">
+            ${imgTag}
+            ${textTag}
+            <div class="bubble-time">${escapeHtml(m.time || "")} ${tickHtml}</div>
+          </div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
     function openThread(threadId) {
       const chat = chats.find((c) => c.id === threadId || c.threadId === threadId);
       activeChatId = threadId;
+      peerOnline = false;
 
       if (chat && chat.unread > 0) {
         chat.unread = 0;
+        persistAll();
         renderChats();
-        if (db && session.userId) {
-          update(ref(db, `users/${session.userId}/chats/${threadId}`), { unread: 0 }).catch(console.error);
-        }
       }
 
       const displayTitle = chat ? chat.name : "Chat";
       const handleText = chat && chat.peerUsername ? `@${chat.peerUsername}` : "";
-      document.getElementById("thread-avatar").textContent = chat ? chat.emoji : "R";
+      renderAvatarContent(document.getElementById("thread-avatar"), displayTitle, chat && chat.peerPhoto);
       document.getElementById("thread-name").textContent = displayTitle;
-      document.getElementById("thread-sub").textContent = handleText ? `${handleText} · saved live` : "saved live";
+      document.getElementById("thread-sub").textContent = handleText || "Chat";
 
-      if (unsubActiveMessages) {
-        unsubActiveMessages();
-        unsubActiveMessages = null;
-      }
+      if (unsubActiveMessages) unsubActiveMessages();
+      if (unsubPeerPresence) unsubPeerPresence();
 
-      const box = document.getElementById("messages-box");
-      box.innerHTML = `<div style="text-align:center;color:#8696a0;font-size:12px;margin-top:12px;">Loading saved messages...</div>`;
+      // Render cached messages immediately even if data is off
+      const cachedList = msgsCache[threadId] || [];
+      renderMessageBubbles(threadId, cachedList);
       showScreen("thread");
 
-      if (!db) {
-        box.innerHTML = `<div style="text-align:center;color:#8696a0;font-size:13px;margin-top:20px;">Offline: connect to database to sync shared messages.</div>`;
-        return;
+      if (!db) return;
+
+      if (session.userId) {
+        update(ref(db, `users/${session.userId}/chats/${threadId}`), { unread: 0 }).catch(() => {});
       }
 
-      const msgsRef = ref(db, `threads/${threadId}/messages`);
-      unsubActiveMessages = onValue(
-        msgsRef,
-        (snap) => {
-          if (activeChatId !== threadId) return;
-          if (!snap.exists()) {
-            box.innerHTML = `<div style="text-align:center;color:#8696a0;font-size:13px;margin-top:24px;">No messages yet. Say hello to start your saved chat!</div>`;
-            return;
-          }
-          const list = Object.values(snap.val() || {}).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          box.innerHTML = list
-            .map((m) => {
-              const fromMe = m.senderId === session.userId;
-              return `
-                <div class="bubble ${fromMe ? "out" : "in"}">
-                  <div>${escapeHtml(m.text)}</div>
-                  <div class="bubble-time">${escapeHtml(m.time || "")}${fromMe ? " ✓✓" : ""}</div>
-                </div>`;
-            })
-            .join("");
-          box.scrollTop = box.scrollHeight;
+      if (chat && chat.peerUserId) {
+        unsubPeerPresence = onValue(ref(db, `presence/${chat.peerUserId}`), (snap) => {
+          peerOnline = Boolean(snap.exists() && snap.val().online);
+          document.getElementById("thread-sub").textContent = `${handleText} · ${peerOnline ? "Online" : "Offline"}`;
+          renderMessageBubbles(threadId, msgsCache[threadId] || []);
+        });
+      }
 
-          // Clear unread while actively viewing this thread
-          if (session.userId) {
-            update(ref(db, `users/${session.userId}/chats/${threadId}`), { unread: 0 }).catch(() => {});
+      unsubActiveMessages = onValue(ref(db, `threads/${threadId}/messages`), (snap) => {
+        if (activeChatId !== threadId) return;
+        const list = snap.exists()
+          ? Object.entries(snap.val() || {}).map(([key, val]) => ({ id: key, ...val })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+          : [];
+        msgsCache[threadId] = list;
+        persistAll();
+        renderMessageBubbles(threadId, list);
+
+        list.forEach((m) => {
+          if (m.senderId && m.senderId !== session.userId) {
+            const updates = {};
+            if (!m.delivered) updates[`threads/${threadId}/messages/${m.id}/delivered`] = true;
+            if (!m.seen) updates[`threads/${threadId}/messages/${m.id}/seen`] = true;
+            if (Object.keys(updates).length) update(ref(db), updates).catch(() => {});
           }
-        },
-        (err) => {
-          console.error("Messages listener error:", err);
-        }
-      );
+        });
+      });
     }
 
     document.getElementById("back-to-chats").addEventListener("click", () => {
       activeChatId = null;
-      if (unsubActiveMessages) {
-        unsubActiveMessages();
-        unsubActiveMessages = null;
-      }
+      if (unsubActiveMessages) unsubActiveMessages();
+      if (unsubPeerPresence) unsubPeerPresence();
       renderChats();
       showScreen("chats");
     });
 
-    document.getElementById("thread-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    async function sendChatPayload({ text = "", imageData = null }) {
       if (!activeChatId || !session.userId) return;
-      const input = document.getElementById("thread-input");
-      const text = input.value.trim();
-      if (!text) return;
-
-      if (!db) {
-        alert("Database connection is required to send live shared messages.");
-        return;
-      }
+      const trimmed = (text || "").trim();
+      if (!trimmed && !imageData) return;
 
       const now = Date.now();
       const timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const msgId = "msg_" + now + "_" + Math.random().toString(36).slice(2, 6);
       const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId);
       const peerUserId = chat ? chat.peerUserId : "";
 
       const msgPayload = {
+        id: msgId,
         senderId: session.userId,
         senderUsername: session.username,
-        text,
+        text: trimmed,
+        imageData: imageData || null,
         time: timeStr,
-        createdAt: now
+        createdAt: now,
+        delivered: Boolean(peerOnline),
+        seen: false
       };
 
-      input.value = "";
-      input.focus();
+      msgsCache[activeChatId] = [...(msgsCache[activeChatId] || []), msgPayload];
+      if (chat) {
+        chat.lastMessage = imageData ? (trimmed ? `📷 ${trimmed}` : "📷 Photo") : trimmed;
+        chat.lastSenderId = session.userId;
+        chat.time = timeStr;
+        chat.updatedAt = now;
+      }
+      persistAll();
+      renderMessageBubbles(activeChatId, msgsCache[activeChatId]);
+      renderChats();
+
+      const queueItem = { threadId: activeChatId, msgId, msgPayload, peerUserId, chat };
+
+      if (!db || !navigator.onLine) {
+        pendingQueue.push(queueItem);
+        persistAll();
+        return;
+      }
 
       try {
-        const newMsgRef = push(ref(db, `threads/${activeChatId}/messages`));
-        await set(newMsgRef, msgPayload);
-
-        // Update sender chat metadata (never deletes history)
+        await set(ref(db, `threads/${activeChatId}/messages/${msgId}`), msgPayload);
         await update(ref(db, `users/${session.userId}/chats/${activeChatId}`), {
-          threadId: activeChatId,
-          peerUserId,
-          peerUsername: chat ? chat.peerUsername : "",
-          peerName: chat ? chat.name : "Chat",
-          lastMessage: text,
+          lastMessage: msgPayload.text || "📷 Photo",
           lastSenderId: session.userId,
           time: timeStr,
           updatedAt: now,
           unread: 0
         });
-
-        // Update recipient chat metadata & increment unread count
         if (peerUserId) {
-          const peerChatSnap = await get(ref(db, `users/${peerUserId}/chats/${activeChatId}`));
-          const prevUnread = peerChatSnap.exists() ? Number(peerChatSnap.val().unread || 0) : 0;
+          const peerSnap = await get(ref(db, `users/${peerUserId}/chats/${activeChatId}`));
+          const prevUnread = peerSnap.exists() ? Number(peerSnap.val().unread || 0) : 0;
           await set(ref(db, `users/${peerUserId}/chats/${activeChatId}`), {
             threadId: activeChatId,
             peerUserId: session.userId,
             peerUsername: session.username,
+            peerPhoto: session.photoData || null,
             peerName: `@${session.username}`,
-            lastMessage: text,
+            lastMessage: msgPayload.text || "📷 Photo",
             lastSenderId: session.userId,
             time: timeStr,
             updatedAt: now,
@@ -968,12 +1109,233 @@
           });
         }
       } catch (err) {
-        console.error("Send message failed:", err);
-        alert("Message could not be sent right now.");
+        pendingQueue.push(queueItem);
+        persistAll();
       }
+    }
+
+    async function flushPendingQueue() {
+      if (!db || !pendingQueue.length) return;
+      const remaining = [];
+      for (const item of pendingQueue) {
+        try {
+          await set(ref(db, `threads/${item.threadId}/messages/${item.msgId}`), item.msgPayload);
+          await update(ref(db, `users/${session.userId}/chats/${item.threadId}`), {
+            lastMessage: item.msgPayload.text || "📷 Photo",
+            lastSenderId: session.userId,
+            time: item.msgPayload.time,
+            updatedAt: item.msgPayload.createdAt
+          });
+        } catch (e) {
+          remaining.push(item);
+        }
+      }
+      pendingQueue = remaining;
+      persistAll();
+    }
+
+    document.getElementById("thread-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("thread-input");
+      const text = input.value;
+      input.value = "";
+      await sendChatPayload({ text });
     });
 
-    // ---------- Filters, Search & Profile Edit ----------
+    const chatPhotoInput = document.getElementById("chat-photo-input");
+    document.getElementById("attach-photo-btn").addEventListener("click", () => chatPhotoInput.click());
+    chatPhotoInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageFile(file);
+      const caption = document.getElementById("thread-input").value;
+      document.getElementById("thread-input").value = "";
+      await sendChatPayload({ text: caption, imageData: dataUrl });
+      chatPhotoInput.value = "";
+    });
+
+    // ---------- Voice & Video Call (WebRTC + Firebase Signaling) ----------
+    async function startCall(callType) {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId) || chats[0];
+      const peerLabel = chat ? chat.name : "@user";
+      const peerUserId = chat ? chat.peerUserId : "";
+      const callRoomId = activeChatId || buildThreadId(session.userId, peerUserId || "peer");
+
+      document.getElementById("call-peer-title").textContent = peerLabel;
+      document.getElementById("call-status-label").textContent = `${callType} call connecting...`;
+      renderAvatarContent(document.getElementById("call-avatar"), peerLabel, chat && chat.peerPhoto);
+      document.getElementById("call-overlay").classList.add("open");
+
+      extraState.calls.unshift({
+        id: "c_" + Date.now(),
+        target: peerLabel,
+        type: callType,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      persistAll();
+      renderCalls();
+
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: callType === "Video"
+        });
+        const localVid = document.getElementById("local-video");
+        localVid.style.display = callType === "Video" ? "block" : "none";
+        localVid.srcObject = localStream;
+
+        pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+        localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
+
+        pc.ontrack = (ev) => {
+          const remoteVid = document.getElementById("remote-video");
+          remoteVid.srcObject = ev.streams[0];
+          document.getElementById("call-status-label").textContent = `${callType} connected`;
+        };
+
+        if (db && callRoomId) {
+          const sigRef = ref(db, `calls/${callRoomId}`);
+          pc.onicecandidate = (ev) => {
+            if (ev.candidate) {
+              push(ref(db, `calls/${callRoomId}/candidates/${session.userId}`), ev.candidate.toJSON()).catch(() => {});
+            }
+          };
+
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          await set(ref(db, `calls/${callRoomId}/offer`), { type: offer.type, sdp: offer.sdp, from: session.userId });
+
+          unsubCallSignal = onValue(sigRef, async (snap) => {
+            if (!snap.exists() || !pc) return;
+            const val = snap.val();
+            if (val.answer && !pc.currentRemoteDescription) {
+              await pc.setRemoteDescription(new RTCSessionDescription(val.answer));
+              document.getElementById("call-status-label").textContent = `${callType} connected`;
+            }
+          });
+        }
+      } catch (err) {
+        document.getElementById("call-status-label").textContent = `${callType} call active (mic/camera unavailable or blocked)`;
+      }
+    }
+
+    function endCall() {
+      if (unsubCallSignal) { unsubCallSignal(); unsubCallSignal = null; }
+      if (pc) { pc.close(); pc = null; }
+      if (localStream) {
+        localStream.getTracks().forEach((t) => t.stop());
+        localStream = null;
+      }
+      isMuted = false;
+      document.getElementById("call-overlay").classList.remove("open");
+    }
+
+    document.getElementById("thread-voice-btn").addEventListener("click", () => startCall("Voice"));
+    document.getElementById("thread-video-btn").addEventListener("click", () => startCall("Video"));
+    document.getElementById("quick-voice-call-btn").addEventListener("click", () => startCall("Voice"));
+    document.getElementById("quick-video-call-btn").addEventListener("click", () => startCall("Video"));
+    document.getElementById("hangup-call-btn").addEventListener("click", endCall);
+    document.getElementById("mute-call-btn").addEventListener("click", () => {
+      if (!localStream) return;
+      isMuted = !isMuted;
+      localStream.getAudioTracks().forEach((t) => { t.enabled = !isMuted; });
+      document.getElementById("mute-call-btn").textContent = isMuted ? "🔇" : "🎙️";
+    });
+
+    // ---------- Secondary Tabs (Updates, Calls, Communities, You) ----------
+    function renderUpdates() {
+      const strip = document.getElementById("status-strip");
+      const feed = document.getElementById("status-feed");
+      strip.innerHTML = extraState.statuses.map((s) => `
+        <div class="status-chip-item">
+          <div class="avatar ring" style="width:48px;height:48px;font-size:16px;">${escapeHtml((s.author.replace(/^@/, "")[0] || "R").toUpperCase())}</div>
+          <span>${escapeHtml(s.author)}</span>
+        </div>`).join("");
+      feed.innerHTML = extraState.statuses.map((s) => `
+        <div class="card">
+          <p class="card-title">${escapeHtml(s.author)} <span style="font-size:12px;color:var(--muted);font-weight:400;">· ${escapeHtml(s.time)}</span></p>
+          <p class="card-desc">${escapeHtml(s.text)}</p>
+        </div>`).join("");
+    }
+
+    function renderCalls() {
+      document.getElementById("nav-calls-badge").textContent = String(extraState.calls.length);
+      const list = document.getElementById("call-logs-list");
+      if (!extraState.calls.length) {
+        list.innerHTML = `<div class="card"><p class="card-desc">No call history yet.</p></div>`;
+        return;
+      }
+      list.innerHTML = extraState.calls.map((c) => `
+        <div class="card">
+          <p class="card-title">${escapeHtml(c.target)} (${escapeHtml(c.type)})</p>
+          <p class="card-desc">${escapeHtml(c.time)}</p>
+        </div>`).join("");
+    }
+
+    function renderCommunities() {
+      const groups = chats.filter((c) => c.isGroup);
+      const list = document.getElementById("groups-list");
+      if (!groups.length) {
+        list.innerHTML = `<div class="card"><p class="card-desc">No groups yet.</p></div>`;
+        return;
+      }
+      list.innerHTML = groups.map((g) => `
+        <div class="card">
+          <p class="card-title">${escapeHtml(g.name)}</p>
+          <p class="card-desc">${escapeHtml(g.time)}</p>
+        </div>`).join("");
+    }
+
+    document.getElementById("post-status-btn").addEventListener("click", () => openAppModal("status"));
+    document.getElementById("create-group-btn").addEventListener("click", () => openAppModal("group"));
+
+    const profilePhotoInput = document.getElementById("profile-photo-input");
+    document.getElementById("change-photo-btn").addEventListener("click", () => profilePhotoInput.click());
+    profilePhotoInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      session.photoData = await compressImageFile(file, 320, 0.75);
+      persistAll();
+      updateProfileUI();
+      if (db && session.userId && session.username) await registerPresenceAndProfile();
+      profilePhotoInput.value = "";
+    });
+
+    document.getElementById("change-username-btn").addEventListener("click", () => {
+      document.getElementById("username-input").value = session.username || "";
+      validateUsernameInput();
+      showScreen("username");
+    });
+
+    document.getElementById("toggle-theme-btn").addEventListener("click", () => {
+      session.theme = session.theme === "light" ? "dark" : "light";
+      persistAll();
+      applyTheme();
+    });
+
+    document.getElementById("chats-more-btn").addEventListener("click", () => {
+      session.theme = session.theme === "light" ? "dark" : "light";
+      persistAll();
+      applyTheme();
+    });
+
+    document.getElementById("chats-profile-btn").addEventListener("click", () => showScreen("you"));
+    document.getElementById("flush-queue-btn").addEventListener("click", async () => {
+      await flushPendingQueue();
+      alert("Offline queue synced.");
+    });
+
+    document.querySelectorAll(".nav-item").forEach((nav) => {
+      nav.addEventListener("click", () => {
+        const tab = nav.dataset.tab;
+        showScreen(tab);
+        if (tab === "updates") renderUpdates();
+        if (tab === "calls") renderCalls();
+        if (tab === "communities") renderCommunities();
+        if (tab === "you") updateProfileUI();
+      });
+    });
+
     document.querySelectorAll(".pill-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeFilter = btn.dataset.filter;
@@ -985,29 +1347,6 @@
 
     document.getElementById("chat-search").addEventListener("input", renderChats);
 
-    document.getElementById("chats-cam-btn").addEventListener("click", () => {
-      if (session.phone) {
-        const parts = session.phone.split(" ");
-        dialCodeDisplay.textContent = parts[0] || "+234";
-        phoneInput.value = parts.slice(1).join(" ");
-        updateNextButtonState();
-      }
-      showScreen("phone");
-    });
-
-    document.querySelectorAll(".nav-item").forEach((nav) => {
-      nav.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
-        nav.classList.add("active");
-        const tab = nav.dataset.tab;
-        if (tab === "you") {
-          alert(`Profile: ${session.username ? "@" + session.username : "Not set"} (${session.phone || "No number"})`);
-        } else if (tab !== "chats") {
-          alert(`RîDE ${tab.charAt(0).toUpperCase() + tab.slice(1)} coming up next.`);
-        }
-      });
-    });
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1017,8 +1356,12 @@
     }
 
     // ---------- Boot ----------
-    updateProfileHeaders();
+    applyTheme();
+    updateProfileUI();
     renderChats();
+    renderUpdates();
+    renderCalls();
+    renderCommunities();
     initFirebase();
   </script>
 </body>
