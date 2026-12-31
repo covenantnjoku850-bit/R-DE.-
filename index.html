@@ -122,7 +122,7 @@
 
     /* Chats Header & List */
     #chats-screen, .tab-screen { padding-bottom: 104px; }
-    .ride-top-header { padding: 18px 16px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .ride-top-header { padding: 28px 16px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .ride-brand-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
     .ride-brand-stack { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .ride-wordmark { font-size: 31px; line-height: 1.02; font-weight: 500; letter-spacing: 0.6px; margin: 0; color: var(--text); font-family: Georgia, "Times New Roman", serif; }
@@ -139,7 +139,7 @@
     }
 
     .promo-banner {
-      margin: 6px 14px 14px; padding: 15px 16px; border-radius: 20px;
+      margin: 6px 12px 14px; padding: 15px 16px; border-radius: 20px;
       background: #170f26; border: 1px solid #2b1d42;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
     }
@@ -148,20 +148,37 @@
     .promo-text { font-size: 14.5px; font-weight: 500; color: var(--text); line-height: 1.35; }
     .promo-cta { font-size: 15px; font-weight: 700; color: var(--accent); background: transparent; border: none; padding: 4px 2px; white-space: nowrap; flex-shrink: 0; }
 
-    .search-wrap { padding: 0 14px 14px; }
+    .search-wrap { padding: 0 12px 14px; }
     .search-box { width: 100%; background: #150d24; border: 1px solid #271a3d; border-radius: 18px; padding: 14px 16px; color: var(--text); font-size: 15px; outline: none; }
     body.light-mode .search-box { background: var(--surface); border-color: var(--border); }
     .search-box::placeholder { color: #8f84a6; }
 
-    .filter-pills { display: flex; gap: 10px; padding: 0 14px 12px; overflow-x: auto; scrollbar-width: none; }
+    .filter-pills { display: flex; gap: 10px; padding: 0 12px 12px; overflow-x: auto; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
     .pill-btn { flex: 0 0 auto; background: #191029; color: #d7cde8; border: 1px solid transparent; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
     body.light-mode .pill-btn { background: var(--surface); color: var(--muted); border-color: var(--border); }
     .pill-btn.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 
-    .archived-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px 12px; color: #a99ec0; font-size: 15px; font-weight: 500; cursor: pointer; }
-    .archived-row.active { color: var(--accent); }
-    .archived-left { display: flex; align-items: center; gap: 14px; }
+    /* Aligned, clean Archived row */
+    .archived-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 12px 10px; padding: 11px 15px; border-radius: 16px;
+      background: #140c22; border: 1px solid #231638;
+      color: #b7accb; font-size: 14.5px; font-weight: 600; cursor: pointer;
+    }
+    body.light-mode .archived-row { background: var(--surface); border-color: var(--border); color: var(--muted); }
+    .archived-row.active { border-color: rgba(242, 180, 26, 0.55); color: var(--accent); }
+    .archived-left { display: flex; align-items: center; gap: 12px; }
+
+    .empty-archive-card {
+      margin: 8px 0; padding: 28px 18px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 14px;
+    }
+    .empty-archive-btn {
+      margin-top: 12px; padding: 9px 16px; border-radius: 999px; border: none;
+      background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
 
     .chat-list { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 12px; }
     .chat-item { display: flex; align-items: center; gap: 14px; padding: 14px 15px; border-radius: 22px; background: #160e25; border: 1px solid #25183b; cursor: pointer; }
@@ -205,9 +222,9 @@
     .nav-pill-badge { position: absolute; top: -6px; right: -13px; background: #261a3b; color: #ffffff; border: 1px solid #3c2b5c; font-size: 10.5px; font-weight: 700; min-width: 19px; height: 19px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
     .nav-pill-badge.accent { background: var(--accent); color: var(--accent-ink); border: none; }
 
-    .tab-big-title { font-size: 34px; font-weight: 800; padding: 20px 16px 12px; margin: 0; letter-spacing: -0.5px; }
+    .tab-big-title { font-size: 34px; font-weight: 800; padding: 28px 16px 12px; margin: 0; letter-spacing: -0.5px; }
 
-    /* Updates / Statuses Matching Reference */
+    /* Updates / Statuses */
     .updates-strip { display: flex; gap: 16px; padding: 4px 16px 14px; overflow-x: auto; scrollbar-width: none; }
     .updates-strip::-webkit-scrollbar { display: none; }
     .status-avatar-item { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 68px; flex-shrink: 0; cursor: pointer; }
@@ -233,35 +250,21 @@
     .updates-section-heading { font-size: 16px; font-weight: 700; color: var(--text); padding: 0 16px 10px; margin: 0; }
 
     .recent-updates-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding: 0 14px 20px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px 20px;
     }
     .status-tile {
-      position: relative;
-      height: 224px;
-      border-radius: 22px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative; height: 224px; border-radius: 22px; padding: 15px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
     }
     .status-tile::after {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.62) 100%);
       pointer-events: none;
     }
     .status-tile > * { position: relative; z-index: 1; }
-    .status-tile-bg-img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
-    }
+    .status-tile-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
     .status-tile-meta { font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.92); display: flex; align-items: center; gap: 5px; }
     .status-tile-body { font-size: 18px; font-weight: 800; line-height: 1.24; color: #ffffff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); word-break: break-word; }
     .status-tile-music {
@@ -269,11 +272,10 @@
       background: rgba(13, 8, 22, 0.68); backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
       padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--accent);
-      max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      margin-bottom: 6px;
+      max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px;
     }
 
-    /* Fullscreen Status Composer Overlay (Matching Reference) */
+    /* Fullscreen Status Composer Overlay */
     #status-composer-overlay {
       position: fixed; inset: 0; z-index: 85; display: none; flex-direction: column;
       background: #663399; color: #ffffff; overflow: hidden;
@@ -417,7 +419,13 @@
 
     #img-preview-modal img { max-width: 100%; max-height: 75vh; border-radius: 12px; object-fit: contain; margin: 0 auto; display: block; }
 
-    .sync-dot { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); z-index: 50; display: none; }
+    /* Moved off the RîDE wordmark so the header stays clean */
+    .sync-dot {
+      position: fixed; top: 8px; right: 14px; left: auto; transform: none;
+      font-size: 10.5px; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      z-index: 50; display: none;
+    }
     .sync-dot.on { display: block; color: var(--accent); }
     .sync-dot.off { display: block; color: #f59e0b; }
 
@@ -528,13 +536,13 @@
         <button type="button" class="pill-btn" data-filter="groups">Groups</button>
       </div>
       <div class="archived-row" id="archived-toggle">
-        <div class="archived-left"><span style="font-size:16px;opacity:0.8;">📥</span><span id="archived-label">Archived</span></div>
+        <div class="archived-left"><span style="font-size:16px;opacity:0.85;">📥</span><span id="archived-label">Archived</span></div>
         <span id="archived-count">0</span>
       </div>
       <div id="chat-list" class="chat-list"></div>
     </section>
 
-    <!-- Updates Screen (Reference-Matched Grid + Avatar Strip + Photo/Music Statuses) -->
+    <!-- Updates Screen -->
     <section id="updates-screen" class="screen tab-screen">
       <h1 class="tab-big-title">Updates</h1>
       <div class="updates-strip" id="status-strip"></div>
@@ -671,7 +679,7 @@
 
   </div>
 
-  <!-- Fullscreen Status Composer (Reference-Matched) -->
+  <!-- Fullscreen Status Composer -->
   <div id="status-composer-overlay">
     <img id="composer-bg-photo" class="composer-bg-photo" alt="Status photo preview" />
     <div class="composer-scrim"></div>
@@ -928,15 +936,9 @@
     let mediaRecorder = null, voiceChunks = [], voiceTimerId = null, voiceSeconds = 0, voiceMimeType = "audio/webm", voiceAction = "send";
     let activeAudioEl = null, activeAudioId = null;
 
-    /* Status Composer & Music Synth State */
-    let composerBgColor = "#663399";
-    let composerPhotoData = null;
-    let composerMusic = null; // { presetId?, title, audioData? }
-    let selectedPresetId = STATUS_MUSIC_PRESETS[0].id;
-    let uploadedAudioData = null;
-    let statusAudioPlayer = null;
-    let synthInterval = null;
-    let viewerTimerId = null;
+    let composerBgColor = "#663399", composerPhotoData = null, composerMusic = null;
+    let selectedPresetId = STATUS_MUSIC_PRESETS[0].id, uploadedAudioData = null;
+    let statusAudioPlayer = null, synthInterval = null, viewerTimerId = null;
 
     function persistAll() {
       try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (_) {}
@@ -981,7 +983,7 @@
       const isOnline = state === "on" && navigator.onLine;
       document.body.classList.toggle("is-offline", !navigator.onLine);
       const dot = document.getElementById("sync-dot");
-      if (dot) { dot.className = "sync-dot " + (isOnline ? "on" : "off"); dot.textContent = isOnline ? "● live sync" : "● offline (reading cached messages)"; }
+      if (dot) { dot.className = "sync-dot " + (isOnline ? "on" : "off"); dot.textContent = isOnline ? "● live sync" : "● offline"; }
       const lbl = document.getElementById("my-online-label");
       if (lbl) lbl.textContent = isOnline ? "Online" : "Offline";
     }
@@ -1125,9 +1127,7 @@
     }
 
     function openStatusComposer(initialMode = "text") {
-      composerBgColor = "#663399";
-      composerPhotoData = null;
-      composerMusic = null;
+      composerBgColor = "#663399"; composerPhotoData = null; composerMusic = null;
       document.getElementById("status-composer-text").value = "";
       document.getElementById("status-composer-overlay").style.backgroundColor = composerBgColor;
       const bgImg = document.getElementById("composer-bg-photo");
@@ -1157,8 +1157,7 @@
         </button>
       `).join("");
       list.querySelectorAll(".music-track-item").forEach((btn) => btn.addEventListener("click", () => {
-        selectedPresetId = btn.dataset.preset;
-        uploadedAudioData = null;
+        selectedPresetId = btn.dataset.preset; uploadedAudioData = null;
         list.querySelectorAll(".music-track-item").forEach((b) => b.classList.toggle("selected", b === btn));
         const preset = STATUS_MUSIC_PRESETS.find((p) => p.id === selectedPresetId);
         playStatusMusic({ presetId: preset.id, title: preset.title });
@@ -1197,8 +1196,7 @@
     }
 
     function closeStatusViewer() {
-      clearTimeout(viewerTimerId);
-      stopStatusMusic();
+      clearTimeout(viewerTimerId); stopStatusMusic();
       document.getElementById("status-viewer-overlay").classList.remove("open");
     }
 
@@ -1210,8 +1208,7 @@
       document.querySelectorAll("#status-swatch-row .swatch-btn").forEach((b) => b.classList.toggle("active", b === btn));
     }));
     document.querySelectorAll("#status-composer-overlay .mode-chip").forEach((btn) => btn.addEventListener("click", () => {
-      const mode = btn.dataset.mode;
-      setComposerMode(mode);
+      const mode = btn.dataset.mode; setComposerMode(mode);
       if (mode === "photo") document.getElementById("status-photo-input").click();
       else if (mode === "video") { showToast("Pick a photo or short clip — photo & music statuses sync fastest."); document.getElementById("status-photo-input").click(); }
       else if (mode === "music") openMusicPicker();
@@ -1527,7 +1524,7 @@
       const archivedCount = visibleChats.filter((c) => Boolean(c.archived)).length;
       document.getElementById("archived-count").textContent = String(archivedCount);
       document.getElementById("archived-toggle").classList.toggle("active", showingArchived);
-      document.getElementById("archived-label").textContent = showingArchived ? "Archived (Back to Inbox)" : "Archived";
+      document.getElementById("archived-label").textContent = showingArchived ? "Archived · Viewing" : "Archived";
 
       const filtered = visibleChats.filter((c) => {
         if (Boolean(c.archived) !== showingArchived) return false;
@@ -1545,8 +1542,10 @@
 
       if (!filtered.length) {
         chatListEl.innerHTML = showingArchived
-          ? `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:14px;">No archived chats.</div>`
+          ? `<div class="empty-archive-card"><div>No archived chats.</div><button type="button" class="empty-archive-btn" id="back-from-archive-btn">Back to Inbox</button></div>`
           : `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5;">No chats yet.<br/>Tap <strong>New chat</strong> to add someone by <strong>@username</strong>.</div>`;
+        const backBtn = document.getElementById("back-from-archive-btn");
+        if (backBtn) backBtn.addEventListener("click", () => { showingArchived = false; renderChats(); });
         return;
       }
 
@@ -1981,8 +1980,7 @@
       const authorChips = extraState.statuses.filter((s) => {
         const key = (s.author || "").toLowerCase();
         if (!key || seenAuthors.has(key)) return false;
-        seenAuthors.add(key);
-        return true;
+        seenAuthors.add(key); return true;
       }).slice(0, 8).map((s) => {
         const initial = (String(s.author || "R").replace(/^@/, "")[0] || "R").toUpperCase();
         const av = s.author === `@${session.username}` && session.photoData ? `<img src="${session.photoData}" alt="${escapeHtml(s.author)}" />` : initial;
