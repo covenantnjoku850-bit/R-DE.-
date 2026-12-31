@@ -6,26 +6,25 @@
   <meta name="theme-color" content="#0e0b14" />
   <title>RîDE — Obsidian Ledger</title>
   <style>
-    /* =====================================================================
-       RîDE OBSIDIAN + 24K GOLD LEDGER DESIGN TOKENS (ZERO WHATSAPP CHROME)
-       ===================================================================== */
+    /* =========================================================================
+       RÎDE OBSIDIAN + 24K GOLD DESIGN SYSTEM (NO WHATSAPP GREEN CHROME)
+       ========================================================================= */
     :root {
       --bg: #0e0b14;
       --surface: #191326;
-      --surface-2: #261c3a;
-      --border: rgba(196, 181, 253, 0.14);
-      --border-strong: rgba(245, 185, 36, 0.35);
-      --text: #f5f2fa;
-      --muted: #9d92b2;
+      --surface-2: #241b36;
+      --border: rgba(196, 181, 253, 0.16);
+      --border-gold: rgba(245, 185, 36, 0.45);
+      --text: #f5f2fc;
+      --muted: #a699be;
       --accent: #f5b924;
       --accent-ink: #140e02;
       --avatar-bg: #c4b5fd;
       --avatar-ink: #171026;
-      --ledger-bg: #0b0810;
+      --ledger-bg: #0b0811;
       --in-card: #161122;
-      --out-card: #211833;
+      --out-card: #221836;
       --danger: #f87171;
-      --ok: #f5b924;
     }
 
     body.light-mode {
@@ -33,9 +32,9 @@
       --surface: #ffffff;
       --surface-2: #ece7f6;
       --border: rgba(20, 13, 33, 0.12);
-      --border-strong: rgba(180, 125, 0, 0.38);
+      --border-gold: rgba(180, 125, 0, 0.42);
       --text: #140d21;
-      --muted: #645a78;
+      --muted: #5f5574;
       --accent: #d99b00;
       --accent-ink: #140d21;
       --avatar-bg: #c4b5fd;
@@ -44,55 +43,40 @@
       --in-card: #ffffff;
       --out-card: #e7def9;
       --danger: #dc2626;
-      --ok: #b47d00;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
-      background: #060409;
+      background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
     }
-    body.light-mode { background: #e5e0f0; }
 
-    .stage {
-      width: 100%;
-      height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .device {
+    .app-shell {
       position: relative;
       width: 100%;
-      height: 100dvh;
       max-width: 460px;
+      height: 100dvh;
+      margin: 0 auto;
       background: var(--bg);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
-    @media (min-width: 540px) {
-      .stage { padding: 14px; }
-      .device {
-        height: min(900px, calc(100dvh - 28px));
-        border-radius: 32px;
-        border: 1px solid var(--border);
-        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
-      }
-    }
-
+    /* Strict single-screen router: only .screen.active is displayed */
     .screen {
-      position: absolute;
-      inset: 0;
       display: none;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
       flex-direction: column;
       background: var(--bg);
       overflow-y: auto;
@@ -101,63 +85,87 @@
     .screen::-webkit-scrollbar { display: none; }
     .screen.active { display: flex; }
 
-    /* Top utility bar (Gist-inspired minimal chrome) */
-    .top-bar {
+    .screen-header {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px 6px;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
     }
-    .top-group { display: flex; align-items: center; gap: 8px; }
-    .icon-circle {
+
+    .title-lg {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.05;
+    }
+
+    .title-md {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
       width: 38px;
       height: 38px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .icon-circle:active { transform: scale(0.95); }
+    .icon-btn:hover { border-color: var(--border-gold); }
+    .icon-btn:active { transform: scale(0.95); }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 16px 8px;
-      gap: 12px;
-    }
-    .brand-title {
-      margin: 0;
-      font-size: 34px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-    }
-    .gold-pill-btn {
-      background: var(--accent);
-      color: var(--accent-ink);
+    .gold-pill {
       border: none;
       border-radius: 16px;
+      background: var(--accent);
+      color: var(--accent-ink);
       padding: 10px 16px;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .gold-pill-btn:active { transform: scale(0.97); }
+    .gold-pill:active { transform: scale(0.97); }
 
-    .identity-strip {
+    .body-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 12px 14px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .identity-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px 12px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
+      padding: 0 2px;
     }
+
     .identity-handle {
       color: var(--avatar-bg);
       font-weight: 700;
@@ -165,7 +173,8 @@
       align-items: center;
       gap: 5px;
     }
-    .gold-check {
+
+    .gold-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -178,73 +187,66 @@
       font-weight: 900;
     }
 
-    .search-wrap { padding: 0 16px 10px; }
-    .search-input {
+    .search-box {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       color: var(--text);
-      font-size: 15px;
+      font-size: 14.5px;
       outline: none;
     }
-    .search-input:focus { border-color: var(--border-strong); }
+    .search-box:focus { border-color: var(--border-gold); }
 
-    .archive-bar {
+    .archive-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 18px;
-      font-size: 13.5px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
-      border-bottom: 1px solid var(--border);
       cursor: pointer;
     }
-    .archive-bar.active { color: var(--accent); }
+    .archive-row.active { color: var(--accent); border-color: var(--border-gold); }
 
-    /* Compact Ledger Inbox Cards */
-    .inbox-list {
-      padding: 8px 12px 108px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .ledger-row {
+    .chat-card {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       padding: 12px;
       border-radius: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: border-color 0.15s ease;
     }
-    .ledger-row:hover { border-color: var(--border-strong); }
-    .ledger-row.muted-row { opacity: 0.65; }
+    .chat-card:hover { border-color: var(--border-gold); }
+    .chat-card.muted-card { opacity: 0.68; }
 
     .avatar-sq {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
       background: var(--avatar-bg);
       color: var(--avatar-ink);
       font-size: 18px;
       font-weight: 800;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
     }
-    .avatar-sq img { width: 100%; height: 100%; object-fit: cover; }
     .avatar-sq.ring { box-shadow: 0 0 0 2px var(--accent); }
+    .avatar-sq.sm { width: 38px; height: 38px; border-radius: 12px; font-size: 15px; }
 
-    .row-main { flex: 1; min-width: 0; }
-    .row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .row-name {
+    .chat-main { flex: 1; min-width: 0; }
+    .chat-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .chat-name {
       font-size: 15.5px;
       font-weight: 700;
       white-space: nowrap;
@@ -254,95 +256,83 @@
       align-items: center;
       gap: 5px;
     }
-    .row-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .row-time { font-size: 11.5px; color: var(--muted); }
-    .unread-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--accent);
-      display: inline-block;
-    }
-    .row-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 3px;
-    }
-    .row-preview {
-      font-size: 13px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .row-flags { font-size: 11px; color: var(--muted); flex-shrink: 0; }
-    .row-more-btn {
-      width: 30px;
-      height: 30px;
+    .chat-meta { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chat-time { font-size: 11.5px; color: var(--muted); }
+    .unread-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
+    .chat-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 3px; }
+    .chat-preview { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-flags { font-size: 11px; color: var(--accent); flex-shrink: 0; }
+
+    .more-row-btn {
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--muted);
-      font-size: 16px;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .row-more-btn:hover { background: var(--surface-2); color: var(--text); }
+    .more-row-btn:hover { background: var(--surface-2); }
 
-    /* Floating Pill Dock (NOT a full-width WhatsApp tab bar) */
-    .dock-fade {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 18px 18px 16px;
-      background: linear-gradient(to top, var(--bg) 52%, rgba(14, 11, 20, 0));
+    /* Single-line 5-tab floating bottom dock (no wrapping) */
+    .dock-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 436px;
+      z-index: 30;
       pointer-events: none;
-      z-index: 25;
-      display: flex;
-      justify-content: center;
     }
-    body.light-mode .dock-fade {
-      background: linear-gradient(to top, var(--bg) 52%, rgba(245, 243, 250, 0));
-    }
-    .pill-dock {
+    .dock-wrap.hidden { display: none; }
+
+    .floating-dock {
       pointer-events: auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      width: 100%;
-      max-width: 390px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
       padding: 6px;
       border-radius: 999px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .dock-btn {
+    .floating-dock::-webkit-scrollbar { display: none; }
+
+    .dock-tab {
+      flex: 1 0 auto;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--muted);
       border-radius: 999px;
-      padding: 8px 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
+      padding: 7px 7px;
+      display: inline-flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
       position: relative;
     }
-    .dock-btn.active {
-      background: var(--surface-2);
-      color: var(--accent);
-    }
-    .dock-badge {
+    .dock-tab.active { background: var(--surface-2); color: var(--accent); }
+    .dock-count {
       position: absolute;
-      top: 4px;
-      right: 12px;
+      top: 3px;
+      right: 7px;
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
@@ -356,19 +346,11 @@
       justify-content: center;
     }
 
-    /* Flat Ledger Thread View */
+    /* Thread / Ledger */
     #thread-screen { background: var(--ledger-bg); }
-    .thread-top {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .thread-title-wrap { flex: 1; min-width: 0; }
-    .thread-title {
-      font-size: 15px;
+    .thread-meta { flex: 1; min-width: 0; }
+    .thread-name {
+      font-size: 15.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -380,65 +362,37 @@
     .thread-sub { font-size: 11.5px; color: var(--muted); }
 
     .ledger-stream {
-      flex: 1;
+      flex: 1 1 auto;
       overflow-y: auto;
       padding: 14px 12px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .ledger-entry {
-      width: 100%;
-      max-width: 92%;
+
+    .ledger-msg {
+      max-width: 90%;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--in-card);
     }
-    .ledger-entry.out {
-      align-self: flex-end;
-      background: var(--out-card);
-      border-color: var(--border-strong);
-    }
-    .ledger-entry.in { align-self: flex-start; }
-    .entry-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-    .entry-author { color: var(--avatar-bg); }
-    .ledger-entry.out .entry-author { color: var(--accent); }
-    .entry-body { font-size: 14px; line-height: 1.42; word-break: break-word; }
-    .entry-img {
-      display: block;
-      max-width: 100%;
-      max-height: 210px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      cursor: pointer;
-      object-fit: cover;
-    }
-    .entry-foot {
-      margin-top: 6px;
-      display: flex;
-      justify-content: flex-end;
-      font-size: 10.5px;
-      color: var(--muted);
-      gap: 5px;
-    }
-    .status-tag { color: var(--ok); font-weight: 700; }
+    .ledger-msg.out { align-self: flex-end; background: var(--out-card); border-color: var(--border-gold); }
+    .ledger-msg.in { align-self: flex-start; }
 
-    /* Call log chip (ledger style) */
-    .call-chip {
+    .msg-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .msg-author { color: var(--avatar-bg); }
+    .ledger-msg.out .msg-author { color: var(--accent); }
+    .msg-text { font-size: 14px; line-height: 1.42; word-break: break-word; }
+    .msg-img { display: block; max-width: 100%; max-height: 220px; border-radius: 10px; margin-bottom: 6px; cursor: pointer; object-fit: cover; }
+    .msg-foot { margin-top: 6px; display: flex; justify-content: flex-end; font-size: 10.5px; color: var(--accent); font-weight: 700; }
+
+    .call-receipt {
       align-self: center;
       width: 100%;
-      max-width: 360px;
-      padding: 9px 13px;
-      border-radius: 12px;
+      max-width: 350px;
+      padding: 10px 13px;
+      border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       display: flex;
@@ -448,52 +402,37 @@
       cursor: pointer;
       font-size: 12.5px;
     }
-    .call-chip.missed { border-color: rgba(248, 113, 113, 0.45); color: var(--danger); }
-    .call-chip-sub { font-size: 11px; color: var(--muted); }
+    .call-receipt.missed { border-color: rgba(248, 113, 113, 0.5); color: var(--danger); }
+    .call-receipt-sub { font-size: 11px; color: var(--muted); }
 
-    /* Voice note waveform chip */
-    .voice-chip {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 190px;
-    }
-    .voice-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+    .voice-player { display: flex; align-items: center; gap: 9px; min-width: 196px; }
+    .voice-play {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       border: none;
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 11px;
-      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .wave-track {
-      flex: 1;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(196, 181, 253, 0.22);
-      overflow: hidden;
-    }
-    .wave-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.12s linear;
-    }
-    .voice-time { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .voice-track { flex: 1; height: 5px; border-radius: 999px; background: rgba(196, 181, 253, 0.24); overflow: hidden; }
+    .voice-fill { width: 0%; height: 100%; background: var(--accent); transition: width 0.12s linear; }
+    .voice-dur { font-size: 11px; color: var(--text); font-variant-numeric: tabular-nums; }
 
-    .composer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 8px 10px;
+    .composer-bar {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+      padding: 9px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
     }
-    .composer input[type="text"] {
+    .composer-input {
       flex: 1;
       min-width: 0;
       background: var(--surface-2);
@@ -504,269 +443,72 @@
       font-size: 14px;
       outline: none;
     }
-    .rec-strip {
+    .composer-input:focus { border-color: var(--border-gold); }
+
+    .rec-bar {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 7px 11px;
       border-radius: 12px;
-      background: rgba(248, 113, 113, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.5);
       color: var(--danger);
       font-size: 12px;
       font-weight: 700;
     }
 
-    /* Secondary Screens (Updates, Calls, More) */
-    .panel-header { padding: 18px 16px 8px; }
-    .panel-title { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
-    .panel-body { padding: 8px 16px 108px; display: flex; flex-direction: column; gap: 12px; }
-    .ledger-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .ledger-card.gold-border { border-color: var(--border-strong); }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 15.5px;
-      font-weight: 700;
-    }
-    .tag-gold {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(245, 185, 36, 0.15);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    .card-copy { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .btn-gold {
-      margin-top: 10px;
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-sub {
-      margin-top: 8px;
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-warn {
-      margin-top: 8px;
-      width: 100%;
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      border-radius: 12px;
-      padding: 10px 14px;
-      background: rgba(248, 113, 113, 0.12);
-      color: var(--danger);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sub-tabs { display: flex; gap: 8px; margin-bottom: 4px; }
-    .sub-tab-btn {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 12px;
-      padding: 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sub-tab-btn.active {
-      background: var(--surface-2);
-      color: var(--accent);
-      border-color: var(--border-strong);
-    }
-    .link-box {
-      margin-top: 8px;
-      padding: 9px 10px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px dashed var(--border-strong);
-      color: var(--accent);
-      font-size: 12px;
-      word-break: break-all;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .card.gold { border-color: var(--border-gold); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 15px; font-weight: 700; }
+    .pill-tag { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(245, 185, 36, 0.16); color: var(--accent); white-space: nowrap; }
+    .card-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .btn-gold { margin-top: 10px; width: 100%; border: none; border-radius: 12px; padding: 10px 14px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .btn-sec { margin-top: 8px; width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-danger { margin-top: 8px; width: 100%; border: 1px solid rgba(248, 113, 113, 0.4); border-radius: 12px; padding: 10px 14px; background: rgba(248, 113, 113, 0.12); color: var(--danger); font-size: 13px; font-weight: 700; cursor: pointer; }
 
     /* Call Overlay */
-    #call-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 70;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 36px 22px 40px;
-      background: #0b0810;
-      color: #f5f2fa;
-    }
+    #call-overlay { position: fixed; inset: 0; z-index: 70; display: none; flex-direction: column; justify-content: space-between; padding: 36px 22px 40px; background: #0b0811; color: var(--text); }
     #call-overlay.open { display: flex; }
-    .cam-frame {
-      margin: 18px auto 0;
-      width: 100%;
-      max-width: 360px;
-      height: 196px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #261c3a, #140e22);
-      border: 1px solid var(--border-strong);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      position: relative;
-      overflow: hidden;
-    }
-    .cam-frame.rear {
-      background: linear-gradient(145deg, #2c2010, #120d1d);
-      border-color: var(--accent);
-    }
-    .cam-frame video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-    .cam-pill {
-      position: relative;
-      z-index: 2;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(11, 8, 16, 0.78);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .call-actions { display: flex; justify-content: center; gap: 18px; }
-    .call-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: #f5f2fa;
-      font-size: 20px;
-      cursor: pointer;
-    }
-    .call-btn.hangup { background: #dc2626; border: none; }
+    .cam-stage { margin: 18px auto 0; width: 100%; max-width: 360px; height: 196px; border-radius: 18px; background: linear-gradient(145deg, #241b36, #140e22); border: 1px solid var(--border-gold); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; overflow: hidden; }
+    .cam-stage.rear { background: linear-gradient(145deg, #2e200c, #120d1d); }
+    .cam-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+    .cam-tag { position: relative; z-index: 2; padding: 6px 12px; border-radius: 999px; background: rgba(11, 8, 17, 0.82); border: 1px solid var(--border); font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .call-controls { display: flex; justify-content: center; gap: 18px; }
+    .call-btn { width: 56px; height: 56px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .call-btn.end { background: #dc2626; border: none; color: #ffffff; }
 
     /* Sheets & Modals */
-    .overlay-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 80;
-    }
-    .overlay-backdrop.center { align-items: center; padding: 20px; }
-    .overlay-backdrop.open { display: flex; }
-    .sheet {
-      width: 100%;
-      background: var(--surface);
-      border-top: 1px solid var(--border-strong);
-      border-radius: 24px 24px 0 0;
-      padding: 18px 16px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sheet-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: var(--accent); }
-    .sheet-item {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .sheet-item.danger { color: var(--danger); }
+    .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: flex-end; justify-content: center; z-index: 80; }
+    .backdrop.center { align-items: center; padding: 20px; }
+    .backdrop.open { display: flex; }
 
-    .modal-box {
-      width: 100%;
-      max-width: 360px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .modal-input {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .modal-input span { color: var(--accent); font-weight: 800; }
-    .modal-input input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 15px; outline: none; }
+    .sheet { width: 100%; max-width: 460px; background: var(--surface); border-top: 1px solid var(--border-gold); border-radius: 22px 22px 0 0; padding: 18px 16px 26px; display: flex; flex-direction: column; gap: 8px; }
+    .sheet-title { font-size: 15px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .sheet-btn { width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .sheet-btn.danger { color: var(--danger); }
+
+    .modal-card { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border-gold); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .modal-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .modal-field { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .modal-field span { color: var(--accent); font-weight: 800; }
+    .modal-field input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 15px; outline: none; }
     .modal-err { font-size: 12px; color: var(--danger); min-height: 16px; font-weight: 600; }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; }
-    .btn-ghost {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-confirm {
-      border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    #preview-img { max-width: 100%; max-height: 60vh; border-radius: 12px; object-fit: contain; display: block; margin: 0 auto; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-confirm { border: none; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 9px 18px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    #preview-img { max-width: 100%; max-height: 62vh; border-radius: 12px; object-fit: contain; display: block; margin: 0 auto; }
 
-    /* Toast */
     #toast {
-      position: absolute;
+      position: fixed;
       top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-16px);
+      transform: translateX(-50%) translateY(-18px);
       width: calc(100% - 28px);
-      max-width: 360px;
+      max-width: 380px;
       padding: 10px 14px;
       border-radius: 12px;
       background: var(--surface-2);
@@ -784,397 +526,315 @@
   </style>
 </head>
 <body>
-  <div class="stage">
-    <div class="device">
-      <div id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-      <!-- ===============================================================
-           1. INBOX / CHATS VIEW (Gist-inspired editorial ledger)
-           =============================================================== -->
-      <section id="chats-screen" class="screen active">
-        <div class="top-bar">
-          <button type="button" id="top-updates-btn" class="icon-circle" title="24h Updates" aria-label="Updates">✕</button>
-          <div class="top-group">
-            <button type="button" id="top-theme-btn" class="icon-circle" title="Toggle Theme" aria-label="Theme">🌓</button>
-            <button type="button" id="top-share-btn" class="icon-circle" title="Copy Invite Link" aria-label="Share">↑</button>
-            <button type="button" id="top-more-btn" class="icon-circle" title="More & Profile" aria-label="More">⋯</button>
-          </div>
+  <div class="app-shell">
+    <!-- 1. CHATS -->
+    <section id="chats-screen" class="screen active">
+      <header class="screen-header">
+        <h1 class="title-lg">RîDE</h1>
+        <div class="header-actions">
+          <button type="button" id="copy-code-btn" class="icon-btn" title="Copy index.html for OneCompiler / GitHub Pages" aria-label="Copy Code">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button type="button" id="theme-btn" class="icon-btn" title="Toggle Dark / Light" aria-label="Toggle Theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" id="new-chat-btn" class="gold-pill">New chat</button>
         </div>
-
-        <div class="brand-row">
-          <h1 class="brand-title">RîDE</h1>
-          <button type="button" id="new-chat-btn" class="gold-pill-btn">New chat</button>
+      </header>
+      <div class="body-scroll">
+        <div class="identity-bar">
+          <span class="identity-handle">@lambastudio.ng <span class="gold-badge">✓</span></span>
+          <span id="pro-header-state">Pro Active</span>
         </div>
-
-        <div class="identity-strip">
-          <span class="identity-handle">
-            Signed in as @lambastudio.ng <span class="gold-check" title="Verified">✓</span>
-          </span>
-          <span id="sync-label">Ledger · Ready</span>
-        </div>
-
-        <div class="search-wrap">
-          <input type="search" id="search-input" class="search-input" placeholder="Search chats" />
-        </div>
-
-        <div id="archive-toggle" class="archive-bar">
+        <input type="search" id="search-input" class="search-box" placeholder="Search chats" />
+        <div id="archive-toggle" class="archive-row">
           <span id="archive-label">Archived</span>
           <span id="archive-count">0</span>
         </div>
+        <div id="inbox-list"></div>
+      </div>
+    </section>
 
-        <div id="inbox-list" class="inbox-list"></div>
-      </section>
-
-      <!-- ===============================================================
-           2. FLAT LEDGER THREAD VIEW
-           =============================================================== -->
-      <section id="thread-screen" class="screen">
-        <div class="thread-top">
-          <button type="button" id="back-to-inbox" class="icon-circle" style="width:34px;height:34px;" aria-label="Back">←</button>
-          <div id="thread-avatar" class="avatar-sq" style="width:38px;height:38px;font-size:15px;">A</div>
-          <div class="thread-title-wrap">
-            <div id="thread-name" class="thread-title">Amara</div>
-            <div id="thread-sub" class="thread-sub">@amara · Active</div>
-          </div>
-          <button type="button" id="thread-video-btn" class="icon-circle" style="width:34px;height:34px;font-size:14px;" aria-label="Video Call">🎥</button>
-          <button type="button" id="thread-voice-btn" class="icon-circle" style="width:34px;height:34px;font-size:14px;" aria-label="Voice Call">📞</button>
-          <button type="button" id="thread-actions-btn" class="icon-circle" style="width:34px;height:34px;font-size:14px;" aria-label="Thread Actions">⋯</button>
+    <!-- 2. THREAD -->
+    <section id="thread-screen" class="screen">
+      <header class="screen-header">
+        <button type="button" id="back-to-chats" class="icon-btn" aria-label="Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div id="thread-avatar" class="avatar-sq sm">A</div>
+        <div class="thread-meta">
+          <div id="thread-name" class="thread-name">Amara</div>
+          <div id="thread-sub" class="thread-sub">@amara_ng · Active</div>
         </div>
-
-        <div id="ledger-stream" class="ledger-stream"></div>
-
-        <form id="composer-form" class="composer">
-          <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
-          <button type="button" id="attach-photo-btn" class="icon-circle" style="width:36px;height:36px;font-size:15px;" aria-label="Attach Photo">📷</button>
-          <div id="rec-strip" class="rec-strip" style="display:none;">
-            <span>● Voice <span id="rec-timer">0:00</span> / 0:45</span>
-            <span style="display:flex;gap:6px;">
-              <button type="button" id="rec-cancel-btn" class="btn-ghost" style="padding:4px 9px;font-size:11px;">Cancel</button>
-              <button type="button" id="rec-send-btn" class="btn-confirm" style="padding:4px 10px;font-size:11px;">Send</button>
-            </span>
-          </div>
-          <input type="text" id="message-input" placeholder="Log a message..." autocomplete="off" />
-          <button type="button" id="voice-rec-btn" class="icon-circle" style="width:36px;height:36px;font-size:15px;" aria-label="Record Voice Note">🎙️</button>
-          <button type="submit" id="send-btn" class="gold-pill-btn" style="padding:9px 13px;border-radius:12px;">Send</button>
-        </form>
-      </section>
-
-      <!-- ===============================================================
-           3. UPDATES SCREEN (24h Statuses)
-           =============================================================== -->
-      <section id="updates-screen" class="screen">
-        <div class="panel-header"><h1 class="panel-title">Updates</h1></div>
-        <div class="panel-body">
-          <div class="ledger-card gold-border">
-            <div class="card-head"><span>24h Status Ledger</span><span class="tag-gold">LIVE</span></div>
-            <p class="card-copy">Share short dispatches with your @username network.</p>
-            <button type="button" id="post-status-btn" class="btn-gold">+ Post Status</button>
-          </div>
-          <div id="updates-list"></div>
-        </div>
-      </section>
-
-      <!-- ===============================================================
-           4. CALLS SCREEN
-           =============================================================== -->
-      <section id="calls-screen" class="screen">
-        <div class="panel-header"><h1 class="panel-title">Calls</h1></div>
-        <div class="panel-body">
-          <div class="ledger-card">
-            <div class="card-head"><span>Direct WebRTC Dial</span><span class="tag-gold">P2P</span></div>
-            <p class="card-copy">Start a voice or video call and log a receipt inside the active thread.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button type="button" id="dial-voice-btn" class="btn-gold">📞 Voice</button>
-              <button type="button" id="dial-video-btn" class="btn-sub" style="margin-top:10px;">🎥 Video</button>
-            </div>
-          </div>
-          <div id="calls-list"></div>
-        </div>
-      </section>
-
-      <!-- ===============================================================
-           5. MORE SCREEN (Communities + You/Profile)
-           =============================================================== -->
-      <section id="more-screen" class="screen">
-        <div class="panel-header"><h1 class="panel-title">More</h1></div>
-        <div class="panel-body">
-          <div class="sub-tabs">
-            <button type="button" class="sub-tab-btn active" data-more="communities">Communities</button>
-            <button type="button" class="sub-tab-btn" data-more="you">You &amp; Pro</button>
-          </div>
-
-          <div id="more-communities">
-            <div id="vip-cards"></div>
-            <div class="ledger-card">
-              <div class="card-head"><span>Create Group</span></div>
-              <p class="card-copy">Add a group ledger to your inbox.</p>
-              <button type="button" id="create-group-btn" class="btn-gold">+ New Group</button>
-            </div>
-          </div>
-
-          <div id="more-you" style="display:none;">
-            <div class="ledger-card gold-border">
-              <div class="card-head">
-                <span>@lambastudio.ng <span class="gold-check">✓</span></span>
-                <span class="tag-gold" id="pro-tag">PRO ACTIVE</span>
-              </div>
-              <p class="card-copy" id="pro-copy">Gold verified badge &amp; priority community access enabled.</p>
-              <button type="button" id="toggle-pro-btn" class="btn-gold">Toggle RîDE Pro (₦1,500/mo)</button>
-            </div>
-
-            <div class="ledger-card">
-              <div class="card-head"><span>Invite Link</span><span class="tag-gold">FREE</span></div>
-              <div class="link-box" id="invite-link-box">https://ride.app/?add=lambastudio.ng</div>
-              <button type="button" id="copy-link-btn" class="btn-sub">Copy Invite Link</button>
-            </div>
-
-            <div class="ledger-card">
-              <div class="card-head"><span>Preferences &amp; Queue</span></div>
-              <p class="card-copy" id="theme-copy">Appearance: Obsidian Dark (#0e0b14)</p>
-              <button type="button" id="toggle-theme-btn" class="btn-sub">Switch Theme</button>
-              <button type="button" id="test-push-btn" class="btn-sub">Test OneSignal Push Alert</button>
-              <button type="button" id="flush-queue-btn" class="btn-sub">Offline Queue: <span id="queue-count">0</span> pending</button>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" id="export-backup-btn" class="btn-sub">Export JSON</button>
-                <button type="button" id="import-backup-btn" class="btn-sub">Import / Restore</button>
-              </div>
-              <button type="button" id="clear-blocked-btn" class="btn-warn">Unblock Users (<span id="blocked-count">0</span>)</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===============================================================
-           FLOATING PILL DOCK
-           =============================================================== -->
-      <div id="dock-fade" class="dock-fade">
-        <nav class="pill-dock" aria-label="RîDE Navigation">
-          <button type="button" class="dock-btn active" data-screen="chats">
-            <span>💬</span><span>Chats</span>
-            <span class="dock-badge" id="dock-unread">0</span>
+        <div class="header-actions">
+          <button type="button" id="thread-video-btn" class="icon-btn" aria-label="Video Call">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
           </button>
-          <button type="button" class="dock-btn" data-screen="updates">
-            <span>◎</span><span>Updates</span>
+          <button type="button" id="thread-voice-btn" class="icon-btn" aria-label="Voice Call">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.37 1.6.72 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.74.35 1.53.6 2.34.72A2 2 0 0 1 22 16.92z"/></svg>
           </button>
-          <button type="button" class="dock-btn" data-screen="calls">
-            <span>📞</span><span>Calls</span>
+          <button type="button" id="thread-sheet-btn" class="icon-btn" aria-label="Options">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
           </button>
-          <button type="button" class="dock-btn" data-screen="more">
-            <span>❖</span><span>More</span>
-          </button>
-        </nav>
+        </div>
+      </header>
+
+      <div id="ledger-stream" class="ledger-stream"></div>
+
+      <form id="composer-form" class="composer-bar">
+        <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
+        <button type="button" id="attach-photo-btn" class="icon-btn" aria-label="Send Photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+
+        <div id="rec-bar" class="rec-bar" style="display:none;">
+          <span>● Voice <span id="rec-timer">0:00</span> / 0:45</span>
+          <span style="display:flex;gap:6px;">
+            <button type="button" id="rec-cancel-btn" class="btn-ghost" style="padding:4px 9px;font-size:11px;">Cancel</button>
+            <button type="button" id="rec-send-btn" class="btn-confirm" style="padding:4px 10px;font-size:11px;">Send</button>
+          </span>
+        </div>
+
+        <input type="text" id="message-input" class="composer-input" placeholder="Message" autocomplete="off" />
+
+        <button type="button" id="voice-rec-btn" class="icon-btn" aria-label="Record Voice Note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
+        </button>
+
+        <button type="submit" id="send-btn" class="gold-pill" style="padding:10px 14px;border-radius:12px;">Send</button>
+      </form>
+    </section>
+
+    <!-- 3. UPDATES -->
+    <section id="updates-screen" class="screen">
+      <header class="screen-header">
+        <h1 class="title-md">Updates</h1>
+        <button type="button" id="post-status-btn" class="gold-pill">+ Status</button>
+      </header>
+      <div id="updates-list" class="body-scroll"></div>
+    </section>
+
+    <!-- 4. CALLS -->
+    <section id="calls-screen" class="screen">
+      <header class="screen-header">
+        <h1 class="title-md">Calls</h1>
+        <button type="button" id="quick-call-btn" class="gold-pill">Voice Call</button>
+      </header>
+      <div id="calls-list" class="body-scroll"></div>
+    </section>
+
+    <!-- 5. COMMUNITIES -->
+    <section id="communities-screen" class="screen">
+      <header class="screen-header">
+        <h1 class="title-md">Communities</h1>
+        <button type="button" id="create-group-btn" class="gold-pill">+ Group</button>
+      </header>
+      <div id="communities-list" class="body-scroll"></div>
+    </section>
+
+    <!-- 6. YOU -->
+    <section id="you-screen" class="screen">
+      <header class="screen-header">
+        <h1 class="title-md">You</h1>
+        <button type="button" id="open-pro-modal-btn" class="gold-pill">RîDE Pro</button>
+      </header>
+      <div id="you-body" class="body-scroll"></div>
+    </section>
+  </div>
+
+  <!-- Single-line 5-tab floating bottom dock -->
+  <div id="dock-wrap" class="dock-wrap">
+    <nav class="floating-dock" aria-label="Primary Navigation">
+      <button type="button" class="dock-tab active" data-screen="chats">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chats</span>
+        <span class="dock-count" id="dock-unread">0</span>
+      </button>
+      <button type="button" class="dock-tab" data-screen="updates">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Updates</span>
+      </button>
+      <button type="button" class="dock-tab" data-screen="calls">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.37 1.6.72 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.74.35 1.53.6 2.34.72A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Calls</span>
+      </button>
+      <button type="button" class="dock-tab" data-screen="communities">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Communities</span>
+      </button>
+      <button type="button" class="dock-tab" data-screen="you">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+        <span>You</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Call Overlay -->
+  <div id="call-overlay">
+    <div style="text-align:center;">
+      <div id="call-avatar" class="avatar-sq" style="width:72px;height:72px;margin:0 auto 10px;font-size:26px;">A</div>
+      <div id="call-peer" style="font-size:24px;font-weight:800;">Amara</div>
+      <div id="call-state" style="font-size:13px;color:var(--muted);margin-top:4px;">Connected</div>
+      <div id="cam-stage" class="cam-stage">
+        <video id="call-video" autoplay playsinline muted></video>
+        <span id="cam-tag" class="cam-tag">Front Camera · user</span>
       </div>
-
-      <!-- ===============================================================
-           CALL OVERLAY (Mute + Front/Back Camera Flip)
-           =============================================================== -->
-      <div id="call-overlay">
-        <div style="text-align:center;">
-          <div id="call-avatar" class="avatar-sq" style="width:70px;height:70px;margin:0 auto 10px;font-size:26px;">A</div>
-          <div id="call-peer" style="font-size:23px;font-weight:800;">Amara</div>
-          <div id="call-state" style="font-size:13px;color:var(--muted);margin-top:4px;">Connected</div>
-
-          <div id="cam-frame" class="cam-frame">
-            <video id="call-video" autoplay playsinline muted></video>
-            <span id="cam-label" class="cam-pill">Front Camera · user</span>
-          </div>
-          <div style="max-width:360px;margin:10px auto 0;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
-            <span id="call-clock">00:00</span>
-            <span>WebRTC · RîDE</span>
-          </div>
-        </div>
-
-        <div class="call-actions">
-          <button type="button" id="call-mute-btn" class="call-btn" aria-label="Mute">🎙️</button>
-          <button type="button" id="call-flip-btn" class="call-btn" aria-label="Flip Camera">🔄</button>
-          <button type="button" id="call-end-btn" class="call-btn hangup" aria-label="End Call">✕</button>
-        </div>
+      <div style="max-width:360px;margin:10px auto 0;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+        <span id="call-clock">00:00</span>
+        <span>WebRTC · RîDE</span>
       </div>
+    </div>
+    <div class="call-controls">
+      <button type="button" id="call-mute-btn" class="call-btn" aria-label="Mute">🎙️</button>
+      <button type="button" id="call-flip-btn" class="call-btn" aria-label="Flip Camera">🔄</button>
+      <button type="button" id="call-end-btn" class="call-btn end" aria-label="End Call">✕</button>
+    </div>
+  </div>
 
-      <!-- ===============================================================
-           PER-CHAT ACTION SHEET (Favorite, Mute, Archive, Block)
-           =============================================================== -->
-      <div id="action-sheet-backdrop" class="overlay-backdrop">
-        <div class="sheet">
-          <div id="sheet-title" class="sheet-title">Chat Actions</div>
-          <button type="button" id="sheet-fav-btn" class="sheet-item">★ Toggle Favorite</button>
-          <button type="button" id="sheet-mute-btn" class="sheet-item">🔕 Toggle Mute</button>
-          <button type="button" id="sheet-archive-btn" class="sheet-item">📥 Archive / Unarchive</button>
-          <button type="button" id="sheet-block-btn" class="sheet-item danger">🚫 Block @username</button>
-          <button type="button" id="sheet-close-btn" class="sheet-item">Cancel</button>
-        </div>
+  <!-- Per-Chat Action Sheet -->
+  <div id="sheet-backdrop" class="backdrop">
+    <div class="sheet">
+      <div id="sheet-title" class="sheet-title">Chat</div>
+      <button type="button" id="sheet-fav-btn" class="sheet-btn">★ Favorite</button>
+      <button type="button" id="sheet-mute-btn" class="sheet-btn">🔕 Mute</button>
+      <button type="button" id="sheet-archive-btn" class="sheet-btn">📥 Archive</button>
+      <button type="button" id="sheet-block-btn" class="sheet-btn danger">🚫 Block</button>
+      <button type="button" id="sheet-close-btn" class="sheet-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="backdrop center">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">New chat</h3>
+      <p id="modal-desc" class="modal-desc">Enter @username to start a chat.</p>
+      <div id="modal-field" class="modal-field">
+        <span id="modal-prefix">@</span>
+        <input type="text" id="modal-input" placeholder="username" autocapitalize="none" />
       </div>
-
-      <!-- ===============================================================
-           INPUT MODAL (New chat / Status / Group)
-           =============================================================== -->
-      <div id="modal-backdrop" class="overlay-backdrop center">
-        <div class="modal-box">
-          <h3 id="modal-title" style="margin:0;font-size:18px;">New chat</h3>
-          <p id="modal-desc" style="margin:0;font-size:13px;color:var(--muted);">Enter a @username to open a ledger.</p>
-          <div class="modal-input">
-            <span id="modal-prefix">@</span>
-            <input type="text" id="modal-input" placeholder="username" autocapitalize="none" />
-          </div>
-          <div id="modal-err" class="modal-err"></div>
-          <div class="modal-foot">
-            <button type="button" id="modal-cancel" class="btn-ghost">Cancel</button>
-            <button type="button" id="modal-confirm" class="btn-confirm">Continue</button>
-          </div>
-        </div>
+      <div id="modal-err" class="modal-err"></div>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="btn-ghost">Cancel</button>
+        <button type="button" id="modal-confirm" class="btn-confirm">Continue</button>
       </div>
+    </div>
+  </div>
 
-      <!-- PHOTO PREVIEW MODAL -->
-      <div id="preview-backdrop" class="overlay-backdrop center">
-        <div class="modal-box">
-          <img id="preview-img" src="" alt="Attachment preview" />
-          <div class="modal-foot">
-            <button type="button" id="preview-close" class="btn-confirm">Close</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- BACKUP EXPORT / IMPORT PREVIEW MODAL -->
-      <div id="backup-backdrop" class="overlay-backdrop center">
-        <div class="modal-box" style="max-width:400px;">
-          <h3 id="backup-title" style="margin:0;font-size:18px;">Ledger JSON Backup</h3>
-          <p id="backup-desc" style="margin:0;font-size:12.5px;color:var(--muted);">
-            Permanent snapshot of your chats, messages, and settings.
-          </p>
-          <textarea
-            id="backup-textarea"
-            rows="9"
-            style="width:100%;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:10px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;outline:none;"
-            placeholder="Paste RîDE backup JSON here to merge..."
-          ></textarea>
-          <div id="backup-status" class="modal-err" style="color:var(--accent);"></div>
-          <div class="modal-foot">
-            <button type="button" id="backup-copy-btn" class="btn-ghost">Copy JSON</button>
-            <button type="button" id="backup-apply-btn" class="btn-confirm" style="display:none;">Merge Import</button>
-            <button type="button" id="backup-close-btn" class="btn-ghost">Close</button>
-          </div>
-        </div>
+  <!-- Image Preview Modal -->
+  <div id="preview-backdrop" class="backdrop center">
+    <div class="modal-card">
+      <img id="preview-img" src="" alt="Preview" />
+      <div class="modal-actions">
+        <button type="button" id="preview-close" class="btn-confirm">Close</button>
       </div>
     </div>
   </div>
 
   <script>
-    /* =====================================================================
-       CONFIG HOOKS (Wire these to Firebase RTDB & OneSignal in production)
-       ===================================================================== */
-    const FIREBASE_HOOKS = {
-      databaseURL: "https://efootball-world-cup-default-rtdb.firebaseio.com",
-      chatsPath: "users/{uid}/chats",
-      messagesPath: "threads/{threadId}/messages",
-      callsPath: "calls/{roomId}"
-    };
-    const ONESIGNAL_HOOKS = { appId: "", workerPath: "OneSignalSDKWorker.js" };
-    const PAYSTACK_HOOKS = { proPriceNgn: 1500 };
-
-    /* =====================================================================
-       PERMANENT STORAGE KEYS & LEGACY MIGRATION (NEVER WIPES MESSAGES)
-       ===================================================================== */
-    const STORAGE_KEYS = {
-      session: "ride_session",
-      chats: "ride_chats_cache",
-      msgs: "ride_msgs_cache",
-      queue: "ride_pending_queue",
-      extra: "ride_extra"
+    /* =========================================================================
+       NON-BLOCKING SDK GUARDS (ONESIGNAL / PAYSTACK / FIREBASE)
+       ========================================================================= */
+    const SDK_CONFIG = {
+      onesignalAppId: "",
+      paystackPublicKey: "pk_test_replace_with_your_paystack_key",
+      firebaseDatabaseUrl: "https://efootball-world-cup-default-rtdb.firebaseio.com"
     };
 
-    const LEGACY_STORAGE_KEYS = {
-      session: ["ride_session_v3", "ride_session_v2"],
-      chats: ["ride_chats_cache_v3", "ride_chats_cache_v2"],
-      msgs: ["ride_msgs_cache_v3", "ride_msgs_cache_v2"],
-      queue: ["ride_pending_queue_v3", "ride_pending_queue_v2"],
-      extra: ["ride_extra_v3", "ride_extra_v2"]
-    };
+    function mountOptionalSdksNonBlocking() {
+      try {
+        if (SDK_CONFIG.onesignalAppId) {
+          const s = document.createElement("script");
+          s.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
+          s.async = true;
+          s.onerror = () => {};
+          document.head.appendChild(s);
+        }
+        if (SDK_CONFIG.paystackPublicKey && !SDK_CONFIG.paystackPublicKey.startsWith("pk_test_replace")) {
+          const p = document.createElement("script");
+          p.src = "https://js.paystack.co/v1/inline.js";
+          p.async = true;
+          p.onerror = () => {};
+          document.head.appendChild(p);
+        }
+      } catch (_) {}
+    }
 
+    /* =========================================================================
+       PERSISTENCE & SEED DATA (RIDE_CHATS_CACHE_V3, RIDE_MSGS_CACHE_V3, RIDE_EXTRA_V3)
+       ========================================================================= */
+    const KEYS = {
+      chats: "ride_chats_cache_v3",
+      msgs: "ride_msgs_cache_v3",
+      extra: "ride_extra_v3",
+      session: "ride_session_v3"
+    };
     const ME_ID = "u_lambastudio";
     const ME_TAG = "@lambastudio.ng";
     const MAX_VOICE_SEC = 45;
     const DAY_MS = 24 * 60 * 60 * 1000;
+    const SAMPLE_PHOTO = "https://placehold.co/640x360/241b36/f5b924?text=R%C3%AEDE+Matchday+Pitch";
 
-    const DEFAULT_STATE = {
-      theme: "dark",
-      isPro: true,
-      showingArchived: false,
-      activeChatId: null,
-      sheetChatId: null,
-      blocked: [],
-      unlockedVips: ["vip_efootball"],
-      pendingQueue: [],
-      persistenceInfo: {
-        migratedFrom: [],
-        lastMigratedAt: null,
-        mode: "permanent"
+    const SEED_CHATS = [
+      {
+        id: "t_amara", name: "Amara", handle: "@amara_ng", initial: "A",
+        favorite: true, muted: false, archived: false, isGroup: false, unread: 2, time: "18:51",
+        lastMessage: "Assalamualaikum",
+        messages: [
+          { id: "m1", type: "text", senderId: "u_amara", author: "@amara_ng", text: "Are we still running the 20:00 WAT scrim?", time: "18:44", status: "seen" },
+          { id: "m2", type: "audio", senderId: "u_amara", author: "@amara_ng", audioData: null, durationSec: 18, time: "18:47", status: "seen" },
+          { id: "m3", type: "call", callType: "Voice", outcome: "answered", label: "Voice call · 3:42", time: "18:49" },
+          { id: "m4", type: "text", senderId: "u_amara", author: "@amara_ng", text: "Assalamualaikum", time: "18:51", status: "seen" }
+        ]
       },
-      statuses: [
-        { id: "s1", author: "@amara", text: "Matchday ledger opens at 20:00 WAT.", time: "18:40", createdAt: Date.now() },
-        { id: "s2", author: "@tunde", text: "Uploaded the revised deck to the Family thread.", time: "17:15", createdAt: Date.now() }
-      ],
-      callLogs: [
-        { id: "c1", target: "Amara", type: "Voice", outcome: "Answered · 4:12", time: "Yesterday" },
-        { id: "c2", target: "Tunde", type: "Video", outcome: "Missed", time: "Mon" }
-      ],
-      chats: [
-        {
-          id: "t_amara",
-          name: "Amara",
-          handle: "@amara",
-          initial: "A",
-          favorite: true,
-          muted: false,
-          archived: false,
-          unread: 1,
-          time: "18:51",
-          updatedAt: Date.now() - 60000,
-          lastMessage: "Assalamualaikum",
-          messages: [
-            { id: "m1", type: "text", senderId: "u_amara", author: "@amara", text: "Assalamualaikum", time: "18:51", createdAt: Date.now() - 60000, status: "seen" }
-          ]
-        },
-        {
-          id: "t_family",
-          name: "Family",
-          handle: "@family",
-          initial: "F",
-          favorite: false,
-          muted: false,
-          archived: false,
-          unread: 0,
-          time: "18:12",
-          updatedAt: Date.now() - 3600000,
-          lastMessage: "Who is bringing the drinks?",
-          messages: [
-            { id: "m2", type: "text", senderId: "u_family", author: "@family", text: "Who is bringing the drinks?", time: "18:12", createdAt: Date.now() - 3600000, status: "seen" }
-          ]
-        },
-        {
-          id: "t_tunde",
-          name: "Tunde",
-          handle: "@tunde",
-          initial: "T",
-          favorite: false,
-          muted: true,
-          archived: false,
-          unread: 0,
-          time: "16:05",
-          updatedAt: Date.now() - 7200000,
-          lastMessage: "I've sent the file.",
-          messages: [
-            { id: "m3", type: "text", senderId: "u_tunde", author: "@tunde", text: "I've sent the file.", time: "16:05", createdAt: Date.now() - 7200000, status: "delivered" }
-          ]
-        }
-      ]
-    };
-
-    const VIP_ROOMS = [
-      { id: "vip_efootball", name: "RîDE eFootball Champions VIP", price: "₦1,000", desc: "Fixtures, matchday rooms, and bracket ledger." },
-      { id: "vip_creators", name: "Creators & Builders Inner Circle", price: "₦2,500", desc: "Weekly growth notes, clip critiques, and collabs." }
+      {
+        id: "t_family", name: "Family", handle: "@family_ride", initial: "F",
+        favorite: true, muted: false, archived: false, isGroup: true, unread: 1, time: "18:12",
+        lastMessage: "Who is bringing the drinks?",
+        messages: [
+          { id: "f1", type: "text", senderId: "u_fam", author: "@family_ride", text: "Sunday dinner at 17:00 in Lekki.", time: "17:50", status: "seen" },
+          { id: "f2", type: "image", senderId: ME_ID, author: ME_TAG, imageData: SAMPLE_PHOTO, text: "Venue & parking pin", time: "18:04", status: "delivered" },
+          { id: "f3", type: "text", senderId: "u_fam", author: "@family_ride", text: "Who is bringing the drinks?", time: "18:12", status: "seen" }
+        ]
+      },
+      {
+        id: "t_tunde", name: "Tunde", handle: "@tunde_dev", initial: "T",
+        favorite: false, muted: true, archived: false, isGroup: false, unread: 0, time: "16:05",
+        lastMessage: "I've sent the file.",
+        messages: [
+          { id: "tu1", type: "text", senderId: ME_ID, author: ME_TAG, text: "Did the worker register on iOS?", time: "15:58", status: "seen" },
+          { id: "tu2", type: "text", senderId: "u_tunde", author: "@tunde_dev", text: "I've sent the file.", time: "16:05", status: "delivered" }
+        ]
+      },
+      {
+        id: "t_isaac", name: "Isaac", handle: "@isaac_alg", initial: "I",
+        favorite: true, muted: false, archived: false, isGroup: false, unread: 1, time: "15:20",
+        lastMessage: "Bracket seeded — check VIP room",
+        messages: [
+          { id: "i1", type: "call", callType: "Video", outcome: "missed", label: "Missed video call", time: "15:14" },
+          { id: "i2", type: "text", senderId: "u_isaac", author: "@isaac_alg", text: "Bracket seeded — check VIP room", time: "15:20", status: "seen" }
+        ]
+      },
+      {
+        id: "t_joski", name: "Joski", handle: "@joski_col", initial: "J",
+        favorite: false, muted: false, archived: false, isGroup: false, unread: 0, time: "13:40",
+        lastMessage: "Voice note · 0:24",
+        messages: [
+          { id: "j1", type: "audio", senderId: "u_joski", author: "@joski_col", audioData: null, durationSec: 24, time: "13:40", status: "seen" }
+        ]
+      },
+      {
+        id: "vip_efootball", name: "RîDE eFootball Champions VIP", handle: "@vip_champions", initial: "V",
+        favorite: true, muted: false, archived: false, isGroup: true, unread: 3, time: "19:02",
+        lastMessage: "Quarter-final lobbies open in 8 mins.",
+        messages: [
+          { id: "v1", type: "text", senderId: "u_isaac", author: "@isaac_alg", text: "Quarter-final lobbies open in 8 mins.", time: "19:02", status: "seen" }
+        ]
+      }
     ];
 
-    function safeReadJson(key, fallback = null) {
+    function readJson(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
@@ -1183,323 +843,64 @@
       }
     }
 
-    function mergeMessagesById(existingList = [], incomingList = []) {
-      const map = new Map();
-      for (const m of (Array.isArray(existingList) ? existingList : [])) {
-        if (m && m.id) map.set(String(m.id), { ...m });
-      }
-      for (const m of (Array.isArray(incomingList) ? incomingList : [])) {
-        if (m && m.id) {
-          const key = String(m.id);
-          const prev = map.get(key) || {};
-          map.set(key, { ...prev, ...m });
-        }
-      }
-      return Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-    }
-
-    function mergeChatsById(existingChats = [], incomingChats = []) {
-      const map = new Map();
-      for (const c of (Array.isArray(existingChats) ? existingChats : [])) {
-        if (c && c.id) map.set(String(c.id), { ...c, messages: Array.isArray(c.messages) ? [...c.messages] : [] });
-      }
-      for (const c of (Array.isArray(incomingChats) ? incomingChats : [])) {
-        if (!c || !c.id) continue;
-        const key = String(c.id);
-        const prev = map.get(key);
-        if (!prev) {
-          map.set(key, { ...c, messages: Array.isArray(c.messages) ? [...c.messages] : [] });
-        } else {
-          const mergedMsgs = mergeMessagesById(prev.messages || [], c.messages || []);
-          const newerTime = (c.updatedAt || 0) >= (prev.updatedAt || 0);
-          map.set(key, {
-            ...prev,
-            ...c,
-            favorite: Boolean(prev.favorite || c.favorite),
-            muted: Boolean(prev.muted || c.muted),
-            archived: Boolean(prev.archived || c.archived),
-            unread: newerTime ? Number(c.unread ?? prev.unread ?? 0) : Number(prev.unread ?? 0),
-            lastMessage: newerTime && c.lastMessage ? c.lastMessage : (prev.lastMessage || c.lastMessage || ""),
-            time: newerTime && c.time ? c.time : (prev.time || c.time || ""),
-            updatedAt: Math.max(prev.updatedAt || 0, c.updatedAt || 0),
-            messages: mergedMsgs
-          });
-        }
-      }
-      return Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-    }
-
-    function migrateLegacyStorage() {
-      const migratedSources = [];
-      Object.entries(LEGACY_STORAGE_KEYS).forEach(([bucket, oldKeys]) => {
-        const targetKey = STORAGE_KEYS[bucket];
-        const existingTarget = safeReadJson(targetKey, null);
-        for (const oldKey of oldKeys) {
-          const legacyVal = safeReadJson(oldKey, null);
-          if (legacyVal === null) continue;
-          if (!existingTarget) {
-            try { localStorage.setItem(targetKey, JSON.stringify(legacyVal)); } catch (_) {}
-            migratedSources.push(oldKey);
-          } else if (bucket === "chats" && Array.isArray(legacyVal)) {
-            const merged = mergeChatsById(existingTarget, legacyVal);
-            try { localStorage.setItem(targetKey, JSON.stringify(merged)); } catch (_) {}
-            migratedSources.push(oldKey);
-          } else if (bucket === "msgs" && typeof legacyVal === "object") {
-            const mergedMap = { ...existingTarget };
-            Object.entries(legacyVal).forEach(([tid, list]) => {
-              mergedMap[tid] = mergeMessagesById(mergedMap[tid] || [], list || []);
-            });
-            try { localStorage.setItem(targetKey, JSON.stringify(mergedMap)); } catch (_) {}
-            migratedSources.push(oldKey);
-          }
-        }
+    function loadAppState() {
+      const session = readJson(KEYS.session, { theme: "dark", isPro: true, blocked: [], unlockedVips: ["vip_efootball"] });
+      const savedChats = readJson(KEYS.chats, null);
+      const savedMsgs = readJson(KEYS.msgs, {});
+      const now = Date.now();
+      const extra = readJson(KEYS.extra, {
+        statuses: [
+          { id: "s1", author: "@amara_ng", text: "Scrim opens at 20:00 WAT.", time: "18:40", createdAt: now },
+          { id: "s2", author: "@isaac_alg", text: "VIP Champions bracket is live.", time: "15:20", createdAt: now }
+        ],
+        calls: [
+          { id: "c1", target: "Amara", type: "Voice", outcome: "Answered · 3:42", time: "18:49" },
+          { id: "c2", target: "Isaac", type: "Video", outcome: "Missed", time: "15:14" }
+        ]
       });
-      return migratedSources;
-    }
 
-    function loadState() {
-      const migratedFrom = migrateLegacyStorage();
-      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      base.persistenceInfo.migratedFrom = migratedFrom;
-      if (migratedFrom.length) base.persistenceInfo.lastMigratedAt = new Date().toISOString();
-
-      const savedSession = safeReadJson(STORAGE_KEYS.session, null);
-      const savedChats = safeReadJson(STORAGE_KEYS.chats, null);
-      const savedMsgs = safeReadJson(STORAGE_KEYS.msgs, null);
-      const savedQueue = safeReadJson(STORAGE_KEYS.queue, null);
-      const savedExtra = safeReadJson(STORAGE_KEYS.extra, null);
-
-      if (savedSession && typeof savedSession === "object") {
-        if (savedSession.theme === "light" || savedSession.theme === "dark") base.theme = savedSession.theme;
-        if (typeof savedSession.isPro === "boolean") base.isPro = savedSession.isPro;
-        if (Array.isArray(savedSession.blocked)) base.blocked = savedSession.blocked;
-        if (Array.isArray(savedSession.unlockedVips)) base.unlockedVips = savedSession.unlockedVips;
-      }
-
-      if (Array.isArray(savedChats) && savedChats.length) {
-        base.chats = mergeChatsById(base.chats, savedChats);
-      }
-
-      if (savedMsgs && typeof savedMsgs === "object") {
-        base.chats = base.chats.map((c) => {
-          const extraMsgs = savedMsgs[c.id] || savedMsgs[c.threadId] || [];
-          return { ...c, messages: mergeMessagesById(c.messages || [], extraMsgs) };
-        });
-      }
-
-      if (Array.isArray(savedQueue)) base.pendingQueue = savedQueue;
-
-      if (savedExtra && typeof savedExtra === "object") {
-        if (Array.isArray(savedExtra.statuses) && savedExtra.statuses.length) {
-          const now = Date.now();
-          base.statuses = savedExtra.statuses.filter((s) => !s.createdAt || now - s.createdAt < DAY_MS);
-        }
-        if (Array.isArray(savedExtra.calls) && savedExtra.calls.length) {
-          base.callLogs = savedExtra.calls;
-        }
-      }
-
-      return base;
-    }
-
-    let state = loadState();
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.session, JSON.stringify({
-          theme: state.theme,
-          isPro: state.isPro,
-          blocked: state.blocked,
-          unlockedVips: state.unlockedVips
-        }));
-        localStorage.setItem(STORAGE_KEYS.chats, JSON.stringify(state.chats));
-        const msgsMap = {};
-        state.chats.forEach((c) => { msgsMap[c.id] = c.messages || []; });
-        localStorage.setItem(STORAGE_KEYS.msgs, JSON.stringify(msgsMap));
-        localStorage.setItem(STORAGE_KEYS.queue, JSON.stringify(state.pendingQueue || []));
-        localStorage.setItem(STORAGE_KEYS.extra, JSON.stringify({
-          statuses: state.statuses || [],
-          calls: state.callLogs || [],
-          persistenceInfo: state.persistenceInfo
-        }));
-      } catch (_) {}
-    }
-
-    function normalizeLegacyChat(rawChat, msgsMap) {
-      const id = String(rawChat.id || rawChat.threadId || "t_" + Math.random().toString(36).slice(2, 8));
-      const handleRaw = String(rawChat.peerUsername || rawChat.handle || rawChat.name || "user").replace(/^@+/, "");
-      const handle = handleRaw.startsWith("grp_") ? "@group" : "@" + handleRaw;
-      const name = String(rawChat.name || rawChat.peerName || handle || "Chat");
-      const initial = String(rawChat.initial || rawChat.emoji || name.replace(/^@/, "")[0] || "R").toUpperCase();
-      const legacyMsgs = Array.isArray(rawChat.messages)
-        ? rawChat.messages
-        : (msgsMap && Array.isArray(msgsMap[id]) ? msgsMap[id] : (msgsMap && Array.isArray(msgsMap[rawChat.threadId]) ? msgsMap[rawChat.threadId] : []));
-
-      const messages = legacyMsgs.map((m, idx) => ({
-        id: String(m.id || `lm_${id}_${idx}`),
-        type: m.type || (m.audioData ? "audio" : (m.imageData ? "image" : "text")),
-        senderId: m.senderId || "peer",
-        author: m.senderUsername ? "@" + String(m.senderUsername).replace(/^@+/, "") : (m.author || handle),
-        text: m.text || "",
-        imageData: m.imageData || null,
-        audioData: m.audioData || null,
-        durationSec: Number(m.durationSec || 0),
-        callType: m.callType || "Voice",
-        outcome: m.outcome || "answered",
-        label: m.label || "",
-        time: m.time || "",
-        status: m.seen ? "seen" : (m.delivered ? "delivered" : (m.status || "delivered"))
+      const baseChats = Array.isArray(savedChats) && savedChats.length ? savedChats : SEED_CHATS;
+      const chats = baseChats.map((c) => ({
+        ...c,
+        messages: Array.isArray(savedMsgs[c.id]) && savedMsgs[c.id].length ? savedMsgs[c.id] : (c.messages || [])
       }));
 
+      const statuses = (extra.statuses || []).filter((s) => !s.createdAt || (now - s.createdAt) < DAY_MS);
+
       return {
-        id,
-        name,
-        handle,
-        initial,
-        favorite: Boolean(rawChat.favorite),
-        muted: Boolean(rawChat.muted),
-        archived: Boolean(rawChat.archived),
-        unread: Number(rawChat.unread || 0),
-        time: rawChat.time || "",
-        lastMessage: rawChat.lastMessage || (messages.length ? (messages[messages.length - 1].text || messages[messages.length - 1].label || "Message") : "Tap to chat"),
-        messages
+        theme: session.theme === "light" ? "light" : "dark",
+        isPro: Boolean(session.isPro),
+        blocked: Array.isArray(session.blocked) ? session.blocked : [],
+        unlockedVips: Array.isArray(session.unlockedVips) ? session.unlockedVips : ["vip_efootball"],
+        showingArchived: false,
+        activeChatId: null,
+        sheetChatId: null,
+        chats,
+        statuses,
+        calls: extra.calls || []
       };
     }
 
-    function mergeBackupIntoState(target, payload) {
-      if (!payload || typeof payload !== "object") return 0;
-      let importedChats = 0;
+    let state = loadAppState();
 
-      // Support either a full RîDE state export or a legacy bundle { session, chats, msgsCache, extraState, pendingQueue }
-      const source = payload.state && typeof payload.state === "object" ? payload.state : payload;
-      const legacyMsgsMap = source.msgsCache && typeof source.msgsCache === "object" ? source.msgsCache : (payload.msgsCache || {});
-      const legacySession = source.session && typeof source.session === "object" ? source.session : null;
-      const legacyExtra = source.extraState && typeof source.extraState === "object" ? source.extraState : null;
-
-      if (source.theme === "light" || source.theme === "dark") target.theme = source.theme;
-      if (typeof source.isPro === "boolean") target.isPro = source.isPro;
-      if (legacySession && (legacySession.isPro || legacySession.verified)) target.isPro = true;
-
-      if (Array.isArray(source.blocked)) {
-        target.blocked = Array.from(new Set([...target.blocked, ...source.blocked.map(String)]));
-      } else if (legacySession && Array.isArray(legacySession.blocked)) {
-        target.blocked = Array.from(new Set([...target.blocked, ...legacySession.blocked.map((u) => "u_" + String(u).replace(/^@+/, ""))]));
-      }
-
-      if (Array.isArray(source.unlockedVips)) {
-        target.unlockedVips = Array.from(new Set([...target.unlockedVips, ...source.unlockedVips.map(String)]));
-      } else if (legacySession && Array.isArray(legacySession.unlockedVips)) {
-        target.unlockedVips = Array.from(new Set([...target.unlockedVips, ...legacySession.unlockedVips.map(String)]));
-      }
-
-      if (Array.isArray(source.pendingQueue)) {
-        target.pendingQueue = [...target.pendingQueue, ...source.pendingQueue];
-      }
-
-      if (Array.isArray(source.statuses)) {
-        const seenSt = new Set(target.statuses.map((s) => s.id));
-        source.statuses.forEach((s) => { if (s && !seenSt.has(s.id)) { target.statuses.push(s); seenSt.add(s.id); } });
-      } else if (legacyExtra && Array.isArray(legacyExtra.statuses)) {
-        const seenSt = new Set(target.statuses.map((s) => s.id));
-        legacyExtra.statuses.forEach((s) => { if (s && !seenSt.has(s.id)) { target.statuses.push(s); seenSt.add(s.id); } });
-      }
-
-      if (Array.isArray(source.callLogs)) {
-        const seenCl = new Set(target.callLogs.map((c) => c.id));
-        source.callLogs.forEach((c) => { if (c && !seenCl.has(c.id)) { target.callLogs.push(c); seenCl.add(c.id); } });
-      } else if (legacyExtra && Array.isArray(legacyExtra.calls)) {
-        const seenCl = new Set(target.callLogs.map((c) => c.id));
-        legacyExtra.calls.forEach((c) => { if (c && !seenCl.has(c.id)) { target.callLogs.push(c); seenCl.add(c.id); } });
-      }
-
-      const rawChats = Array.isArray(source.chats) ? source.chats : (source.chats && typeof source.chats === "object" ? Object.values(source.chats) : []);
-      const byId = new Map(target.chats.map((c) => [c.id, c]));
-
-      rawChats.forEach((raw) => {
-        if (!raw) return;
-        const norm = normalizeLegacyChat(raw, legacyMsgsMap);
-        const existing = byId.get(norm.id);
-        if (!existing) {
-          byId.set(norm.id, norm);
-          importedChats += 1;
-        } else {
-          const msgById = new Map(existing.messages.map((m) => [m.id, m]));
-          norm.messages.forEach((m) => { if (!msgById.has(m.id)) msgById.set(m.id, m); });
-          existing.messages = Array.from(msgById.values());
-          existing.favorite = existing.favorite || norm.favorite;
-          existing.muted = existing.muted || norm.muted;
-          existing.archived = existing.archived || norm.archived;
-          existing.unread = Math.max(existing.unread || 0, norm.unread || 0);
-          if (norm.lastMessage) existing.lastMessage = norm.lastMessage;
-          if (norm.time) existing.time = norm.time;
-        }
-      });
-
-      target.chats = Array.from(byId.values());
-      return importedChats;
-    }
-
-    function loadState() {
-      const base = structuredClone(DEFAULT_STATE);
-      let hadCurrent = false;
-
-      const currentRaw = safeParse(localStorage.getItem(STORAGE_KEY));
-      if (currentRaw && typeof currentRaw === "object") {
-        hadCurrent = true;
-        mergeBackupIntoState(base, currentRaw);
-      }
-
-      // Hydrate from oldest -> newest legacy keys so newer caches win ties without dropping older messages
-      const readNewest = (keys) => {
-        for (let i = keys.length - 1; i >= 0; i--) {
-          const parsed = safeParse(localStorage.getItem(keys[i]));
-          if (parsed !== null) return parsed;
-        }
-        return null;
-      };
-
-      const legacyChats = readNewest(LEGACY_KEYS.chats);
-      const legacyMsgs = readNewest(LEGACY_KEYS.msgs);
-      const legacySession = readNewest(LEGACY_KEYS.session);
-      const legacyExtra = readNewest(LEGACY_KEYS.extra);
-      const legacyQueue = readNewest(LEGACY_KEYS.queue);
-
-      let migratedAny = false;
-      if (legacyChats || legacyMsgs || legacySession || legacyExtra) {
-        const beforeCount = base.chats.reduce((sum, c) => sum + c.messages.length, 0);
-        mergeBackupIntoState(base, {
-          session: legacySession,
-          chats: legacyChats,
-          msgsCache: legacyMsgs,
-          extraState: legacyExtra,
-          pendingQueue: Array.isArray(legacyQueue) ? legacyQueue : []
-        });
-        const afterCount = base.chats.reduce((sum, c) => sum + c.messages.length, 0);
-        migratedAny = !hadCurrent || afterCount > beforeCount;
-      }
-
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(base)); } catch (_) {}
-      if (migratedAny) {
-        setTimeout(() => toast("Migrated existing RîDE chats & history"), 400);
-      }
-      return base;
-    }
-
-    let state = loadState();
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    function persistState() {
+      try {
+        localStorage.setItem(KEYS.session, JSON.stringify({
+          theme: state.theme, isPro: state.isPro, blocked: state.blocked, unlockedVips: state.unlockedVips
+        }));
+        localStorage.setItem(KEYS.chats, JSON.stringify(state.chats));
+        const msgsMap = {};
+        state.chats.forEach((c) => { msgsMap[c.id] = c.messages || []; });
+        localStorage.setItem(KEYS.msgs, JSON.stringify(msgsMap));
+        localStorage.setItem(KEYS.extra, JSON.stringify({ statuses: state.statuses, calls: state.calls }));
+      } catch (_) {}
     }
 
     function esc(s) {
       return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-    function nowTime() {
-      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-    function fmtDur(sec) {
-      const s = Math.max(0, Math.floor(sec || 0));
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    }
+    function nowTime() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+    function fmtDur(sec) { const s = Math.max(0, Math.floor(sec || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
 
     let toastTimer = null;
     function toast(msg) {
@@ -1511,152 +912,167 @@
     }
 
     function applyTheme() {
-      const light = state.theme === "light";
-      document.body.classList.toggle("light-mode", light);
-      document.getElementById("theme-copy").textContent = light ? "Appearance: Light Ledger" : "Appearance: Obsidian Dark (#0e0b14)";
+      document.body.classList.toggle("light-mode", state.theme === "light");
+      document.getElementById("pro-header-state").textContent = state.isPro ? "Pro Active" : "Standard";
     }
 
     function showScreen(name) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-      document.getElementById(name + "-screen").classList.add("active");
-      const dockFade = document.getElementById("dock-fade");
-      dockFade.style.display = name === "thread" ? "none" : "flex";
-      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("active", b.dataset.screen === name));
+      const target = document.getElementById(name + "-screen");
+      if (target) target.classList.add("active");
+      document.getElementById("dock-wrap").classList.toggle("hidden", name === "thread");
+      document.querySelectorAll(".dock-tab").forEach((t) => t.classList.toggle("active", t.dataset.screen === name));
+      if (name === "chats") renderChats();
+      if (name === "updates") renderUpdates();
+      if (name === "calls") renderCalls();
+      if (name === "communities") renderCommunities();
+      if (name === "you") renderYou();
     }
 
-    /* Inbox Render */
-    function renderInbox() {
+    /* =========================================================================
+       COPY SINGLE-FILE CODE FOR ONECOMPILER / GITHUB PAGES
+       ========================================================================= */
+    async function copySingleFileHtml() {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(html);
+          toast("Copied index.html for OneCompiler / GitHub Pages");
+          return;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = html;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        toast("Copied index.html for OneCompiler / GitHub Pages");
+      } catch (_) {
+        toast("Copy unavailable in this browser");
+      }
+    }
+
+    /* =========================================================================
+       CHATS LIST & ACTION SHEET
+       ========================================================================= */
+    function renderChats() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const visible = state.chats.filter((c) => !state.blocked.includes(c.id));
       const archivedCount = visible.filter((c) => c.archived).length;
-
       document.getElementById("archive-count").textContent = String(archivedCount);
       document.getElementById("archive-toggle").classList.toggle("active", state.showingArchived);
       document.getElementById("archive-label").textContent = state.showingArchived ? "Archived · Back to Inbox" : "Archived";
 
-      const rows = visible.filter((c) => {
+      const list = visible.filter((c) => {
         if (Boolean(c.archived) !== state.showingArchived) return false;
         return !q || c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q) || c.lastMessage.toLowerCase().includes(q);
       });
 
-      const unreadSum = visible.filter((c) => !c.archived && !c.muted).reduce((sum, c) => sum + (c.unread || 0), 0);
+      const unreadTotal = visible.filter((c) => !c.archived && !c.muted).reduce((sum, c) => sum + (c.unread || 0), 0);
       const badge = document.getElementById("dock-unread");
-      badge.textContent = String(unreadSum);
-      badge.style.display = unreadSum > 0 ? "inline-flex" : "none";
+      badge.textContent = String(unreadTotal);
+      badge.style.display = unreadTotal > 0 ? "inline-flex" : "none";
 
-      const list = document.getElementById("inbox-list");
-      if (!rows.length) {
-        list.innerHTML = `<div style="padding:40px 18px;text-align:center;color:var(--muted);font-size:13.5px;">No ledgers here. Tap <strong>New chat</strong> to start.</div>`;
-        return;
-      }
-
-      list.innerHTML = rows.map((c) => {
+      const container = document.getElementById("inbox-list");
+      container.innerHTML = list.map((c) => {
         const flags = [c.favorite ? "★" : "", c.muted ? "Muted" : ""].filter(Boolean).join(" · ");
         return `
-          <div class="ledger-row ${c.muted ? "muted-row" : ""}" data-id="${esc(c.id)}">
+          <div class="chat-card ${c.muted ? "muted-card" : ""}" data-id="${esc(c.id)}">
             <div class="avatar-sq ${c.favorite ? "ring" : ""}">${esc(c.initial)}</div>
-            <div class="row-main">
-              <div class="row-top">
-                <span class="row-name">${esc(c.name)}${c.handle === "@isaac_efootball" ? `<span class="gold-check">✓</span>` : ""}</span>
-                <span class="row-meta">
-                  <span class="row-time">${esc(c.time)}</span>
+            <div class="chat-main">
+              <div class="chat-top">
+                <span class="chat-name">${esc(c.name)}${c.id === "t_isaac" ? `<span class="gold-badge">✓</span>` : ""}</span>
+                <span class="chat-meta">
+                  <span class="chat-time">${esc(c.time)}</span>
                   ${c.unread > 0 ? `<span class="unread-dot"></span>` : ""}
                 </span>
               </div>
-              <div class="row-bottom">
-                <span class="row-preview">${esc(c.lastMessage)}</span>
-                ${flags ? `<span class="row-flags">${esc(flags)}</span>` : ""}
+              <div class="chat-bottom">
+                <span class="chat-preview">${esc(c.lastMessage)}</span>
+                ${flags ? `<span class="chat-flags">${esc(flags)}</span>` : ""}
               </div>
             </div>
-            <button type="button" class="row-more-btn" data-sheet="${esc(c.id)}" aria-label="Chat options">⋯</button>
+            <button type="button" class="more-row-btn" data-sheet="${esc(c.id)}" aria-label="Chat actions">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+            </button>
           </div>
         `;
       }).join("");
 
-      list.querySelectorAll(".ledger-row").forEach((row) => {
-        row.addEventListener("click", (e) => {
-          if (e.target.closest(".row-more-btn")) return;
-          openThread(row.dataset.id);
+      container.querySelectorAll(".chat-card").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".more-row-btn")) return;
+          openThread(card.dataset.id);
         });
       });
-      list.querySelectorAll(".row-more-btn").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openActionSheet(btn.dataset.sheet);
-        });
+      container.querySelectorAll(".more-row-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => { e.stopPropagation(); openSheet(btn.dataset.sheet); });
       });
     }
 
-    /* Action Sheet */
-    function openActionSheet(chatId) {
+    function openSheet(chatId) {
       const chat = state.chats.find((c) => c.id === chatId);
       if (!chat) return;
       state.sheetChatId = chatId;
       document.getElementById("sheet-title").textContent = `${chat.name} (${chat.handle})`;
-      document.getElementById("sheet-fav-btn").textContent = chat.favorite ? "★ Remove Favorite" : "★ Add to Favorites";
-      document.getElementById("sheet-mute-btn").textContent = chat.muted ? "🔔 Unmute Ledger" : "🔕 Mute Ledger";
-      document.getElementById("sheet-archive-btn").textContent = chat.archived ? "📥 Move to Inbox" : "📥 Archive Ledger";
-      document.getElementById("action-sheet-backdrop").classList.add("open");
+      document.getElementById("sheet-fav-btn").textContent = chat.favorite ? "★ Remove Favorite" : "★ Favorite";
+      document.getElementById("sheet-mute-btn").textContent = chat.muted ? "🔔 Unmute" : "🔕 Mute";
+      document.getElementById("sheet-archive-btn").textContent = chat.archived ? "📥 Move to Inbox" : "📥 Archive";
+      document.getElementById("sheet-backdrop").classList.add("open");
     }
-    function closeActionSheet() {
-      document.getElementById("action-sheet-backdrop").classList.remove("open");
-      state.sheetChatId = null;
-    }
-
-    document.getElementById("sheet-close-btn").addEventListener("click", closeActionSheet);
-    document.getElementById("action-sheet-backdrop").addEventListener("click", (e) => {
-      if (e.target.id === "action-sheet-backdrop") closeActionSheet();
-    });
+    function closeSheet() { document.getElementById("sheet-backdrop").classList.remove("open"); state.sheetChatId = null; }
+    document.getElementById("sheet-close-btn").addEventListener("click", closeSheet);
+    document.getElementById("sheet-backdrop").addEventListener("click", (e) => { if (e.target.id === "sheet-backdrop") closeSheet(); });
     document.getElementById("sheet-fav-btn").addEventListener("click", () => {
       const c = state.chats.find((x) => x.id === state.sheetChatId);
-      if (c) { c.favorite = !c.favorite; saveState(); renderInbox(); toast(c.favorite ? "Favorited" : "Removed favorite"); }
-      closeActionSheet();
+      if (c) { c.favorite = !c.favorite; persistState(); renderChats(); toast(c.favorite ? "Favorited" : "Removed favorite"); }
+      closeSheet();
     });
     document.getElementById("sheet-mute-btn").addEventListener("click", () => {
       const c = state.chats.find((x) => x.id === state.sheetChatId);
-      if (c) { c.muted = !c.muted; saveState(); renderInbox(); toast(c.muted ? "Muted" : "Unmuted"); }
-      closeActionSheet();
+      if (c) { c.muted = !c.muted; persistState(); renderChats(); toast(c.muted ? "Muted" : "Unmuted"); }
+      closeSheet();
     });
     document.getElementById("sheet-archive-btn").addEventListener("click", () => {
       const c = state.chats.find((x) => x.id === state.sheetChatId);
-      if (c) { c.archived = !c.archived; saveState(); renderInbox(); toast(c.archived ? "Archived" : "Moved to inbox"); }
-      closeActionSheet();
+      if (c) { c.archived = !c.archived; persistState(); renderChats(); toast(c.archived ? "Archived" : "Moved to inbox"); }
+      closeSheet();
     });
     document.getElementById("sheet-block-btn").addEventListener("click", () => {
       const c = state.chats.find((x) => x.id === state.sheetChatId);
       if (c && !state.blocked.includes(c.id)) {
         state.blocked.push(c.id);
-        saveState();
-        updateMetaCounts();
-        renderInbox();
+        persistState();
+        if (state.activeChatId === c.id) { state.activeChatId = null; showScreen("chats"); }
+        renderChats();
         toast(`Blocked ${c.handle}`);
       }
-      closeActionSheet();
+      closeSheet();
     });
 
-    /* Audio Playback */
-    let playingId = null, simAudioTimer = null, audioPlayer = null;
+    /* =========================================================================
+       VOICE PLAYBACK & LEDGER THREAD
+       ========================================================================= */
+    let playingId = null, simAudioTimer = null, audioEl = null;
     function stopAudio() {
-      clearInterval(simAudioTimer);
-      simAudioTimer = null;
-      if (audioPlayer) { try { audioPlayer.pause(); } catch (_) {} audioPlayer = null; }
+      clearInterval(simAudioTimer); simAudioTimer = null;
+      if (audioEl) { try { audioEl.pause(); } catch (_) {} audioEl = null; }
       playingId = null;
-      document.querySelectorAll(".voice-btn").forEach((b) => (b.textContent = "▶"));
-      document.querySelectorAll(".wave-fill").forEach((f) => (f.style.width = "0%"));
+      document.querySelectorAll(".voice-play").forEach((b) => (b.textContent = "▶"));
+      document.querySelectorAll(".voice-fill").forEach((f) => (f.style.width = "0%"));
     }
 
-    /* Thread Render */
     function openThread(chatId) {
       const chat = state.chats.find((c) => c.id === chatId);
       if (!chat) return;
       state.activeChatId = chatId;
       chat.unread = 0;
-      saveState();
+      persistState();
       stopAudio();
-      renderInbox();
-
       document.getElementById("thread-avatar").textContent = chat.initial;
-      document.getElementById("thread-name").innerHTML = `${esc(chat.name)}${state.isPro && chat.id === "t_amara" ? `<span class="gold-check">✓</span>` : ""}`;
+      document.getElementById("thread-name").innerHTML = `${esc(chat.name)}${state.isPro && chat.id === "t_amara" ? `<span class="gold-badge">✓</span>` : ""}`;
       document.getElementById("thread-sub").textContent = `${chat.handle} · ${chat.muted ? "Muted" : "Active"}`;
       renderLedger(chat);
       showScreen("thread");
@@ -1664,88 +1080,72 @@
 
     function renderLedger(chat) {
       const stream = document.getElementById("ledger-stream");
-      if (!chat.messages.length) {
-        stream.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px;">Empty ledger. Send a note, photo, or voice dispatch.</div>`;
-        return;
-      }
-
-      stream.innerHTML = chat.messages.map((m) => {
+      stream.innerHTML = (chat.messages || []).map((m) => {
         if (m.type === "call") {
-          const missed = m.outcome === "missed" || m.outcome === "declined" || m.outcome === "no_answer";
+          const missed = m.outcome === "missed" || m.outcome === "declined";
           return `
-            <div class="call-chip ${missed ? "missed" : ""}" data-call="${esc(m.callType || "Voice")}">
+            <div class="call-receipt ${missed ? "missed" : ""}" data-call="${esc(m.callType || "Voice")}">
               <div>
                 <div style="font-weight:700;">${m.callType === "Video" ? "🎥" : "📞"} ${esc(m.label)}</div>
-                <div class="call-chip-sub">${esc(m.time)} · Tap to redial</div>
+                <div class="call-receipt-sub">${esc(m.time)} · Tap to redial</div>
               </div>
               <span style="font-size:11px;font-weight:800;">REDIAL</span>
             </div>
           `;
         }
         const out = m.senderId === ME_ID;
-        const statusText = out ? `<span class="status-tag">${m.status === "seen" ? "Seen" : m.status === "delivered" ? "Delivered" : "Queued"}</span>` : "";
-        const imgHtml = m.imageData ? `<img src="${m.imageData}" class="entry-img" alt="Attachment" data-src="${m.imageData}" />` : "";
+        const imgHtml = m.imageData ? `<img src="${m.imageData}" class="msg-img" alt="Photo" data-src="${m.imageData}" />` : "";
         const voiceHtml = m.type === "audio" ? `
-          <div class="voice-chip">
-            <button type="button" class="voice-btn" data-id="${esc(m.id)}" data-src="${m.audioData || ""}">▶</button>
-            <div class="wave-track"><div class="wave-fill" id="wf-${esc(m.id)}"></div></div>
-            <span class="voice-time">${fmtDur(m.durationSec || 6)}</span>
+          <div class="voice-player">
+            <button type="button" class="voice-play" data-id="${esc(m.id)}" data-src="${m.audioData || ""}">▶</button>
+            <div class="voice-track"><div class="voice-fill" id="vf-${esc(m.id)}"></div></div>
+            <span class="voice-dur">${fmtDur(m.durationSec || 6)}</span>
           </div>
         ` : "";
-        const textHtml = m.text ? `<div class="entry-body">${esc(m.text)}</div>` : "";
+        const textHtml = m.text ? `<div class="msg-text">${esc(m.text)}</div>` : "";
+        const footHtml = out ? `<div class="msg-foot">${m.status === "seen" ? "Seen" : "Delivered"}</div>` : "";
         return `
-          <article class="ledger-entry ${out ? "out" : "in"}">
-            <div class="entry-head">
-              <span class="entry-author">${out ? "You · " + ME_TAG : esc(m.author || chat.handle)}</span>
+          <article class="ledger-msg ${out ? "out" : "in"}">
+            <div class="msg-head">
+              <span class="msg-author">${out ? "You" : esc(m.author || chat.handle)}</span>
               <span>${esc(m.time)}</span>
             </div>
-            ${imgHtml}${voiceHtml}${textHtml}
-            <div class="entry-foot">${statusText}</div>
+            ${imgHtml}${voiceHtml}${textHtml}${footHtml}
           </article>
         `;
       }).join("");
 
-      stream.querySelectorAll(".call-chip").forEach((el) => el.addEventListener("click", () => startCall(el.dataset.call)));
-      stream.querySelectorAll(".entry-img").forEach((img) => img.addEventListener("click", () => {
+      stream.querySelectorAll(".call-receipt").forEach((el) => el.addEventListener("click", () => startCall(el.dataset.call)));
+      stream.querySelectorAll(".msg-img").forEach((img) => img.addEventListener("click", () => {
         document.getElementById("preview-img").src = img.dataset.src;
         document.getElementById("preview-backdrop").classList.add("open");
       }));
-      stream.querySelectorAll(".voice-btn").forEach((btn) => btn.addEventListener("click", () => {
+      stream.querySelectorAll(".voice-play").forEach((btn) => btn.addEventListener("click", () => {
         const id = btn.dataset.id, src = btn.dataset.src;
         if (playingId === id) { stopAudio(); return; }
-        stopAudio();
-        playingId = id;
-        btn.textContent = "❚❚";
-        const fill = document.getElementById("wf-" + id);
+        stopAudio(); playingId = id; btn.textContent = "❚❚";
+        const fill = document.getElementById("vf-" + id);
         if (src) {
-          audioPlayer = new Audio(src);
-          audioPlayer.ontimeupdate = () => { if (fill && audioPlayer.duration) fill.style.width = `${(audioPlayer.currentTime / audioPlayer.duration) * 100}%`; };
-          audioPlayer.onended = stopAudio;
-          audioPlayer.play().catch(() => {});
+          audioEl = new Audio(src);
+          audioEl.ontimeupdate = () => { if (fill && audioEl.duration) fill.style.width = `${(audioEl.currentTime / audioEl.duration) * 100}%`; };
+          audioEl.onended = stopAudio;
+          audioEl.play().catch(() => {});
         } else {
           let p = 0;
-          simAudioTimer = setInterval(() => {
-            p += 10;
-            if (fill) fill.style.width = `${Math.min(100, p)}%`;
-            if (p >= 100) stopAudio();
-          }, 160);
+          simAudioTimer = setInterval(() => { p += 10; if (fill) fill.style.width = `${Math.min(100, p)}%`; if (p >= 100) stopAudio(); }, 160);
         }
       }));
       stream.scrollTop = stream.scrollHeight;
     }
 
-    function appendEntry(chatId, entry) {
+    function appendMessage(chatId, msg) {
       const chat = state.chats.find((c) => c.id === chatId);
       if (!chat) return;
-      chat.messages.push(entry);
-      chat.time = entry.time;
-      if (entry.type === "call") chat.lastMessage = entry.label;
-      else if (entry.type === "audio") chat.lastMessage = `Voice note · ${fmtDur(entry.durationSec)}`;
-      else if (entry.imageData) chat.lastMessage = entry.text ? `Photo · ${entry.text}` : "Photo attachment";
-      else chat.lastMessage = entry.text;
-      saveState();
+      chat.messages.push(msg);
+      chat.time = msg.time;
+      chat.lastMessage = msg.type === "call" ? msg.label : msg.type === "audio" ? `Voice note · ${fmtDur(msg.durationSec)}` : msg.imageData ? (msg.text ? `Photo · ${msg.text}` : "Photo") : msg.text;
+      persistState();
       if (state.activeChatId === chatId) renderLedger(chat);
-      renderInbox();
     }
 
     document.getElementById("composer-form").addEventListener("submit", (e) => {
@@ -1754,11 +1154,7 @@
       const text = input.value.trim();
       if (!text || !state.activeChatId) return;
       input.value = "";
-      const online = navigator.onLine;
-      const entry = { id: "m_" + Date.now(), type: "text", senderId: ME_ID, author: ME_TAG, text, time: nowTime(), status: online ? "delivered" : "queued" };
-      if (!online) { state.pendingQueue.push({ chatId: state.activeChatId, id: entry.id }); updateMetaCounts(); }
-      appendEntry(state.activeChatId, entry);
-      if (online) setTimeout(() => { entry.status = "seen"; saveState(); if (state.activeChatId) renderLedger(state.chats.find((c) => c.id === state.activeChatId)); }, 1000);
+      appendMessage(state.activeChatId, { id: "m_" + Date.now(), type: "text", senderId: ME_ID, author: ME_TAG, text, time: nowTime(), status: "delivered" });
     });
 
     const photoInput = document.getElementById("photo-file-input");
@@ -1766,20 +1162,16 @@
     photoInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file || !state.activeChatId) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const cap = document.getElementById("message-input").value.trim();
-        document.getElementById("message-input").value = "";
-        appendEntry(state.activeChatId, { id: "p_" + Date.now(), type: "image", senderId: ME_ID, author: ME_TAG, imageData: reader.result, text: cap, time: nowTime(), status: "delivered" });
-      };
-      reader.readAsDataURL(file);
+      const fr = new FileReader();
+      fr.onload = () => appendMessage(state.activeChatId, { id: "p_" + Date.now(), type: "image", senderId: ME_ID, author: ME_TAG, imageData: fr.result, text: document.getElementById("message-input").value.trim(), time: nowTime(), status: "delivered" });
+      fr.readAsDataURL(file);
       photoInput.value = "";
     });
 
-    /* Voice Note Recorder (45s cap) */
-    let recorder = null, recChunks = [], recInterval = null, recSec = 0, recAction = "send", simRec = false;
-    function toggleRecUi(on) {
-      document.getElementById("rec-strip").style.display = on ? "flex" : "none";
+    /* 45s Voice Note Recording */
+    let recorder = null, recChunks = [], recTimer = null, recSec = 0, recAction = "send", simRec = false;
+    function setRecUi(on) {
+      document.getElementById("rec-bar").style.display = on ? "flex" : "none";
       document.getElementById("message-input").style.display = on ? "none" : "block";
       document.getElementById("voice-rec-btn").style.display = on ? "none" : "inline-flex";
       document.getElementById("attach-photo-btn").style.display = on ? "none" : "inline-flex";
@@ -1789,12 +1181,12 @@
       if (!state.activeChatId) return;
       recSec = 0; recChunks = []; recAction = "send";
       document.getElementById("rec-timer").textContent = "0:00";
-      toggleRecUi(true);
+      setRecUi(true);
       const tick = () => {
-        recInterval = setInterval(() => {
+        recTimer = setInterval(() => {
           recSec += 1;
           document.getElementById("rec-timer").textContent = fmtDur(recSec);
-          if (recSec >= MAX_VOICE_SEC) finishRec("send");
+          if (recSec >= MAX_VOICE_SEC) stopRec("send");
         }, 1000);
       };
       try {
@@ -1804,329 +1196,212 @@
           recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
           recorder.onstop = () => {
             stream.getTracks().forEach((t) => t.stop());
-            clearInterval(recInterval); toggleRecUi(false);
+            clearInterval(recTimer); setRecUi(false);
             if (recAction !== "send" || !recChunks.length) return;
             const blob = new Blob(recChunks, { type: recorder.mimeType || "audio/webm" });
             const fr = new FileReader();
-            fr.onload = () => appendEntry(state.activeChatId, { id: "v_" + Date.now(), type: "audio", senderId: ME_ID, author: ME_TAG, audioData: fr.result, durationSec: Math.max(1, recSec), time: nowTime(), status: "delivered" });
+            fr.onload = () => appendMessage(state.activeChatId, { id: "v_" + Date.now(), type: "audio", senderId: ME_ID, author: ME_TAG, audioData: fr.result, durationSec: Math.max(1, recSec), time: nowTime(), status: "delivered" });
             fr.readAsDataURL(blob);
           };
           recorder.start(); tick(); return;
         }
       } catch (_) {}
-      simRec = true; toast("Simulated voice note (no mic in preview)"); tick();
+      simRec = true; toast("Simulated 45s voice recorder"); tick();
     });
-    function finishRec(action) {
+    function stopRec(action) {
       recAction = action;
       if (recorder && recorder.state !== "inactive") { recorder.stop(); return; }
       if (simRec) {
-        simRec = false; clearInterval(recInterval); toggleRecUi(false);
-        if (action === "send" && state.activeChatId) appendEntry(state.activeChatId, { id: "v_" + Date.now(), type: "audio", senderId: ME_ID, author: ME_TAG, audioData: null, durationSec: Math.max(2, recSec), time: nowTime(), status: "seen" });
+        simRec = false; clearInterval(recTimer); setRecUi(false);
+        if (action === "send" && state.activeChatId) appendMessage(state.activeChatId, { id: "v_" + Date.now(), type: "audio", senderId: ME_ID, author: ME_TAG, audioData: null, durationSec: Math.max(2, recSec), time: nowTime(), status: "seen" });
       }
     }
-    document.getElementById("rec-cancel-btn").addEventListener("click", () => finishRec("cancel"));
-    document.getElementById("rec-send-btn").addEventListener("click", () => finishRec("send"));
+    document.getElementById("rec-cancel-btn").addEventListener("click", () => stopRec("cancel"));
+    document.getElementById("rec-send-btn").addEventListener("click", () => stopRec("send"));
 
-    /* Call Overlay */
-    let callTimer = null, callSec = 0, callMuted = false, callFacing = "user", callType = "Voice", callThreadId = null;
-    function startCall(type) {
+    /* =========================================================================
+       WEBRTC CALL OVERLAY & CAMERA FLIP
+       ========================================================================= */
+    let callClockTimer = null, callSec = 0, callMuted = false, callFacing = "user", callKind = "Voice", callChatId = null, callStream = null;
+    async function startCall(kind) {
       const chat = state.chats.find((c) => c.id === state.activeChatId) || state.chats.find((c) => !state.blocked.includes(c.id));
       if (!chat) return;
-      callType = type; callThreadId = chat.id; callSec = 0; callMuted = false; callFacing = "user";
+      callKind = kind; callChatId = chat.id; callSec = 0; callMuted = false; callFacing = "user";
       document.getElementById("call-avatar").textContent = chat.initial;
       document.getElementById("call-peer").textContent = chat.name;
-      document.getElementById("call-state").textContent = `${type} connected`;
+      document.getElementById("call-state").textContent = `${kind} connected`;
       document.getElementById("call-clock").textContent = "00:00";
-      document.getElementById("call-mute-btn").textContent = "🎙️";
-      document.getElementById("call-flip-btn").style.display = type === "Video" ? "inline-block" : "none";
-      document.getElementById("cam-frame").classList.remove("rear");
-      document.getElementById("cam-label").textContent = type === "Video" ? "Front Camera · user" : "Audio Ledger Active";
+      document.getElementById("call-flip-btn").style.display = kind === "Video" ? "inline-flex" : "none";
+      document.getElementById("cam-stage").classList.remove("rear");
+      document.getElementById("cam-tag").textContent = kind === "Video" ? "Front Camera · user" : "Audio Ledger Active";
+      const vid = document.getElementById("call-video");
+      vid.style.display = "none";
+      if (kind === "Video" && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          callStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: callFacing }, audio: false });
+          vid.srcObject = callStream;
+          vid.style.display = "block";
+        } catch (_) {}
+      }
       document.getElementById("call-overlay").classList.add("open");
-      clearInterval(callTimer);
-      callTimer = setInterval(() => { callSec += 1; document.getElementById("call-clock").textContent = fmtDur(callSec); }, 1000);
+      clearInterval(callClockTimer);
+      callClockTimer = setInterval(() => { callSec += 1; document.getElementById("call-clock").textContent = fmtDur(callSec); }, 1000);
     }
     document.getElementById("call-mute-btn").addEventListener("click", () => {
       callMuted = !callMuted;
       document.getElementById("call-mute-btn").textContent = callMuted ? "🔇" : "🎙️";
       toast(callMuted ? "Muted" : "Unmuted");
     });
-    document.getElementById("call-flip-btn").addEventListener("click", () => {
+    document.getElementById("call-flip-btn").addEventListener("click", async () => {
       callFacing = callFacing === "user" ? "environment" : "user";
-      document.getElementById("cam-frame").classList.toggle("rear", callFacing === "environment");
-      document.getElementById("cam-label").textContent = callFacing === "environment" ? "Rear Camera · environment" : "Front Camera · user";
-      toast(`Camera: ${callFacing}`);
+      document.getElementById("cam-stage").classList.toggle("rear", callFacing === "environment");
+      document.getElementById("cam-tag").textContent = callFacing === "environment" ? "Rear Camera · environment" : "Front Camera · user";
+      if (callStream) { callStream.getTracks().forEach((t) => t.stop()); callStream = null; }
+      const vid = document.getElementById("call-video");
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          callStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: callFacing }, audio: false });
+          vid.srcObject = callStream;
+          vid.style.display = "block";
+        } catch (_) { vid.style.display = "none"; }
+      }
     });
     document.getElementById("call-end-btn").addEventListener("click", () => {
-      clearInterval(callTimer);
+      clearInterval(callClockTimer);
+      if (callStream) { callStream.getTracks().forEach((t) => t.stop()); callStream = null; }
       document.getElementById("call-overlay").classList.remove("open");
-      const dur = Math.max(1, callSec);
-      const label = `${callType} call · ${fmtDur(dur)}`;
-      if (callThreadId) appendEntry(callThreadId, { id: "c_" + Date.now(), type: "call", callType, outcome: "answered", label, time: nowTime() });
-      const chat = state.chats.find((c) => c.id === callThreadId);
-      state.callLogs.unshift({ id: "cl_" + Date.now(), target: chat ? chat.name : "@user", type: callType, outcome: "answered", time: nowTime() });
-      saveState(); renderCalls();
+      const label = `${callKind} call · ${fmtDur(Math.max(1, callSec))}`;
+      if (callChatId) appendMessage(callChatId, { id: "c_" + Date.now(), type: "call", callType: callKind, outcome: "answered", label, time: nowTime() });
+      const chat = state.chats.find((c) => c.id === callChatId);
+      state.calls.unshift({ id: "cl_" + Date.now(), target: chat ? chat.name : "@user", type: callKind, outcome: "Answered", time: nowTime() });
+      persistState();
     });
 
-    /* Secondary Renders */
+    /* =========================================================================
+       SECONDARY TABS & MODALS
+       ========================================================================= */
     function renderUpdates() {
       document.getElementById("updates-list").innerHTML = state.statuses.map((s) => `
-        <div class="ledger-card">
-          <div class="card-head"><span>${esc(s.author)}</span><span style="font-size:11.5px;color:var(--muted);">${esc(s.time)}</span></div>
-          <p class="card-copy">${esc(s.text)}</p>
-        </div>
+        <div class="card"><div class="card-top"><span>${esc(s.author)}</span><span class="chat-time">${esc(s.time)}</span></div><p class="card-desc">${esc(s.text)}</p></div>
       `).join("");
     }
     function renderCalls() {
-      document.getElementById("calls-list").innerHTML = state.callLogs.map((c) => `
-        <div class="ledger-card">
-          <div class="card-head"><span>${esc(c.target)} · ${esc(c.type)}</span><span class="tag-gold">${esc(c.outcome)}</span></div>
-          <p class="card-copy">${esc(c.time)}</p>
-        </div>
+      document.getElementById("calls-list").innerHTML = state.calls.map((c) => `
+        <div class="card"><div class="card-top"><span>${esc(c.target)} · ${esc(c.type)}</span><span class="pill-tag">${esc(c.outcome)}</span></div><p class="card-desc">${esc(c.time)}</p></div>
       `).join("");
     }
-    function renderMore() {
-      document.getElementById("vip-cards").innerHTML = VIP_ROOMS.map((v) => {
-        const open = state.unlockedVips.includes(v.id);
-        return `
-          <div class="ledger-card gold-border">
-            <div class="card-head"><span>${esc(v.name)}</span><span class="tag-gold">${open ? "UNLOCKED" : v.price}</span></div>
-            <p class="card-copy">${esc(v.desc)}</p>
-            <button type="button" class="btn-gold vip-toggle" data-id="${esc(v.id)}">${open ? "Enter Room" : `Unlock · ${v.price}`}</button>
-          </div>
-        `;
+    function renderCommunities() {
+      const vips = [
+        { id: "vip_efootball", name: "RîDE eFootball Champions VIP", price: "₦1,000", desc: "Fixtures, matchday rooms, and bracket ledger." },
+        { id: "vip_creators", name: "Creators & Builders Inner Circle", price: "₦2,500", desc: "Weekly growth notes, clip critiques, and collabs." }
+      ];
+      document.getElementById("communities-list").innerHTML = vips.map((v) => {
+        const unlocked = state.unlockedVips.includes(v.id);
+        return `<div class="card gold"><div class="card-top"><span>${esc(v.name)}</span><span class="pill-tag">${unlocked ? "UNLOCKED" : v.price}</span></div><p class="card-desc">${esc(v.desc)}</p><button type="button" class="btn-gold vip-btn" data-id="${esc(v.id)}">${unlocked ? "Open Room" : `Unlock · ${v.price}`}</button></div>`;
       }).join("");
-      document.querySelectorAll(".vip-toggle").forEach((b) => b.addEventListener("click", () => {
-        const id = b.dataset.id;
-        if (!state.unlockedVips.includes(id)) { state.unlockedVips.push(id); saveState(); toast("VIP room unlocked"); }
-        else toast("VIP room active");
-        renderMore();
+      document.querySelectorAll(".vip-btn").forEach((b) => b.addEventListener("click", () => {
+        if (!state.unlockedVips.includes(b.dataset.id)) { state.unlockedVips.push(b.dataset.id); persistState(); toast("VIP room unlocked"); }
+        openThread("vip_efootball");
       }));
-      updateMetaCounts();
     }
-    function updateMetaCounts() {
-      document.getElementById("queue-count").textContent = String(state.pendingQueue.length);
-      document.getElementById("blocked-count").textContent = String(state.blocked.length);
-      document.getElementById("pro-tag").textContent = state.isPro ? "PRO ACTIVE" : "STANDARD";
-      document.getElementById("pro-copy").textContent = state.isPro ? "Gold verified badge & priority community access enabled." : "Upgrade to RîDE Pro for a gold ✓ badge.";
-
-      const badge = document.getElementById("persistence-badge");
-      if (badge) {
-        const info = state.persistenceInfo || {};
-        const migratedText = info.migratedFrom && info.migratedFrom.length
-          ? `Migrated (${info.migratedFrom.join(", ")})`
-          : "Permanent Cache Active";
-        badge.textContent = `🛡 ${migratedText} · Messages Never Expire`;
-      }
-    }
-
-    /* Backup Export / Import Preview Modal */
-    let backupMode = "export";
-    const backupBackdrop = document.getElementById("backup-backdrop");
-    const backupTextarea = document.getElementById("backup-textarea");
-    const backupStatus = document.getElementById("backup-status");
-
-    function openBackupModal(mode) {
-      backupMode = mode;
-      backupStatus.textContent = "";
-      const applyBtn = document.getElementById("backup-apply-btn");
-      if (mode === "export") {
-        document.getElementById("backup-title").textContent = "Export Ledger Backup";
-        document.getElementById("backup-desc").textContent = "JSON preview of your chats, messages, and settings (permanent keys).";
-        backupTextarea.readOnly = true;
-        backupTextarea.value = JSON.stringify({
-          app: "RîDE",
-          schema: "permanent-v1",
-          exportedAt: new Date().toISOString(),
-          session: { theme: state.theme, isPro: state.isPro, blocked: state.blocked, unlockedVips: state.unlockedVips },
-          chats: state.chats,
-          statuses: state.statuses,
-          callLogs: state.callLogs
-        }, null, 2);
-        applyBtn.style.display = "none";
-      } else {
-        document.getElementById("backup-title").textContent = "Import & Merge Backup";
-        document.getElementById("backup-desc").textContent = "Paste a RîDE JSON backup to merge by ID without wiping current messages.";
-        backupTextarea.readOnly = false;
-        backupTextarea.value = "";
-        applyBtn.style.display = "inline-block";
-      }
-      backupBackdrop.classList.add("open");
+    function renderYou() {
+      document.getElementById("you-body").innerHTML = `
+        <div class="card gold">
+          <div class="card-top"><span>@lambastudio.ng <span class="gold-badge">✓</span></span><span class="pill-tag">${state.isPro ? "PRO" : "FREE"}</span></div>
+          <p class="card-desc">${state.isPro ? "Verified gold badge and priority community access active." : "Upgrade to RîDE Pro for a gold verified badge."}</p>
+          <button type="button" id="toggle-pro-inline" class="btn-gold">${state.isPro ? "Manage RîDE Pro" : "Upgrade · ₦1,500 / mo"}</button>
+        </div>
+        <div class="card">
+          <div class="card-top"><span>Deploy &amp; Safety</span></div>
+          <p class="card-desc">Blocked chats: ${state.blocked.length}</p>
+          <button type="button" id="copy-html-inline" class="btn-sec">Copy index.html (OneCompiler / GitHub Pages)</button>
+          <button type="button" id="switch-theme-inline" class="btn-sec">Switch to ${state.theme === "dark" ? "Light" : "Dark"} Mode</button>
+          <button type="button" id="unblock-all-btn" class="btn-danger">Unblock All</button>
+        </div>
+      `;
+      document.getElementById("toggle-pro-inline").addEventListener("click", () => openModal("pro"));
+      document.getElementById("copy-html-inline").addEventListener("click", copySingleFileHtml);
+      document.getElementById("switch-theme-inline").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; persistState(); applyTheme(); renderYou(); });
+      document.getElementById("unblock-all-btn").addEventListener("click", () => { state.blocked = []; persistState(); renderChats(); renderYou(); toast("Unblocked all"); });
     }
 
-    document.getElementById("backup-close-btn").addEventListener("click", () => backupBackdrop.classList.remove("open"));
-    document.getElementById("backup-copy-btn").addEventListener("click", () => {
-      try {
-        backupTextarea.select();
-        document.execCommand("copy");
-        backupStatus.textContent = "Copied backup JSON to clipboard.";
-        toast("Backup JSON copied");
-      } catch (_) {
-        backupStatus.textContent = "Select and copy manually if blocked.";
-      }
-    });
-    document.getElementById("backup-apply-btn").addEventListener("click", () => {
-      try {
-        const parsed = JSON.parse(backupTextarea.value.trim());
-        if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
-        if (parsed.session && typeof parsed.session === "object") {
-          if (parsed.session.theme === "light" || parsed.session.theme === "dark") state.theme = parsed.session.theme;
-          if (typeof parsed.session.isPro === "boolean") state.isPro = parsed.session.isPro;
-          if (Array.isArray(parsed.session.blocked)) state.blocked = Array.from(new Set([...state.blocked, ...parsed.session.blocked]));
-          if (Array.isArray(parsed.session.unlockedVips)) state.unlockedVips = Array.from(new Set([...state.unlockedVips, ...parsed.session.unlockedVips]));
-        }
-        if (Array.isArray(parsed.chats)) {
-          state.chats = mergeChatsById(state.chats, parsed.chats);
-        }
-        if (Array.isArray(parsed.statuses)) {
-          const seen = new Set(state.statuses.map((s) => s.id));
-          parsed.statuses.forEach((s) => { if (s && s.id && !seen.has(s.id)) state.statuses.unshift(s); });
-        }
-        if (Array.isArray(parsed.callLogs)) {
-          const seenC = new Set(state.callLogs.map((c) => c.id));
-          parsed.callLogs.forEach((c) => { if (c && c.id && !seenC.has(c.id)) state.callLogs.push(c); });
-        }
-        saveState();
-        applyTheme();
-        renderInbox();
-        renderUpdates();
-        renderCalls();
-        renderMore();
-        backupStatus.textContent = "Merged cleanly without losing existing messages.";
-        toast("Backup merged");
-      } catch (_) {
-        backupStatus.textContent = "Could not parse JSON backup.";
-      }
-    });
-
-    /* Modal */
     let modalMode = "chat";
-    const modalBackdrop = document.getElementById("modal-backdrop"), modalInput = document.getElementById("modal-input"), modalInputWrap = document.getElementById("modal-input-wrap"), modalTextarea = document.getElementById("modal-textarea"), modalErr = document.getElementById("modal-err");
+    const modalBackdrop = document.getElementById("modal-backdrop"), modalInput = document.getElementById("modal-input"), modalErr = document.getElementById("modal-err");
     function openModal(mode) {
-      modalMode = mode; modalInput.value = ""; modalTextarea.value = ""; modalErr.textContent = "";
-      const isBackup = mode === "export_backup" || mode === "import_backup";
-      modalInputWrap.style.display = isBackup ? "none" : "flex";
-      modalTextarea.style.display = isBackup ? "block" : "none";
-      document.getElementById("modal-confirm").style.display = mode === "export_backup" ? "none" : "inline-block";
-      document.getElementById("modal-cancel").textContent = mode === "export_backup" ? "Close" : "Cancel";
-
-      if (mode === "chat") {
-        document.getElementById("modal-title").textContent = "New chat";
-        document.getElementById("modal-desc").textContent = "Enter a @username to open a ledger.";
-        document.getElementById("modal-prefix").textContent = "@"; modalInput.placeholder = "username";
+      modalMode = mode; modalInput.value = ""; modalErr.textContent = "";
+      const field = document.getElementById("modal-field");
+      if (mode === "pro") {
+        document.getElementById("modal-title").textContent = "RîDE Pro & Verified ✓";
+        document.getElementById("modal-desc").textContent = state.isPro ? "Your gold verified badge is active. Toggle off to preview Free tier." : "Unlock the gold verified badge next to @lambastudio.ng (₦1,500 / mo).";
+        field.style.display = "none";
+        document.getElementById("modal-confirm").textContent = state.isPro ? "Set Free" : "Activate Pro";
       } else if (mode === "status") {
         document.getElementById("modal-title").textContent = "Post 24h Status";
-        document.getElementById("modal-desc").textContent = "Publish a short status update.";
-        document.getElementById("modal-prefix").textContent = "◎"; modalInput.placeholder = "Your update...";
-      } else if (mode === "export_backup") {
-        document.getElementById("modal-title").textContent = "Export RîDE Backup";
-        document.getElementById("modal-desc").textContent = "Copy this JSON snapshot to keep your chats across updates or devices.";
-        modalTextarea.readOnly = true;
-        modalTextarea.value = JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), state }, null, 2);
-      } else if (mode === "import_backup") {
-        document.getElementById("modal-title").textContent = "Import / Restore Backup";
-        document.getElementById("modal-desc").textContent = "Paste a RîDE JSON backup to merge existing chats without deleting current ones.";
-        modalTextarea.readOnly = false;
+        document.getElementById("modal-desc").textContent = "Share a short update with your network.";
+        field.style.display = "flex"; document.getElementById("modal-prefix").textContent = "◎"; modalInput.placeholder = "Your status...";
+        document.getElementById("modal-confirm").textContent = "Post";
+      } else if (mode === "group") {
+        document.getElementById("modal-title").textContent = "New Group";
+        document.getElementById("modal-desc").textContent = "Name your group chat.";
+        field.style.display = "flex"; document.getElementById("modal-prefix").textContent = "❖"; modalInput.placeholder = "Group name";
+        document.getElementById("modal-confirm").textContent = "Create";
       } else {
-        document.getElementById("modal-title").textContent = "Create Group";
-        document.getElementById("modal-desc").textContent = "Name your group ledger.";
-        document.getElementById("modal-prefix").textContent = "❖"; modalInput.placeholder = "Group name";
+        document.getElementById("modal-title").textContent = "New chat";
+        document.getElementById("modal-desc").textContent = "Enter @username to start a conversation.";
+        field.style.display = "flex"; document.getElementById("modal-prefix").textContent = "@"; modalInput.placeholder = "username";
+        document.getElementById("modal-confirm").textContent = "Open";
       }
-      modalBackdrop.classList.add("open"); setTimeout(() => (isBackup ? modalTextarea : modalInput).focus(), 40);
+      modalBackdrop.classList.add("open");
+      setTimeout(() => field.style.display !== "none" && modalInput.focus(), 40);
     }
     document.getElementById("modal-cancel").addEventListener("click", () => modalBackdrop.classList.remove("open"));
     document.getElementById("modal-confirm").addEventListener("click", () => {
-      if (modalMode === "import_backup") {
-        const parsed = safeParse(modalTextarea.value.trim());
-        if (!parsed || typeof parsed !== "object") { modalErr.textContent = "Invalid JSON backup."; return; }
-        const added = mergeBackupIntoState(state, parsed);
-        saveState(); renderInbox(); renderUpdates(); renderCalls(); renderMore();
-        modalBackdrop.classList.remove("open");
-        toast(added ? `Restored ${added} new chat(s) & merged history` : "Backup merged into existing chats");
-        return;
+      if (modalMode === "pro") {
+        state.isPro = !state.isPro; persistState(); applyTheme(); renderYou(); modalBackdrop.classList.remove("open");
+        toast(state.isPro ? "RîDE Pro active" : "Switched to Standard"); return;
       }
       const raw = modalInput.value.trim();
       if (!raw) { modalErr.textContent = "Enter a value first."; return; }
       if (modalMode === "status") {
-        state.statuses.unshift({ id: "s_" + Date.now(), author: ME_TAG, text: raw, time: nowTime() });
-        saveState(); renderUpdates(); modalBackdrop.classList.remove("open"); toast("Status posted"); return;
+        state.statuses.unshift({ id: "s_" + Date.now(), author: ME_TAG, text: raw, time: nowTime(), createdAt: Date.now() });
+        persistState(); renderUpdates(); modalBackdrop.classList.remove("open"); toast("Status posted"); return;
       }
       if (modalMode === "group") {
         const gid = "g_" + Date.now();
-        state.chats.unshift({ id: gid, name: raw, handle: "@group", initial: (raw[0] || "G").toUpperCase(), favorite: false, muted: false, archived: false, unread: 0, time: nowTime(), lastMessage: "Group created", messages: [] });
-        saveState(); renderInbox(); modalBackdrop.classList.remove("open"); openThread(gid); return;
+        state.chats.unshift({ id: gid, name: raw, handle: "@group", initial: (raw[0] || "G").toUpperCase(), favorite: false, muted: false, archived: false, isGroup: true, unread: 0, time: nowTime(), lastMessage: "Group created", messages: [] });
+        persistState(); modalBackdrop.classList.remove("open"); openThread(gid); return;
       }
       const clean = raw.toLowerCase().replace(/^@+/, "").replace(/[^a-z0-9_]/g, "");
-      if (clean.length < 3) { modalErr.textContent = "Use at least 3 letters/numbers."; return; }
-      const tid = "u_" + clean;
-      if (!state.chats.some((c) => c.id === tid)) {
-        state.chats.unshift({ id: tid, name: "@" + clean, handle: "@" + clean, initial: clean[0].toUpperCase(), favorite: false, muted: false, archived: false, unread: 0, time: nowTime(), lastMessage: "Ledger opened", messages: [] });
-        saveState();
+      if (clean.length < 3) { modalErr.textContent = "Use at least 3 letters or numbers."; return; }
+      const id = "u_" + clean;
+      if (!state.chats.some((c) => c.id === id)) {
+        state.chats.unshift({ id, name: "@" + clean, handle: "@" + clean, initial: clean[0].toUpperCase(), favorite: false, muted: false, archived: false, isGroup: false, unread: 0, time: nowTime(), lastMessage: "Chat opened", messages: [] });
+        persistState();
       }
-      renderInbox(); modalBackdrop.classList.remove("open"); openThread(tid);
+      modalBackdrop.classList.remove("open"); openThread(id);
     });
 
-    /* Wire Controls */
+    /* Wiring */
+    document.querySelectorAll(".dock-tab").forEach((tab) => tab.addEventListener("click", () => showScreen(tab.dataset.screen)));
+    document.getElementById("copy-code-btn").addEventListener("click", copySingleFileHtml);
+    document.getElementById("theme-btn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; persistState(); applyTheme(); });
     document.getElementById("new-chat-btn").addEventListener("click", () => openModal("chat"));
     document.getElementById("post-status-btn").addEventListener("click", () => openModal("status"));
     document.getElementById("create-group-btn").addEventListener("click", () => openModal("group"));
-    document.getElementById("export-backup-btn").addEventListener("click", () => openBackupModal("export"));
-    document.getElementById("import-backup-btn").addEventListener("click", () => openBackupModal("import"));
-    document.getElementById("archive-toggle").addEventListener("click", () => { state.showingArchived = !state.showingArchived; renderInbox(); });
-    document.getElementById("search-input").addEventListener("input", renderInbox);
-    document.getElementById("back-to-inbox").addEventListener("click", () => { state.activeChatId = null; stopAudio(); showScreen("chats"); });
+    document.getElementById("open-pro-modal-btn").addEventListener("click", () => openModal("pro"));
+    document.getElementById("quick-call-btn").addEventListener("click", () => startCall("Voice"));
+    document.getElementById("search-input").addEventListener("input", renderChats);
+    document.getElementById("archive-toggle").addEventListener("click", () => { state.showingArchived = !state.showingArchived; renderChats(); });
+    document.getElementById("back-to-chats").addEventListener("click", () => { state.activeChatId = null; stopAudio(); showScreen("chats"); });
     document.getElementById("thread-voice-btn").addEventListener("click", () => startCall("Voice"));
     document.getElementById("thread-video-btn").addEventListener("click", () => startCall("Video"));
-    document.getElementById("thread-actions-btn").addEventListener("click", () => { if (state.activeChatId) openActionSheet(state.activeChatId); });
-    document.getElementById("dial-voice-btn").addEventListener("click", () => startCall("Voice"));
-    document.getElementById("dial-video-btn").addEventListener("click", () => startCall("Video"));
+    document.getElementById("thread-sheet-btn").addEventListener("click", () => { if (state.activeChatId) openSheet(state.activeChatId); });
     document.getElementById("preview-close").addEventListener("click", () => document.getElementById("preview-backdrop").classList.remove("open"));
 
-    document.querySelectorAll(".dock-btn").forEach((btn) => btn.addEventListener("click", () => {
-      const s = btn.dataset.screen;
-      showScreen(s);
-      if (s === "updates") renderUpdates();
-      if (s === "calls") renderCalls();
-      if (s === "more") renderMore();
-    }));
-
-    document.querySelectorAll(".sub-tab-btn").forEach((btn) => btn.addEventListener("click", () => {
-      document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      const tab = btn.dataset.more;
-      document.getElementById("more-communities").style.display = tab === "communities" ? "block" : "none";
-      document.getElementById("more-you").style.display = tab === "you" ? "block" : "none";
-    }));
-
-    document.getElementById("top-updates-btn").addEventListener("click", () => { showScreen("updates"); renderUpdates(); });
-    document.getElementById("top-more-btn").addEventListener("click", () => { showScreen("more"); renderMore(); });
-
-    const flipTheme = () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); };
-    document.getElementById("top-theme-btn").addEventListener("click", flipTheme);
-    document.getElementById("toggle-theme-btn").addEventListener("click", flipTheme);
-
-    const copyInvite = () => {
-      const link = "https://ride.app/?add=lambastudio.ng";
-      try { const ta = document.createElement("textarea"); ta.value = link; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (_) {}
-      toast("Invite link copied");
-    };
-    document.getElementById("top-share-btn").addEventListener("click", copyInvite);
-    document.getElementById("copy-link-btn").addEventListener("click", copyInvite);
-
-    document.getElementById("toggle-pro-btn").addEventListener("click", () => { state.isPro = !state.isPro; saveState(); updateMetaCounts(); toast(state.isPro ? "RîDE Pro enabled" : "Standard mode"); });
-    document.getElementById("test-push-btn").addEventListener("click", () => toast("OneSignal: New voice dispatch from @isaac_efootball"));
-    document.getElementById("flush-queue-btn").addEventListener("click", () => {
-      state.pendingQueue = [];
-      state.chats.forEach((c) => c.messages.forEach((m) => { if (m.status === "queued") m.status = "delivered"; }));
-      saveState(); updateMetaCounts(); toast("Offline queue synced");
-    });
-    document.getElementById("clear-blocked-btn").addEventListener("click", () => { state.blocked = []; saveState(); updateMetaCounts(); renderInbox(); toast("Blocked users restored"); });
-
-    /* Boot */
-    saveState();
+    mountOptionalSdksNonBlocking();
+    persistState();
     applyTheme();
-    renderInbox();
-    renderUpdates();
-    renderCalls();
-    renderMore();
+    renderChats();
   </script>
 </body>
 </html>
