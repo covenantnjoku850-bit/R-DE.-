@@ -2,581 +2,1549 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>RîDE — Obsidian Ledger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#140d21" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RîDE" />
+  <title>RîDE</title>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <style>
     :root {
-      --bg: #0e0b14;
-      --surface: #191326;
-      --surface-2: #241938;
-      --border: #352254;
+      --bg: #140d21;
+      --surface: #1d142e;
+      --surface-2: #2a1e40;
+      --border: #362752;
+      --text: #f3effa;
+      --muted: #a69bb8;
+      --accent: #f5b924;
+      --accent-ink: #1a1204;
+      --avatar-bg: #c4b5fd;
+      --avatar-ink: #1c1330;
+      --green: #22c55e;
+      --green-bright: #4ade80;
+      --thread-bg: #100a1b;
+      --in-bubble: #241938;
+      --out-bubble: #352254;
       --gold: #f5b924;
-      --gold-ink: #161004;
-      --lavender: #c4b5fd;
-      --text: #f5f3fa;
-      --muted: #a699c4;
-      --seen: #38bdf8;
-      --danger: #f87171;
+      --danger: #ef4444;
     }
+
+    body.light-mode {
+      --bg: #f6f4fb;
+      --surface: #ffffff;
+      --surface-2: #ece7f7;
+      --border: #d8d0ea;
+      --text: #181126;
+      --muted: #5d5373;
+      --accent: #e09f00;
+      --accent-ink: #1a1204;
+      --avatar-bg: #8b5cf6;
+      --avatar-ink: #ffffff;
+      --green: #059669;
+      --green-bright: #10b981;
+      --thread-bg: #efeaf8;
+      --in-bubble: #ffffff;
+      --out-bubble: #e6dcfb;
+      --gold: #d97706;
+      --danger: #dc2626;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
     }
-    .screen { display: none; min-height: 100dvh; flex-direction: column; }
+
+    body.is-offline #thread-form button,
+    body.is-offline #thread-form input { opacity: 0.65; }
+
+    .app-shell { position: relative; width: 100%; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--bg); overflow: hidden; }
+    .screen { position: absolute; inset: 0; display: none; flex-direction: column; background: var(--bg); overflow-y: auto; }
     .screen.active { display: flex; }
 
-    /* Splash */
-    #screen-splash {
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 28px;
-      text-align: center;
-      cursor: pointer;
-      background: radial-gradient(circle at 50% 30%, #241938 0%, var(--bg) 70%);
-    }
-    .app-icon {
+    .ri-emblem {
       width: 84px; height: 84px; border-radius: 22px;
-      background: linear-gradient(145deg, #c4b5fd, #7c3aed);
-      border: 2px solid var(--gold);
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 30px; color: #0e0b14;
-      box-shadow: 0 12px 32px rgba(245, 185, 36, 0.2);
+      background: linear-gradient(145deg, var(--avatar-bg), #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 32px rgba(139, 92, 246, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.2); position: relative;
     }
-    .brand-title { font-size: 28px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-sub { color: var(--muted); font-size: 13px; }
+    .ri-mark-text { font-size: 38px; font-weight: 900; letter-spacing: -1.5px; color: #ffffff; line-height: 1; user-select: none; }
+    .ri-mark-small { width: 44px; height: 44px; border-radius: 13px; font-size: 20px; }
 
-    /* Shared layout */
-    .topbar {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 14px 16px;
-      background: rgba(14, 11, 20, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-title { font-size: 20px; font-weight: 800; margin: 0; }
-    .content { flex: 1; padding: 14px 16px 104px; display: flex; flex-direction: column; gap: 10px; }
+    /* Splash */
+    #splash-screen { justify-content: space-between; align-items: center; padding: 64px 24px 36px; background: var(--bg); color: var(--text); cursor: pointer; }
+    .splash-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    .splash-name { font-size: 28px; font-weight: 800; letter-spacing: 0.4px; }
+    .splash-footer { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .splash-footer strong { display: block; color: var(--text); font-size: 15px; margin-top: 2px; }
 
-    .btn-gold {
-      background: var(--gold); color: var(--gold-ink);
-      border: none; border-radius: 999px;
-      padding: 10px 18px; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .btn-ghost {
-      background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 8px 13px; font-weight: 600; font-size: 13px; cursor: pointer;
-    }
-    .input {
-      width: 100%; background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 14px; font-size: 15px; outline: none;
-    }
-    .input:focus { border-color: var(--gold); }
+    /* Welcome */
+    #welcome-screen { justify-content: space-between; padding: 44px 24px 32px; text-align: center; }
+    .welcome-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .welcome-graphic { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 28px; }
+    .badge-bubble { width: 46px; height: 46px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+    .welcome-title { font-size: 26px; font-weight: 700; line-height: 1.25; margin: 0 0 14px; }
+    .welcome-desc { font-size: 15px; line-height: 1.48; color: var(--muted); margin: 0 0 18px; max-width: 340px; }
+    .welcome-note, .welcome-policy { font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 340px; margin: 0; }
+    .welcome-note a, .welcome-policy a { color: var(--avatar-bg); text-decoration: none; }
+    .welcome-bottom { display: flex; flex-direction: column; gap: 18px; align-items: center; }
+    .primary-pill-btn { width: 100%; padding: 14px 20px; border-radius: 999px; border: none; background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 800; cursor: pointer; }
+    .primary-pill-btn.muted-btn { background: var(--surface-2); color: var(--muted); }
+    .primary-pill-btn.ready-btn { background: var(--accent); color: var(--accent-ink); }
 
-    /* Login */
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    /* Username */
+    #username-screen { padding: 16px 20px 28px; justify-content: space-between; }
+    .top-icon-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .circle-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .phone-heading { text-align: center; font-size: 22px; font-weight: 700; margin: 0 0 10px; }
+    .phone-sub { text-align: center; font-size: 14px; line-height: 1.45; color: var(--muted); margin: 0 0 24px; }
+    .username-field-wrap { border-bottom: 1.5px solid var(--accent); padding: 10px 6px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .at-prefix { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .username-field-wrap input { flex: 1; background: transparent; border: none; color: var(--text); font-size: 18px; font-weight: 600; outline: none; }
+    .username-hint { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.45; margin-bottom: 12px; }
+    .username-status { font-size: 13px; text-align: center; min-height: 18px; font-weight: 600; }
+    .username-status.err { color: #f87171; }
+    .username-status.ok { color: var(--green-bright); }
+
+    /* Gist-inspired Chats Header & List */
+    #chats-screen, .tab-screen { padding-bottom: 84px; }
+    .chats-header { padding: 14px 16px 6px; display: flex; justify-content: space-between; align-items: center; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .gist-title-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px 8px; gap: 12px; }
+    .chats-big-title { font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -0.4px; }
+    .tab-big-title { font-size: 32px; font-weight: 800; padding: 18px 16px 8px; margin: 0; letter-spacing: -0.4px; }
+    .new-chat-pill {
+      background: var(--accent); color: var(--accent-ink); border: none;
+      border-radius: 16px; padding: 10px 16px; font-size: 14px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
 
-    /* Chat rows */
-    .chat-row {
-      display: flex; align-items: center; gap: 12px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px; cursor: pointer;
-    }
+    .me-handle-bar { padding: 0 16px 10px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+    .me-handle-pill { color: var(--avatar-bg); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 900; flex-shrink: 0; }
+    .pro-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(245, 185, 36, 0.18); color: var(--gold); border: 1px solid rgba(245, 185, 36, 0.4); }
+
+    .promo-banner { margin: 0 16px 12px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+    .promo-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); display: block; margin-bottom: 2px; }
+    .promo-text { font-size: 12px; color: var(--text); line-height: 1.35; }
+    .promo-cta { font-size: 11px; font-weight: 800; padding: 6px 11px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); white-space: nowrap; flex-shrink: 0; }
+
+    .search-wrap { padding: 0 16px 10px; }
+    .search-box { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: var(--text); font-size: 15px; outline: none; }
+    .filter-pills { display: flex; gap: 8px; padding: 0 16px 8px; overflow-x: auto; scrollbar-width: none; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn { flex: 0 0 auto; background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .pill-btn.active { background: rgba(245, 185, 36, 0.16); color: var(--accent); border-color: rgba(245, 185, 36, 0.45); }
+    .archived-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .archived-row.active { color: var(--accent); }
+    .archived-left { display: flex; align-items: center; gap: 14px; }
+
+    .chat-list { display: flex; flex-direction: column; }
+    .chat-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; cursor: pointer; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    body.light-mode .chat-item { border-bottom-color: rgba(0, 0, 0, 0.06); }
+    .chat-item:active { background: var(--surface); }
+
     .avatar {
-      width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
-      background: var(--lavender); color: #140d21;
-      display: grid; place-items: center; font-weight: 800; font-size: 17px;
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--avatar-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; font-weight: 800; color: var(--avatar-ink);
+      flex-shrink: 0; overflow: hidden;
     }
-    .chat-meta { flex: 1; min-width: 0; }
-    .chat-top { display: flex; justify-content: space-between; gap: 8px; }
-    .chat-name { font-weight: 700; font-size: 15px; }
-    .chat-time { color: var(--muted); font-size: 12px; white-space: nowrap; }
-    .chat-preview {
-      color: var(--muted); font-size: 13px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px;
-    }
-    .badge {
-      background: var(--gold); color: var(--gold-ink);
-      border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800;
-    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar.ring { box-shadow: 0 0 0 2.5px var(--accent); }
+
+    .chat-body { flex: 1; min-width: 0; }
+    .chat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 3px; }
+    .chat-name { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 5px; }
+    .chat-time { font-size: 11.5px; color: var(--muted); flex-shrink: 0; }
+    .chat-time.unread { color: var(--accent); font-weight: 700; }
+    .chat-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .chat-preview { font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .unread-badge { background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; flex-shrink: 0; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: 68px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 25; }
+    .nav-item { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer; position: relative; }
+    .nav-item.active { color: var(--accent); }
+    .nav-icon-wrap { position: relative; font-size: 18px; line-height: 1; }
+    .nav-pill-badge { position: absolute; top: -5px; right: -11px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 999px; }
+    .nav-pill-badge.accent { background: var(--accent); color: var(--accent-ink); border: none; }
 
     /* Thread */
-    .msg-list { flex: 1; overflow-y: auto; padding: 14px 16px 120px; display: flex; flex-direction: column; gap: 10px; }
-    .msg {
-      max-width: 84%; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 10px 13px;
-    }
-    .msg.mine { align-self: flex-end; background: var(--surface-2); border-color: rgba(245, 185, 36, 0.45); }
-    .msg-sender { font-size: 11px; color: var(--lavender); font-weight: 700; margin-bottom: 3px; }
-    .msg-text { font-size: 14px; line-height: 1.4; word-break: break-word; }
-    .msg-foot {
-      display: flex; justify-content: flex-end; align-items: center; gap: 6px;
-      margin-top: 5px; font-size: 11px; color: var(--muted);
-    }
-    .tick-seen { color: var(--seen); font-weight: 800; }
+    #thread-screen { background: var(--thread-bg); }
+    .thread-header { background: var(--surface); padding: 10px 10px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+    .back-link-btn { background: transparent; border: none; color: var(--text); font-size: 20px; padding: 4px 6px; cursor: pointer; }
+    .thread-meta { flex: 1; min-width: 0; }
+    .thread-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
+    .thread-sub { font-size: 11.5px; color: var(--muted); }
+    .call-action-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .call-action-btn.danger { color: var(--danger); }
 
-    .composer {
-      position: sticky; bottom: 0;
-      display: flex; flex-direction: column; gap: 8px;
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      background: var(--bg); border-top: 1px solid var(--border);
-    }
-    .composer-row { display: flex; gap: 8px; align-items: center; }
+    .messages-box { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .bubble { max-width: 82%; padding: 8px 11px; border-radius: 14px; font-size: 14px; line-height: 1.35; word-break: break-word; }
+    .bubble.in { align-self: flex-start; background: var(--in-bubble); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .bubble.out { align-self: flex-end; background: var(--out-bubble); border: 1px solid rgba(196, 181, 253, 0.22); border-bottom-right-radius: 4px; }
+    .bubble img.chat-img { display: block; max-width: 100%; max-height: 240px; border-radius: 10px; margin-bottom: 6px; cursor: pointer; object-fit: cover; }
+    .bubble-time { font-size: 10px; color: var(--muted); text-align: right; margin-top: 3px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .tick-seen { color: #38bdf8; font-weight: 700; }
+    .tick-online { color: var(--green-bright); font-weight: 700; }
+    .tick-offline { color: var(--muted); font-weight: 700; }
 
-    /* Floating dock */
-    .dock-wrap {
-      position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom));
-      display: flex; justify-content: center; padding: 0 12px; z-index: 20; pointer-events: none;
+    /* Call receipt bubble */
+    .call-receipt-bubble {
+      align-self: center; max-width: 88%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 9px 14px; display: flex; align-items: center; gap: 10px;
+      cursor: pointer; font-size: 13px;
     }
-    .dock {
-      pointer-events: auto;
-      display: flex; align-items: center; gap: 4px;
-      background: rgba(25, 19, 38, 0.96);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 8px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      overflow-x: auto; max-width: 100%;
-    }
-    .dock button {
-      background: transparent; border: none; color: var(--muted);
-      padding: 8px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      white-space: nowrap; cursor: pointer;
-    }
-    .dock button.active { background: var(--surface-2); color: var(--gold); }
+    .call-receipt-bubble.missed { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .call-receipt-meta { font-size: 11px; color: var(--muted); }
 
-    /* Toast & modal */
-    .toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--gold);
-      border-radius: 999px; padding: 8px 16px; font-size: 12px; font-weight: 700;
-      z-index: 50; display: none;
+    /* Voice note bubble */
+    .voice-note-row { display: flex; align-items: center; gap: 8px; min-width: 185px; }
+    .voice-play-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+    .voice-bar { flex: 1; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+    .voice-bar-fill { width: 0%; height: 100%; background: var(--accent); transition: width 0.15s linear; }
+    .voice-dur { font-size: 11px; color: var(--text); opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+    .recording-bar { flex: 1; display: flex; align-items: center; justify-content: space-between; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 22px; padding: 8px 12px; font-size: 13px; font-weight: 700; color: #fca5a5; }
+
+    .thread-composer { background: var(--surface); padding: 8px 10px; display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border); }
+    .thread-composer input[type="text"] { flex: 1; background: var(--surface-2); border: none; border-radius: 22px; padding: 11px 14px; color: var(--text); font-size: 14px; outline: none; }
+    .send-circle { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+
+    .tab-section { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .card.sponsored-card { border-color: rgba(245, 185, 36, 0.4); background: linear-gradient(180deg, rgba(245, 185, 36, 0.08), var(--surface)); }
+    .card-title { margin: 0 0 6px; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .price-tag { font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(245, 185, 36, 0.14); padding: 3px 9px; border-radius: 999px; }
+    .btn-sm-accent { margin-top: 10px; padding: 10px 14px; border-radius: 12px; border: none; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 13px; cursor: pointer; width: 100%; }
+    .btn-sm-sec { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; }
+    .btn-sm-danger { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.12); color: var(--danger); font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
+    .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .status-strip { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 8px; }
+    .status-chip-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; flex-shrink: 0; cursor: pointer; }
+    .status-chip-item span { font-size: 11px; color: var(--muted); max-width: 66px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-row { display: flex; align-items: center; gap: 14px; }
+
+    /* Call Screen Overlay */
+    #call-overlay { position: fixed; inset: 0; background: #100a1b; color: #ffffff; z-index: 75; display: none; flex-direction: column; justify-content: space-between; padding: 36px 24px 42px; }
+    #call-overlay.open { display: flex; }
+    .call-top-info { text-align: center; margin-top: 24px; }
+    .call-peer-name { font-size: 26px; font-weight: 800; margin: 14px 0 6px; }
+    .call-status-text { font-size: 14px; color: var(--muted); }
+    .call-videos { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 420px; width: 100%; margin: 16px auto; }
+    .call-videos video { width: 100%; max-height: 220px; border-radius: 14px; background: var(--surface); object-fit: cover; }
+    .call-controls { display: flex; justify-content: center; gap: 18px; }
+    .call-ctrl-btn { width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 20px; cursor: pointer; color: #ffffff; background: var(--surface-2); }
+    .call-ctrl-btn.end { background: #ef4444; }
+    .call-ctrl-btn.accept { background: #22c55e; color: #08150c; }
+
+    /* Incoming Call Banner */
+    #incoming-call-banner {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 440px;
+      background: var(--surface); border: 1.5px solid var(--accent); color: var(--text);
+      border-radius: 18px; padding: 12px 14px;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      z-index: 95; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
-      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 40;
+    #incoming-call-banner.open { display: flex; }
+
+    /* Toast */
+    #toast-banner {
+      position: fixed; top: 36px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      max-width: calc(100% - 32px); width: 380px;
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
     }
+    #toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 80; }
     .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .modal-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.4; }
+    .modal-input-wrap { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .modal-input-wrap input { flex: 1; background: transparent; border: none; color: var(--text); font-size: 15px; outline: none; font-family: inherit; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); border: none; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 800; cursor: pointer; }
+
+    #img-preview-modal img { max-width: 100%; max-height: 75vh; border-radius: 12px; object-fit: contain; margin: 0 auto; display: block; }
+
+    .sync-dot { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); z-index: 50; display: none; }
+    .sync-dot.on { display: block; color: var(--accent); }
+    .sync-dot.off { display: block; color: #f59e0b; }
+
+    .invite-link-box { font-size: 12px; color: var(--accent); background: var(--surface-2); border: 1px dashed rgba(245, 185, 36, 0.45); border-radius: 10px; padding: 8px 10px; margin-top: 8px; word-break: break-all; }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast"></div>
+  <div id="sync-dot" class="sync-dot"></div>
+  <div id="toast-banner" role="status" aria-live="polite"></div>
 
-  <!-- 1. SPLASH -->
-  <section id="screen-splash" class="screen active" onclick="enterApp()">
-    <div class="app-icon">Rî</div>
-    <div class="brand-title">RîDE</div>
-    <div class="brand-sub">Obsidian Ledger · @username</div>
-    <button type="button" class="btn-gold" onclick="event.stopPropagation(); enterApp();">Enter RîDE</button>
-  </section>
-
-  <!-- 2. LOGIN -->
-  <section id="screen-login" class="screen">
-    <div class="topbar">
-      <h1 class="topbar-title">RîDE Sign In</h1>
+  <!-- Incoming Call Ringing Banner -->
+  <div id="incoming-call-banner">
+    <div style="min-width:0;">
+      <div style="font-size:11px;color:var(--accent);font-weight:800;text-transform:uppercase;" id="incoming-call-type">Incoming Call</div>
+      <div style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="incoming-call-from">@user</div>
     </div>
-    <div class="content">
-      <div class="card">
-        <div class="app-icon" style="width:56px;height:56px;font-size:20px;border-radius:16px;">Rî</div>
-        <strong>Claim your @username</strong>
-        <span class="brand-sub">Used to add people, sync threads, and mark delivery.</span>
-        <input id="login-handle" class="input" placeholder="@lambastudio_ng" maxlength="24" />
-        <button type="button" class="btn-gold" onclick="saveHandle()">Continue to Chats</button>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button type="button" id="decline-incoming-btn" class="call-ctrl-btn end" style="width:42px;height:42px;font-size:16px;" aria-label="Decline">✕</button>
+      <button type="button" id="accept-incoming-btn" class="call-ctrl-btn accept" style="width:42px;height:42px;font-size:16px;" aria-label="Accept">📞</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- Splash -->
+    <section id="splash-screen" class="screen active" title="Tap to continue">
+      <div class="splash-center">
+        <div class="ri-emblem"><span class="ri-mark-text">Rî</span></div>
+        <div class="splash-name">RîDE</div>
       </div>
-    </div>
-  </section>
+      <div class="splash-footer"><span>from</span><strong>RîDE</strong></div>
+    </section>
 
-  <!-- 3. CHATS -->
-  <section id="screen-chats" class="screen">
-    <div class="topbar">
+    <!-- Welcome -->
+    <section id="welcome-screen" class="screen">
+      <div class="welcome-hero">
+        <div class="welcome-graphic">
+          <div class="badge-bubble">💬</div>
+          <div class="ri-emblem ri-mark-small"><span class="ri-mark-text">Rî</span></div>
+          <div class="badge-bubble">⚡</div>
+        </div>
+        <h1 class="welcome-title">Welcome to RîDE</h1>
+        <p class="welcome-desc">Pick your @username, send photos & voice notes, make voice/video calls, share 24h statuses, and read saved messages even when data is off.</p>
+        <p class="welcome-note">Your profile, chats, and messages are cached locally and synced when online. <a href="#learn-more" id="learn-more-link">Learn more</a></p>
+      </div>
+      <div class="welcome-bottom">
+        <p class="welcome-policy">Read our <a href="#privacy" id="privacy-link">Privacy Policy</a> and <a href="#terms" id="terms-link">Terms of Service</a>.</p>
+        <button type="button" id="agree-btn" class="primary-pill-btn">Agree and continue</button>
+      </div>
+    </section>
+
+    <!-- Username Setup -->
+    <section id="username-screen" class="screen">
       <div>
-        <h1 class="topbar-title">RîDE</h1>
-        <div id="me-label" class="brand-sub">@guest</div>
+        <div class="top-icon-bar">
+          <button type="button" id="back-to-welcome" class="circle-btn" aria-label="Back">‹</button>
+          <div style="width:40px;"></div>
+        </div>
+        <h2 class="phone-heading">Choose your username</h2>
+        <p class="phone-sub">RîDE uses @username only — no phone number needed.</p>
+        <div class="username-field-wrap">
+          <span class="at-prefix">@</span>
+          <input type="text" id="username-input" placeholder="your_username" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        </div>
+        <p class="username-hint">3–24 characters using letters, numbers, or underscores (e.g., <strong>lamba</strong>).</p>
+        <div id="username-status" class="username-status"></div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn-ghost" onclick="openBroadcast()">All</button>
-        <button type="button" class="btn-gold" onclick="openNewChat()">New chat</button>
-      </div>
-    </div>
-    <div class="content">
-      <input id="search-chats" class="input" placeholder="Search chats or @username..." oninput="renderChats()" />
-      <div id="chat-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-    </div>
-  </section>
+      <button type="button" id="save-username-btn" class="primary-pill-btn muted-btn">Continue to RîDE</button>
+    </section>
 
-  <!-- 4. THREAD -->
-  <section id="screen-thread" class="screen">
-    <div class="topbar">
-      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-        <button type="button" class="btn-ghost" onclick="showScreen('screen-chats')">Back</button>
-        <div style="min-width:0;">
-          <div id="thread-title" class="chat-name">Chat</div>
-          <div id="thread-sub" class="brand-sub">@handle</div>
+    <!-- Chats Screen (Gist-inspired layout) -->
+    <section id="chats-screen" class="screen">
+      <div class="chats-header">
+        <button type="button" id="chats-close-btn" class="circle-btn" aria-label="Updates">✕</button>
+        <div class="header-actions">
+          <button type="button" id="chats-theme-btn" class="circle-btn" aria-label="Theme">🌓</button>
+          <button type="button" id="chats-share-btn" class="circle-btn" aria-label="Share">↑</button>
+          <button type="button" id="chats-profile-btn" class="circle-btn" aria-label="Profile">⋯</button>
         </div>
       </div>
-      <button type="button" class="btn-ghost" onclick="markThreadSeen()">Mark Seen</button>
-    </div>
-    <div id="msg-list" class="msg-list"></div>
-    <div class="composer">
-      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);">
-        <input id="broadcast-toggle" type="checkbox" />
-        Broadcast to everyone (<code>thread_all_ride</code> + all chats)
-      </label>
-      <div class="composer-row">
-        <input id="msg-input" class="input" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()" />
-        <button type="button" class="btn-gold" onclick="sendMessage()">Send</button>
+      <div class="gist-title-row">
+        <h1 class="chats-big-title">RîDE</h1>
+        <button type="button" id="new-chat-btn" class="new-chat-pill">New chat</button>
+      </div>
+      <div class="me-handle-bar">
+        <span>Signed in as <strong id="my-username-display" class="me-handle-pill">@user</strong></span>
+        <span id="my-online-label">Online</span>
+      </div>
+
+      <div id="chats-promo-banner" class="promo-banner" role="button" tabindex="0">
+        <div>
+          <span class="promo-tag">Sponsored Spotlight</span>
+          <div id="chats-promo-text" class="promo-text">Host paid VIP communities or upgrade to RîDE Pro.</div>
+        </div>
+        <span id="chats-promo-cta" class="promo-cta">Explore</span>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="chat-search" class="search-box" placeholder="Search chats" />
+      </div>
+      <div class="filter-pills" id="filter-pills">
+        <button type="button" class="pill-btn active" data-filter="all">All</button>
+        <button type="button" class="pill-btn" data-filter="unread">Unread</button>
+        <button type="button" class="pill-btn" data-filter="favorites">Favorites</button>
+        <button type="button" class="pill-btn" data-filter="groups">Groups</button>
+      </div>
+      <div class="archived-row" id="archived-toggle">
+        <div class="archived-left"><span>📥</span><span id="archived-label">Archived</span></div>
+        <span id="archived-count">0</span>
+      </div>
+      <div id="chat-list" class="chat-list"></div>
+    </section>
+
+    <!-- Updates Screen -->
+    <section id="updates-screen" class="screen tab-screen">
+      <h1 class="tab-big-title">Updates</h1>
+      <div class="tab-section">
+        <div class="status-strip" id="status-strip"></div>
+        <div id="updates-promo-card" class="card sponsored-card"></div>
+        <div class="card">
+          <p class="card-title">Post a Status Update</p>
+          <p class="card-desc">Live 24-hour status shared with everyone on RîDE (₦0 free sync).</p>
+          <button type="button" id="post-status-btn" class="btn-sm-accent">+ New Status</button>
+        </div>
+        <div id="status-feed"></div>
+      </div>
+    </section>
+
+    <!-- Calls Screen -->
+    <section id="calls-screen" class="screen tab-screen">
+      <h1 class="tab-big-title">Calls</h1>
+      <div class="tab-section">
+        <div class="card">
+          <p class="card-title">Start a @username Call</p>
+          <p class="card-desc">Call someone in your chats by voice or video (WebRTC over Firebase).</p>
+          <button type="button" id="quick-voice-call-btn" class="btn-sm-accent">📞 Voice Call</button>
+          <button type="button" id="quick-video-call-btn" class="btn-sm-sec">🎥 Video Call</button>
+        </div>
+        <div id="call-logs-list"></div>
+      </div>
+    </section>
+
+    <!-- Communities Screen -->
+    <section id="communities-screen" class="screen tab-screen">
+      <h1 class="tab-big-title">Communities</h1>
+      <div class="tab-section">
+        <div id="vip-communities-list"></div>
+        <div class="card">
+          <p class="card-title">Create a Group</p>
+          <p class="card-desc">Add a free group chat to your Chats list.</p>
+          <button type="button" id="create-group-btn" class="btn-sm-accent">+ New Group</button>
+        </div>
+        <div id="groups-list"></div>
+      </div>
+    </section>
+
+    <!-- You / Settings Screen -->
+    <section id="you-screen" class="screen tab-screen">
+      <h1 class="tab-big-title">You</h1>
+      <div class="tab-section">
+        <div class="card">
+          <div class="profile-row">
+            <div class="avatar" id="you-avatar">R</div>
+            <div>
+              <p class="card-title" id="you-username-title">@user</p>
+              <p class="card-desc" id="you-membership-label">RîDE Standard Account</p>
+            </div>
+          </div>
+          <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" />
+          <button type="button" id="change-photo-btn" class="btn-sm-accent">Add / Change Picture</button>
+          <button type="button" id="change-username-btn" class="btn-sm-sec">Change @Username</button>
+        </div>
+
+        <div class="card">
+          <p class="card-title"><span>Share Your RîDE Link</span><span class="price-tag">FREE</span></p>
+          <p class="card-desc">Anyone who taps your link lands straight in RîDE ready to chat with your @username.</p>
+          <div class="invite-link-box" id="my-invite-link-box"></div>
+          <div class="btn-row-2">
+            <button type="button" id="copy-invite-link-btn" class="btn-sm-accent">Copy Link</button>
+            <button type="button" id="share-ride-btn" class="btn-sm-sec" style="margin-top:10px;">Share RîDE</button>
+          </div>
+        </div>
+
+        <div class="card sponsored-card">
+          <p class="card-title">
+            <span>RîDE Pro & Verified ✓</span>
+            <span class="price-tag" id="pro-price-label">₦1,500 / mo</span>
+          </p>
+          <p class="card-desc" id="pro-status-desc">Get a gold ✓ badge next to your @username, priority community access, and custom profile perks.</p>
+          <button type="button" id="upgrade-pro-btn" class="btn-sm-accent">Upgrade to RîDE Pro</button>
+        </div>
+
+        <div class="card">
+          <p class="card-title">Appearance, Alerts & Safety</p>
+          <p class="card-desc" id="theme-status-desc">Current theme: Dark Mode</p>
+          <button type="button" id="toggle-theme-btn" class="btn-sm-sec">Switch to Light Mode</button>
+          <button type="button" id="enable-alerts-btn" class="btn-sm-sec">Enable Lock-Screen / Push Alerts</button>
+          <button type="button" id="flush-queue-btn" class="btn-sm-sec">Sync Pending Offline Messages (<span id="pending-count-label">0</span>)</button>
+          <button type="button" id="manage-blocked-btn" class="btn-sm-danger">Blocked Users (<span id="blocked-count-label">0</span>)</button>
+        </div>
+
+        <div class="card">
+          <p class="card-title">Creator & Sponsor Controls</p>
+          <p class="card-desc">Update the live sponsored banner in Firebase or manually unlock VIP/Verified for a user.</p>
+          <button type="button" id="edit-sponsor-btn" class="btn-sm-sec">Set Sponsored Update</button>
+          <button type="button" id="grant-vip-btn" class="btn-sm-sec">Grant VIP / Verified (@username)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Bottom Navigation -->
+    <nav id="main-bottom-nav" class="bottom-nav" aria-label="Primary Navigation" style="display:none;">
+      <button type="button" class="nav-item" data-tab="updates"><div class="nav-icon-wrap">◎</div><span>Updates</span></button>
+      <button type="button" class="nav-item" data-tab="calls"><div class="nav-icon-wrap">📞<span class="nav-pill-badge" id="nav-calls-badge">0</span></div><span>Calls</span></button>
+      <button type="button" class="nav-item" data-tab="communities"><div class="nav-icon-wrap">👥</div><span>Communities</span></button>
+      <button type="button" class="nav-item active" data-tab="chats"><div class="nav-icon-wrap">💬<span class="nav-pill-badge accent" id="nav-unread-badge">0</span></div><span>Chats</span></button>
+      <button type="button" class="nav-item" data-tab="you"><div class="nav-icon-wrap">👤</div><span>You</span></button>
+    </nav>
+
+    <!-- Chat Thread Screen -->
+    <section id="thread-screen" class="screen">
+      <div class="thread-header">
+        <button type="button" id="back-to-chats" class="back-link-btn" aria-label="Back to chats">←</button>
+        <div id="thread-avatar" class="avatar" style="width:38px;height:38px;font-size:16px;">R</div>
+        <div class="thread-meta">
+          <div id="thread-name" class="thread-title">Chat</div>
+          <div id="thread-sub" class="thread-sub">@username</div>
+        </div>
+        <button type="button" id="thread-video-btn" class="call-action-btn" aria-label="Video Call">🎥</button>
+        <button type="button" id="thread-voice-btn" class="call-action-btn" aria-label="Voice Call">📞</button>
+        <button type="button" id="thread-block-btn" class="call-action-btn danger" aria-label="Block User" title="Block User">🚫</button>
+      </div>
+      <div id="messages-box" class="messages-box"></div>
+      <form id="thread-form" class="thread-composer">
+        <input type="file" id="chat-photo-input" accept="image/*" style="display:none;" />
+        <button type="button" id="attach-photo-btn" class="circle-btn" style="width:36px;height:36px;font-size:16px;" aria-label="Send Picture">📷</button>
+        <div id="recording-bar" class="recording-bar" style="display:none;">
+          <span>● Recording <span id="recording-timer">0:00</span></span>
+          <span style="display:flex;gap:8px;">
+            <button type="button" id="cancel-voice-btn" class="btn-ghost" style="padding:4px 10px;font-size:12px;">Cancel</button>
+            <button type="button" id="send-voice-btn" class="btn-accent" style="padding:4px 10px;font-size:12px;">Send</button>
+          </span>
+        </div>
+        <input type="text" id="thread-input" placeholder="Message" autocomplete="off" />
+        <button type="button" id="voice-note-btn" class="circle-btn" style="width:38px;height:38px;font-size:16px;" aria-label="Record Voice Note">🎙️</button>
+        <button type="submit" id="send-text-btn" class="send-circle" aria-label="Send">➤</button>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- Call Screen Overlay -->
+  <div id="call-overlay">
+    <div class="call-top-info">
+      <div class="avatar" id="call-avatar" style="width:76px;height:76px;margin:0 auto;font-size:28px;">U</div>
+      <div class="call-peer-name" id="call-peer-title">@user</div>
+      <div class="call-status-text" id="call-status-label">Calling...</div>
+      <div class="call-videos">
+        <video id="remote-video" autoplay playsinline></video>
+        <video id="local-video" autoplay playsinline muted></video>
       </div>
     </div>
-  </section>
-
-  <!-- 5. UPDATES -->
-  <section id="screen-updates" class="screen">
-    <div class="topbar"><h1 class="topbar-title">Updates</h1></div>
-    <div class="content">
-      <div class="card">
-        <strong>24h Status Ledger</strong>
-        <span class="brand-sub">Broadcasts &amp; room notes sync across open RîDE tabs via BroadcastChannel + localStorage.</span>
-      </div>
+    <div class="call-controls">
+      <button type="button" id="mute-call-btn" class="call-ctrl-btn" aria-label="Mute">🎙️</button>
+      <button type="button" id="flip-camera-btn" class="call-ctrl-btn" aria-label="Switch Camera" style="display:none;">🔄</button>
+      <button type="button" id="hangup-call-btn" class="call-ctrl-btn end" aria-label="End Call">✕</button>
     </div>
-  </section>
+  </div>
 
-  <!-- 6. CALLS -->
-  <section id="screen-calls" class="screen">
-    <div class="topbar"><h1 class="topbar-title">Calls</h1></div>
-    <div class="content">
-      <div class="card">
-        <strong>Recent Call Ledger</strong>
-        <span class="brand-sub">Voice call · 3:42 · Tap any thread to log a new call receipt.</span>
+  <!-- Generic Modal -->
+  <div id="add-user-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Add by @username</h3>
+      <p id="modal-desc" class="modal-desc">Enter the person's RîDE username to start chatting.</p>
+      <div class="modal-input-wrap" id="modal-input-box">
+        <span class="at-prefix" id="modal-prefix" style="font-size:16px;">@</span>
+        <input type="text" id="target-username-input" placeholder="enter_username" autocapitalize="none" autocorrect="off" spellcheck="false" />
       </div>
-    </div>
-  </section>
-
-  <!-- 7. YOU -->
-  <section id="screen-you" class="screen">
-    <div class="topbar"><h1 class="topbar-title">You</h1></div>
-    <div class="content">
-      <div class="card">
-        <strong id="you-handle">@guest</strong>
-        <span class="brand-sub">Local persistence: <code>ride_chats_cache_v3</code> &amp; <code>ride_msgs_cache_v3</code></span>
-        <button type="button" class="btn-ghost" onclick="showScreen('screen-login')">Switch @username</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEW CHAT MODAL -->
-  <div id="new-chat-modal" class="modal-backdrop" onclick="if(event.target===this)closeNewChat()">
-    <div class="card" style="width:100%;max-width:420px;">
-      <strong>Start chat by @username</strong>
-      <input id="peer-input" class="input" placeholder="@amara_ng" />
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button type="button" class="btn-ghost" onclick="closeNewChat()">Cancel</button>
-        <button type="button" class="btn-gold" onclick="createPeerChat()">Open</button>
+      <div id="add-user-feedback" class="username-status"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancel-add-user" class="btn-ghost">Cancel</button>
+        <button type="button" id="confirm-add-user" class="btn-accent">Continue</button>
       </div>
     </div>
   </div>
 
-  <!-- FLOATING DOCK -->
-  <div id="dock-wrap" class="dock-wrap" style="display:none;">
-    <nav class="dock">
-      <button data-tab="screen-chats" onclick="showScreen('screen-chats')">Chats</button>
-      <button data-tab="screen-updates" onclick="showScreen('screen-updates')">Updates</button>
-      <button data-tab="screen-calls" onclick="showScreen('screen-calls')">Calls</button>
-      <button data-tab="screen-you" onclick="showScreen('screen-you')">You</button>
-    </nav>
+  <!-- Image Preview Modal -->
+  <div id="img-preview-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <img id="img-preview-el" src="" alt="Chat photo" />
+      <div class="modal-actions">
+        <button type="button" id="close-img-preview" class="btn-accent">Close</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    const KEYS = {
-      user: "ride_username_v3",
-      chats: "ride_chats_cache_v3",
-      msgs: "ride_msgs_cache_v3"
+    const firebaseConfig = {
+      apiKey: "AIzaSyDLd12CHVCaoOWb3EdRT1bJotXb6Y7-37Q",
+      authDomain: "efootball-world-cup.firebaseapp.com",
+      databaseURL: "https://efootball-world-cup-default-rtdb.firebaseio.com",
+      projectId: "efootball-world-cup",
+      storageBucket: "efootball-world-cup.firebasestorage.app",
+      messagingSenderId: "860479811036",
+      appId: "1:860479811036:web:a9b9d4ae9a0720bc63f319",
+      measurementId: "G-PMGKCLW2CY"
     };
-    const BROADCAST_THREAD = "thread_all_ride";
-    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("ride_rtdb_sync_v1") : null;
 
-    const SEED_CHATS = [
-      { id: BROADCAST_THREAD, name: "Everyone (Broadcast)", handle: "@all_ride", time: "Now", unread: 0, last: "Network-wide ledger channel" },
-      { id: "t_amara", name: "Amara", handle: "@amara_ng", time: "18:50", unread: 1, last: "Assalamualaikum" },
-      { id: "t_family", name: "Family", handle: "@family_ride", time: "17:10", unread: 0, last: "Dinner at 8?" },
-      { id: "t_tunde", name: "Tunde", handle: "@tunde_dev", time: "Yesterday", unread: 0, last: "Push the single-file build" },
-      { id: "t_isaac", name: "Isaac", handle: "@isaac_alg", time: "Yesterday", unread: 0, last: "GGs in eFootball" },
-      { id: "t_joski", name: "Joski", handle: "@joski_col", time: "Mon", unread: 0, last: "Rematch ready" },
-      { id: "t_vip", name: "RîDE eFootball Champions VIP", handle: "@ride_vip", time: "Mon", unread: 0, last: "Bracket locked" }
-    ];
+    const ONESIGNAL_CONFIG = { appId: "" };
 
-    const SEED_MSGS = {
-      t_amara: [
-        { id: "m1", sender: "@amara_ng", text: "Assalamualaikum", time: "18:50", mine: false, status: "seen" }
-      ],
-      [BROADCAST_THREAD]: [
-        { id: "m0", sender: "@ride_system", text: "Welcome to RîDE broadcast ledger.", time: "Now", mine: false, status: "seen" }
+    const MONETIZATION_CONFIG = {
+      paystackPublicKey: "pk_test_replace_with_your_paystack_key",
+      adminPin: "2026",
+      proPriceNgn: 1500,
+      vipCommunities: [
+        { id: "vip_efootball_league", name: "RîDE eFootball Champions VIP", priceNgn: 1000, description: "Fixtures, matchday rooms, and tournament bracket chat.", paymentLink: "" },
+        { id: "vip_creators_hub", name: "Creators & Builders Inner Circle", priceNgn: 2500, description: "Weekly growth notes, clip critiques, and collabs.", paymentLink: "" }
       ]
     };
 
-    let state = {
-      username: "",
-      activeThread: null,
-      chats: [],
-      msgs: {}
-    };
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const MAX_VOICE_SECONDS = 45;
 
-    function loadState() {
+    function mountPwaManifest() {
       try {
-        state.username = localStorage.getItem(KEYS.user) || "";
-        const rawChats = localStorage.getItem(KEYS.chats);
-        const rawMsgs = localStorage.getItem(KEYS.msgs);
-        state.chats = rawChats ? JSON.parse(rawChats) : SEED_CHATS.slice();
-        state.msgs = rawMsgs ? JSON.parse(rawMsgs) : JSON.parse(JSON.stringify(SEED_MSGS));
-      } catch (_) {
-        state.chats = SEED_CHATS.slice();
-        state.msgs = JSON.parse(JSON.stringify(SEED_MSGS));
-      }
-      saveState();
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="512" height="512" rx="128" fill="url(#g)"/><text x="256" y="330" text-anchor="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="220" font-weight="900">Rî</text></svg>`;
+        const iconUrl = `data:image/svg+xml,${encodeURIComponent(iconSvg)}`;
+        const appleIcon = document.createElement("link");
+        appleIcon.rel = "apple-touch-icon"; appleIcon.href = iconUrl;
+        document.head.appendChild(appleIcon);
+        const manifest = {
+          name: "RîDE", short_name: "RîDE", start_url: "./", display: "standalone",
+          background_color: "#140d21", theme_color: "#140d21",
+          icons: [{ src: iconUrl, sizes: "192x192 512x512", type: "image/svg+xml", purpose: "any maskable" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+        const link = document.createElement("link");
+        link.rel = "manifest"; link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (_) {}
+    }
+    mountPwaManifest();
+
+    let toastTimer = null, oneSignalReady = false;
+    function showToast(msg) {
+      const el = document.getElementById("toast-banner");
+      if (!el) return;
+      el.textContent = msg; el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    function saveState() {
+    function sendBrowserAlert(title, body) {
       try {
-        localStorage.setItem(KEYS.user, state.username);
-        localStorage.setItem(KEYS.chats, JSON.stringify(state.chats));
-        localStorage.setItem(KEYS.msgs, JSON.stringify(state.msgs));
+        if ("Notification" in window && Notification.permission === "granted" && document.hidden) new Notification(title, { body });
       } catch (_) {}
     }
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2200);
-    }
-
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      const target = document.getElementById(id);
-      if (target) target.classList.add("active");
-
-      const showDock = ["screen-chats", "screen-updates", "screen-calls", "screen-you"].includes(id);
-      document.getElementById("dock-wrap").style.display = showDock ? "flex" : "none";
-      document.querySelectorAll(".dock button").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === id);
+    async function initOneSignal() {
+      if (!ONESIGNAL_CONFIG.appId) return;
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.init({ appId: ONESIGNAL_CONFIG.appId, serviceWorkerParam: { scope: "/" }, serviceWorkerPath: "OneSignalSDKWorker.js" });
+          oneSignalReady = true;
+          if (session.username) await OneSignal.login(cleanUsername(session.username));
+        } catch (_) {}
       });
-
-      document.getElementById("me-label").textContent = state.username ? `@${state.username}` : "@guest";
-      document.getElementById("you-handle").textContent = state.username ? `@${state.username}` : "@guest";
-      if (id === "screen-chats") renderChats();
     }
 
-    function enterApp() {
-      clearTimeout(window.__splashTimer);
-      showScreen(state.username ? "screen-chats" : "screen-login");
+    document.getElementById("enable-alerts-btn").addEventListener("click", async () => {
+      try {
+        if (ONESIGNAL_CONFIG.appId && window.OneSignalDeferred) {
+          window.OneSignalDeferred.push(async function(OneSignal) {
+            await OneSignal.Notifications.requestPermission();
+            if (session.username) await OneSignal.login(cleanUsername(session.username));
+            showToast("Push alerts enabled!");
+          });
+          return;
+        }
+        if (!("Notification" in window)) { showToast("Browser notifications are not supported here."); return; }
+        const perm = await Notification.requestPermission();
+        showToast(perm === "granted" ? "Alerts enabled!" : "Alert permission not granted.");
+      } catch (_) { showToast("Could not enable alerts in this browser."); }
+    });
+
+    let db = null, ref = null, set = null, get = null, update = null, push = null, onValue = null, onDisconnect = null;
+    const SESSION_KEY = "ride_session_v3", CACHE_KEY = "ride_chats_cache_v3", MSGS_CACHE_KEY = "ride_msgs_cache_v3", PENDING_QUEUE_KEY = "ride_pending_queue_v3", EXTRA_KEY = "ride_extra_v3";
+
+    function safeReadJson(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; } }
+
+    let session = safeReadJson(SESSION_KEY, null) || { userId: null, username: null, photoData: null, theme: "dark", isPro: false, verified: false, unlockedVips: [], blocked: [] };
+    session.unlockedVips = Array.isArray(session.unlockedVips) ? session.unlockedVips : [];
+    session.blocked = Array.isArray(session.blocked) ? session.blocked : [];
+
+    let chats = safeReadJson(CACHE_KEY, []);
+    let msgsCache = safeReadJson(MSGS_CACHE_KEY, {});
+    let pendingQueue = safeReadJson(PENDING_QUEUE_KEY, []);
+    let extraState = safeReadJson(EXTRA_KEY, null) || {
+      statuses: [{ id: "st_1", author: "@rîde", text: "Welcome to RîDE ✨", time: "Now", createdAt: Date.now() }],
+      calls: [],
+      promo: { title: "Sponsored Spotlight", text: "Host paid VIP communities or upgrade to RîDE Pro.", cta: "Explore", targetTab: "communities", url: "" },
+      verifiedHandles: {}
+    };
+    extraState.verifiedHandles = extraState.verifiedHandles || {};
+    extraState.statuses = (Array.isArray(extraState.statuses) ? extraState.statuses : []).filter((s) => !s.createdAt || Date.now() - s.createdAt < DAY_MS);
+
+    let activeFilter = "all", showingArchived = false, activeTab = "chats", activeChatId = null;
+    let unsubUserChats = null, unsubActiveMessages = null, unsubPeerPresence = null, unsubCallSignal = null, unsubCallCandidates = null, unsubIncomingCalls = null, unsubStatuses = null, unsubPromo = null, unsubEntitlements = null, unsubBlocked = null;
+    let peerOnline = false, modalMode = "add_user", pendingVipItem = null;
+
+    let pc = null, localStream = null, isMuted = false, currentFacingMode = "user", activeCallType = "Voice", callStartedAt = 0, callConnected = false;
+    let pendingRemoteCandidates = [], currentIncomingCall = null, currentCallRoomId = null, currentCallThreadId = null;
+
+    let mediaRecorder = null, voiceChunks = [], voiceTimerId = null, voiceSeconds = 0, voiceMimeType = "audio/webm", voiceAction = "send";
+    let activeAudioEl = null, activeAudioId = null;
+
+    function persistAll() {
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (_) {}
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(chats)); } catch (_) {}
+      try { localStorage.setItem(MSGS_CACHE_KEY, JSON.stringify(msgsCache)); } catch (_) {}
+      try { localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(pendingQueue)); } catch (_) {}
+      try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extraState)); } catch (_) {}
+      const p = document.getElementById("pending-count-label"); if (p) p.textContent = String(pendingQueue.length);
+      const b = document.getElementById("blocked-count-label"); if (b) b.textContent = String((session.blocked || []).length);
     }
 
-    function normalizeHandle(raw) {
-      return (raw || "").trim().replace(/^@+/, "").toLowerCase().replace(/[^a-z0-9_]/g, "");
+    function applyTheme() {
+      const isLight = session.theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      const desc = document.getElementById("theme-status-desc");
+      const btn = document.getElementById("toggle-theme-btn");
+      if (desc) desc.textContent = "Current theme: " + (isLight ? "Light Mode" : "Dark Mode");
+      if (btn) btn.textContent = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
     }
 
-    function saveHandle() {
-      const clean = normalizeHandle(document.getElementById("login-handle").value);
-      if (!clean) return toast("Enter a valid @username");
-      state.username = clean;
-      saveState();
-      showScreen("screen-chats");
-      toast(`Signed in as @${clean}`);
+    function cleanUsername(raw) { return String(raw || "").trim().toLowerCase().replace(/^@+/, "").replace(/[^a-z0-9_]/g, ""); }
+    function isValidUsername(u) { return /^[a-z0-9_]{3,24}$/.test(u); }
+    function usernameToId(u) { return "u_handle_" + cleanUsername(u); }
+    function buildThreadId(idA, idB) { return [idA, idB].sort().join("__"); }
+    function isBlocked(handle) { const clean = cleanUsername(handle); return Boolean(clean && Array.isArray(session.blocked) && session.blocked.includes(clean)); }
+    function isUserVerified(handle) {
+      const clean = cleanUsername(handle);
+      if (!clean) return false;
+      if (clean === session.username && (session.verified || session.isPro)) return true;
+      return Boolean(extraState.verifiedHandles[clean]);
+    }
+    function badgeHtml(handle) { return isUserVerified(handle) ? `<span class="verified-badge" title="Verified">✓</span>` : ""; }
+    function formatDuration(sec) { const s = Math.max(0, Math.floor(sec || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+
+    function setSyncStatus(state) {
+      const isOnline = state === "on" && navigator.onLine;
+      document.body.classList.toggle("is-offline", !navigator.onLine);
+      const dot = document.getElementById("sync-dot");
+      if (dot) { dot.className = "sync-dot " + (isOnline ? "on" : "off"); dot.textContent = isOnline ? "● live sync" : "● offline (reading cached messages)"; }
+      const lbl = document.getElementById("my-online-label");
+      if (lbl) lbl.textContent = isOnline ? "Online" : "Offline";
+    }
+
+    function compressImageFile(file, maxSize = 640, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+            else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject; img.src = reader.result;
+        };
+        reader.onerror = reject; reader.readAsDataURL(file);
+      });
+    }
+
+    async function initFirebase() {
+      try {
+        const base = "https://www.gstatic.com/firebasejs/10.14.1/";
+        const appMod = await import(base + "firebase-app.js");
+        const dbMod = await import(base + "firebase-database.js");
+        const app = appMod.initializeApp(firebaseConfig);
+        db = dbMod.getDatabase(app);
+        ref = dbMod.ref; set = dbMod.set; get = dbMod.get; update = dbMod.update; push = dbMod.push; onValue = dbMod.onValue; onDisconnect = dbMod.onDisconnect;
+        setSyncStatus(navigator.onLine ? "on" : "off");
+        startMonetizationListeners(); startStatusesListener();
+        if (session.userId && session.username) {
+          await registerPresenceAndProfile(); await flushPendingQueue();
+          startUserChatsListener(); startBlockedListener(); listenForIncomingCalls(); checkUrlInvite();
+        }
+      } catch (_) { setSyncStatus("off"); }
+    }
+
+    function startMonetizationListeners() {
+      if (!db) return;
+      try {
+        if (unsubPromo) unsubPromo();
+        unsubPromo = onValue(ref(db, "promotions/active"), (snap) => {
+          if (snap.exists() && snap.val()) { extraState.promo = { ...extraState.promo, ...snap.val() }; persistAll(); renderPromoUI(); }
+        });
+        if (session.userId) {
+          if (unsubEntitlements) unsubEntitlements();
+          unsubEntitlements = onValue(ref(db, `entitlements/${session.userId}`), (snap) => {
+            if (!snap.exists()) return;
+            const val = snap.val() || {};
+            if (val.isPro) session.isPro = true;
+            if (val.verified) session.verified = true;
+            if (val.vips && typeof val.vips === "object") {
+              session.unlockedVips = Array.from(new Set([...session.unlockedVips, ...Object.keys(val.vips).filter((k) => Boolean(val.vips[k]))]));
+            }
+            persistAll(); updateProfileUI(); renderVipCommunities(); renderChats();
+          });
+        }
+      } catch (_) {}
+    }
+
+    function startStatusesListener() {
+      if (!db) return;
+      try {
+        if (unsubStatuses) unsubStatuses();
+        unsubStatuses = onValue(ref(db, "statuses"), (snap) => {
+          if (!snap.exists()) return;
+          const now = Date.now();
+          extraState.statuses = Object.entries(snap.val() || {}).map(([id, val]) => ({ id, ...val })).filter((s) => !s.createdAt || now - s.createdAt < DAY_MS).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          persistAll(); renderUpdates();
+        });
+      } catch (_) {}
+    }
+
+    async function publishStatusLive(text) {
+      const item = { id: "st_" + Date.now(), author: session.username ? `@${session.username}` : "@user", text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), createdAt: Date.now() };
+      extraState.statuses.unshift(item); persistAll(); renderUpdates();
+      if (db && navigator.onLine) { try { await set(ref(db, `statuses/${item.id}`), item); } catch (_) {} }
+      showToast("Status posted (24h)");
+    }
+
+    function startBlockedListener() {
+      if (!db || !session.userId) return;
+      try {
+        if (unsubBlocked) unsubBlocked();
+        unsubBlocked = onValue(ref(db, `users/${session.userId}/blocked`), (snap) => {
+          if (!snap.exists()) return;
+          const blockedKeys = Object.keys(snap.val() || {}).filter((k) => Boolean(snap.val()[k]));
+          session.blocked = Array.from(new Set([...(session.blocked || []), ...blockedKeys]));
+          persistAll(); renderChats();
+        });
+      } catch (_) {}
+    }
+
+    function blockPeer(peerUsername) {
+      const clean = cleanUsername(peerUsername); if (!clean) return;
+      session.blocked = Array.isArray(session.blocked) ? session.blocked : [];
+      if (!session.blocked.includes(clean)) session.blocked.push(clean);
+      chats = chats.filter((c) => cleanUsername(c.peerUsername) !== clean);
+      persistAll();
+      if (db && session.userId && navigator.onLine) set(ref(db, `users/${session.userId}/blocked/${clean}`), true).catch(() => {});
+      activeChatId = null;
+      if (unsubActiveMessages) { unsubActiveMessages(); unsubActiveMessages = null; }
+      if (unsubPeerPresence) { unsubPeerPresence(); unsubPeerPresence = null; }
+      renderChats(); showScreen("chats"); showToast(`Blocked @${clean}`);
+    }
+
+    window.addEventListener("online", async () => { setSyncStatus("on"); showToast("Back online — syncing messages..."); if (db) { await registerPresenceAndProfile(); await flushPendingQueue(); } });
+    window.addEventListener("offline", () => { setSyncStatus("off"); showToast("Offline — reading cached chats"); });
+
+    async function registerPresenceAndProfile() {
+      if (!db || !session.userId || !session.username || !navigator.onLine) return;
+      try {
+        const presRef = ref(db, `presence/${session.userId}`);
+        await set(presRef, { online: true, lastSeen: Date.now() });
+        if (onDisconnect) onDisconnect(presRef).set({ online: false, lastSeen: Date.now() }).catch(() => {});
+        await set(ref(db, `users/${session.userId}/profile`), { userId: session.userId, username: session.username, photoData: session.photoData || null, isPro: Boolean(session.isPro), verified: Boolean(session.verified || session.isPro), updatedAt: Date.now() });
+        await set(ref(db, `usernames/${session.username}`), { userId: session.userId, username: session.username, photoData: session.photoData || null, isPro: Boolean(session.isPro), verified: Boolean(session.verified || session.isPro) });
+      } catch (_) {}
+    }
+
+    function getMyInviteLink() { try { return `${window.location.origin + window.location.pathname}?add=${encodeURIComponent(session.username || "")}`; } catch (_) { return `?add=${encodeURIComponent(session.username || "")}`; } }
+
+    async function copyMyInviteLink() {
+      if (!session.username) return;
+      const link = getMyInviteLink();
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(link); showToast("Invite link copied!"); return; } } catch (_) {}
+      try { const ta = document.createElement("textarea"); ta.value = link; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); showToast("Invite link copied!"); } catch (_) { showToast(link); }
+    }
+
+    async function shareRideApp() {
+      const link = getMyInviteLink();
+      const text = `Chat with me on RîDE (@${session.username || "user"}) — no phone number needed!`;
+      try { if (navigator.share) { await navigator.share({ title: "Join me on RîDE", text, url: link }); return; } } catch (_) {}
+      await copyMyInviteLink();
+    }
+
+    function checkUrlInvite() {
+      try {
+        const targetU = cleanUsername(new URLSearchParams(window.location.search).get("add") || "");
+        if (!targetU || !isValidUsername(targetU) || !session.userId || targetU === session.username) return;
+        openAppModal("add_user"); document.getElementById("target-username-input").value = targetU; showToast(`Ready to message @${targetU}`);
+      } catch (_) {}
+    }
+
+    document.getElementById("copy-invite-link-btn").addEventListener("click", copyMyInviteLink);
+    document.getElementById("share-ride-btn").addEventListener("click", shareRideApp);
+    document.getElementById("chats-share-btn").addEventListener("click", shareRideApp);
+    document.getElementById("chats-close-btn").addEventListener("click", () => { showScreen("updates"); renderUpdates(); });
+    document.getElementById("chats-theme-btn").addEventListener("click", () => { session.theme = session.theme === "light" ? "dark" : "light"; persistAll(); applyTheme(); });
+
+    const screens = { splash: document.getElementById("splash-screen"), welcome: document.getElementById("welcome-screen"), username: document.getElementById("username-screen"), chats: document.getElementById("chats-screen"), updates: document.getElementById("updates-screen"), calls: document.getElementById("calls-screen"), communities: document.getElementById("communities-screen"), you: document.getElementById("you-screen"), thread: document.getElementById("thread-screen") };
+    const tabScreens = ["chats", "updates", "calls", "communities", "you"];
+
+    function showScreen(name) {
+      Object.values(screens).forEach((el) => el.classList.remove("active"));
+      if (screens[name]) screens[name].classList.add("active");
+      const nav = document.getElementById("main-bottom-nav");
+      nav.style.display = tabScreens.includes(name) ? "grid" : "none";
+      if (tabScreens.includes(name)) { activeTab = name; document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.tab === name)); }
+    }
+
+    function finishSplash() {
+      if (session.userId && session.username) {
+        updateProfileUI(); renderChats(); renderPromoUI(); showScreen("chats");
+        if (db) { registerPresenceAndProfile(); startUserChatsListener(); startBlockedListener(); startMonetizationListeners(); startStatusesListener(); listenForIncomingCalls(); checkUrlInvite(); }
+      } else showScreen("welcome");
+    }
+
+    setTimeout(() => { if (screens.splash.classList.contains("active")) finishSplash(); }, 1100);
+    screens.splash.addEventListener("click", finishSplash);
+    document.getElementById("agree-btn").addEventListener("click", () => { document.getElementById("username-input").value = session.username || ""; validateUsernameInput(); showScreen("username"); });
+    document.getElementById("back-to-welcome").addEventListener("click", () => showScreen("welcome"));
+    document.getElementById("learn-more-link").addEventListener("click", (e) => { e.preventDefault(); showToast("RîDE caches chats locally so you can read them even offline."); });
+    document.getElementById("privacy-link").addEventListener("click", (e) => { e.preventDefault(); showToast("RîDE uses @username only — no phone number needed."); });
+    document.getElementById("terms-link").addEventListener("click", (e) => { e.preventDefault(); showToast("Use RîDE respectfully. Block unwanted accounts anytime."); });
+
+    const usernameInput = document.getElementById("username-input"), usernameStatus = document.getElementById("username-status"), saveUsernameBtn = document.getElementById("save-username-btn");
+    function validateUsernameInput() {
+      const u = cleanUsername(usernameInput.value);
+      if (usernameInput.value !== u) usernameInput.value = u;
+      const valid = isValidUsername(u);
+      saveUsernameBtn.classList.toggle("muted-btn", !valid); saveUsernameBtn.classList.toggle("ready-btn", valid);
+      if (!u) { usernameStatus.textContent = ""; usernameStatus.className = "username-status"; }
+      else if (!valid) { usernameStatus.textContent = "Use 3–24 letters, numbers, or underscores."; usernameStatus.className = "username-status err"; }
+      else { usernameStatus.textContent = `@${u} is available`; usernameStatus.className = "username-status ok"; }
+      return u;
+    }
+    usernameInput.addEventListener("input", validateUsernameInput);
+    saveUsernameBtn.addEventListener("click", async () => {
+      const u = validateUsernameInput(); if (!isValidUsername(u)) return;
+      const uid = usernameToId(u);
+      if (db && navigator.onLine) {
+        try { const snap = await get(ref(db, `usernames/${u}`)); if (snap.exists() && snap.val().userId && snap.val().userId !== uid) { usernameStatus.textContent = `@${u} is already taken.`; usernameStatus.className = "username-status err"; return; } } catch (_) {}
+      }
+      session.userId = uid; session.username = u; persistAll(); updateProfileUI(); renderChats(); showScreen("chats");
+      if (oneSignalReady && window.OneSignalDeferred) window.OneSignalDeferred.push(async (OneSignal) => { try { await OneSignal.login(u); } catch (_) {} });
+      if (db) { await registerPresenceAndProfile(); await flushPendingQueue(); startUserChatsListener(); startBlockedListener(); startMonetizationListeners(); listenForIncomingCalls(); checkUrlInvite(); }
+    });
+
+    function renderAvatarContent(el, label, photoData) {
+      if (!el) return;
+      if (photoData) el.innerHTML = `<img src="${photoData}" alt="${escapeHtml(label)}" />`;
+      else el.textContent = (String(label || "R").replace(/^@/, "")[0] || "R").toUpperCase();
+    }
+
+    function updateProfileUI() {
+      const handle = session.username ? `@${session.username}` : "@user";
+      const isVer = Boolean(session.verified || session.isPro);
+      const pill = document.getElementById("my-username-display");
+      if (pill) pill.innerHTML = `${escapeHtml(handle)}${isVer ? `<span class="verified-badge" title="Verified">✓</span>` : ""}`;
+      const titleEl = document.getElementById("you-username-title");
+      if (titleEl) titleEl.innerHTML = `<span>${escapeHtml(handle)}${isVer ? `<span class="verified-badge" title="Verified">✓</span>` : ""}</span>${session.isPro ? `<span class="pro-pill">PRO</span>` : ""}`;
+      const memLabel = document.getElementById("you-membership-label");
+      if (memLabel) memLabel.textContent = session.isPro ? "RîDE Pro · Verified ✓ Active" : isVer ? "RîDE Verified ✓ Account" : "RîDE Username Account";
+      const inviteBox = document.getElementById("my-invite-link-box");
+      if (inviteBox) inviteBox.textContent = session.username ? getMyInviteLink() : "Set your @username to get your link";
+      const proPrice = document.getElementById("pro-price-label");
+      if (proPrice) proPrice.textContent = `₦${MONETIZATION_CONFIG.proPriceNgn.toLocaleString()} / mo`;
+      const proDesc = document.getElementById("pro-status-desc"), proBtn = document.getElementById("upgrade-pro-btn");
+      if (proDesc && proBtn) {
+        if (session.isPro) { proDesc.textContent = "You have RîDE Pro active with your gold ✓ verified badge."; proBtn.textContent = "RîDE Pro Active ✓"; }
+        else { proDesc.textContent = "Get a gold ✓ badge next to your @username, priority community access, and custom profile perks."; proBtn.textContent = `Upgrade to RîDE Pro (₦${MONETIZATION_CONFIG.proPriceNgn.toLocaleString()})`; }
+      }
+      renderAvatarContent(document.getElementById("you-avatar"), handle, session.photoData);
+      const p = document.getElementById("pending-count-label"); if (p) p.textContent = String(pendingQueue.length);
+      const b = document.getElementById("blocked-count-label"); if (b) b.textContent = String((session.blocked || []).length);
+    }
+
+    function triggerPaystackPayment({ amountNgn, metadata, fallbackUrl, onSuccess }) {
+      const email = `${session.username || "user"}@ride.app`;
+      const hasRealKey = typeof window.PaystackPop !== "undefined" && MONETIZATION_CONFIG.paystackPublicKey && !MONETIZATION_CONFIG.paystackPublicKey.startsWith("pk_test_replace");
+      if (!hasRealKey) {
+        if (fallbackUrl) { window.open(fallbackUrl, "_blank", "noopener"); return; }
+        const demoRef = "RIDE_TEST_" + Date.now();
+        showToast(`Test mode unlock (Ref: ${demoRef}). Add your live Paystack key for real charges.`);
+        onSuccess(demoRef); return;
+      }
+      try {
+        window.PaystackPop.setup({
+          key: MONETIZATION_CONFIG.paystackPublicKey, email, amount: Math.round(amountNgn * 100), currency: "NGN",
+          ref: "RIDE_" + Date.now() + "_" + Math.floor(Math.random() * 10000), metadata,
+          callback: (r) => onSuccess(r.reference), onClose: () => showToast("Payment window closed.")
+        }).openIframe();
+      } catch (_) { showToast("Could not open Paystack checkout right now."); }
+    }
+
+    async function recordPaymentAndUnlock({ kind, itemId, amountNgn, reference }) {
+      const now = Date.now();
+      const payRecord = { userId: session.userId || "guest", username: session.username || "user", kind, itemId, amountNgn, reference, createdAt: now };
+      if (kind === "pro") { session.isPro = true; session.verified = true; if (session.username) extraState.verifiedHandles[session.username] = true; }
+      else if (kind === "vip" && itemId) {
+        if (!session.unlockedVips.includes(itemId)) session.unlockedVips.push(itemId);
+        const vip = MONETIZATION_CONFIG.vipCommunities.find((v) => v.id === itemId);
+        if (vip && !chats.some((c) => c.id === vip.id)) {
+          chats.unshift({ id: vip.id, threadId: vip.id, peerUserId: "", peerUsername: "", name: `👑 ${vip.name}`, emoji: "👑", isGroup: true, favorite: true, archived: false, unread: 0, lastMessage: "VIP unlocked! Tap to chat.", lastSenderId: "", time: new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), updatedAt: now });
+        }
+      }
+      persistAll(); updateProfileUI(); renderVipCommunities(); renderChats();
+      if (db && session.userId && navigator.onLine) {
+        try { await push(ref(db, "payments"), payRecord); if (kind === "pro") { await update(ref(db, `entitlements/${session.userId}`), { isPro: true, verified: true, updatedAt: now }); await registerPresenceAndProfile(); } else if (kind === "vip" && itemId) await update(ref(db, `entitlements/${session.userId}/vips`), { [itemId]: true }); } catch (_) {}
+      }
+    }
+
+    document.getElementById("upgrade-pro-btn").addEventListener("click", () => {
+      if (!session.userId) { showToast("Please set your @username first."); return; }
+      if (session.isPro) { showToast("Your RîDE Pro & Verified ✓ badge is already active."); return; }
+      triggerPaystackPayment({ amountNgn: MONETIZATION_CONFIG.proPriceNgn, metadata: { custom_fields: [{ display_name: "Plan", variable_name: "plan", value: "ride_pro_verified" }] }, onSuccess: (reference) => recordPaymentAndUnlock({ kind: "pro", itemId: "ride_pro", amountNgn: MONETIZATION_CONFIG.proPriceNgn, reference }) });
+    });
+
+    function renderVipCommunities() {
+      const container = document.getElementById("vip-communities-list"); if (!container) return;
+      container.innerHTML = MONETIZATION_CONFIG.vipCommunities.map((vip) => {
+        const unlocked = session.unlockedVips.includes(vip.id);
+        return `<div class="card sponsored-card"><p class="card-title"><span>👑 ${escapeHtml(vip.name)}</span><span class="price-tag">${unlocked ? "UNLOCKED" : "₦" + vip.priceNgn.toLocaleString()}</span></p><p class="card-desc">${escapeHtml(vip.description)}</p><button type="button" class="btn-sm-accent vip-action-btn" data-vip-id="${escapeHtml(vip.id)}">${unlocked ? "Open VIP Group" : `Join VIP · ₦${vip.priceNgn.toLocaleString()}`}</button></div>`;
+      }).join("");
+      container.querySelectorAll(".vip-action-btn").forEach((btn) => btn.addEventListener("click", () => {
+        const vip = MONETIZATION_CONFIG.vipCommunities.find((v) => v.id === btn.dataset.vipId); if (!vip || !session.userId) return;
+        if (session.unlockedVips.includes(vip.id)) { openThread(vip.id); return; }
+        triggerPaystackPayment({ amountNgn: vip.priceNgn, metadata: { custom_fields: [{ display_name: "VIP Group", variable_name: "vip_id", value: vip.id }] }, fallbackUrl: vip.paymentLink, onSuccess: (reference) => recordPaymentAndUnlock({ kind: "vip", itemId: vip.id, amountNgn: vip.priceNgn, reference }).then(() => openThread(vip.id)) });
+      }));
+    }
+
+    function renderPromoUI() {
+      const promo = extraState.promo || {};
+      const bannerText = document.getElementById("chats-promo-text"), bannerCta = document.getElementById("chats-promo-cta");
+      if (bannerText) bannerText.textContent = promo.text || "Host paid VIP communities or upgrade to RîDE Pro.";
+      if (bannerCta) bannerCta.textContent = promo.cta || "Explore";
+      const updatesCard = document.getElementById("updates-promo-card");
+      if (updatesCard) {
+        updatesCard.innerHTML = `<p class="card-title"><span>📢 ${escapeHtml(promo.title || "Sponsored Spotlight")}</span><span class="price-tag">SPONSORED</span></p><p class="card-desc">${escapeHtml(promo.text || "Promote your brand, tournament, or channel on RîDE.")}</p><button type="button" class="btn-sm-accent" id="updates-promo-btn">${escapeHtml(promo.cta || "Learn More")}</button>`;
+        const btn = document.getElementById("updates-promo-btn"); if (btn) btn.addEventListener("click", handlePromoClick);
+      }
+    }
+
+    function handlePromoClick() {
+      const promo = extraState.promo || {};
+      if (promo.url) { window.open(promo.url, "_blank", "noopener"); return; }
+      const targetTab = promo.targetTab && tabScreens.includes(promo.targetTab) ? promo.targetTab : "communities";
+      showScreen(targetTab); if (targetTab === "communities") renderVipCommunities();
+    }
+    document.getElementById("chats-promo-banner").addEventListener("click", handlePromoClick);
+
+    function startUserChatsListener() {
+      if (!db || !session.userId) return;
+      try {
+        if (unsubUserChats) unsubUserChats();
+        unsubUserChats = onValue(ref(db, `users/${session.userId}/chats`), (snap) => {
+          setSyncStatus("on"); if (!snap.exists()) { renderChats(); return; }
+          const rawObj = snap.val() || {}, prevById = Object.fromEntries(chats.map((c) => [c.id, c]));
+          chats = Object.entries(rawObj).map(([threadId, item]) => {
+            const prev = prevById[threadId] || {}, peerU = cleanUsername(item.peerUsername || ""), unread = Number(item.unread || 0);
+            if (prev.unread !== undefined && unread > prev.unread && activeChatId !== threadId && !isBlocked(peerU)) {
+              showToast(`New message from @${peerU || "RîDE"}`); sendBrowserAlert(`RîDE · @${peerU || "Chat"}`, item.lastMessage || "New message");
+            }
+            return { id: threadId, threadId, peerUserId: item.peerUserId || "", peerUsername: peerU, peerPhoto: item.peerPhoto || null, name: item.peerName || (peerU ? `@${peerU}` : "Chat"), emoji: (cleanUsername(peerU || item.peerName || "R")[0] || "R").toUpperCase(), isGroup: Boolean(item.isGroup ?? prev.isGroup), favorite: Boolean(item.favorite ?? prev.favorite), archived: Boolean(item.archived ?? prev.archived), unread, lastMessage: item.lastMessage || "", lastSenderId: item.lastSenderId || "", time: item.time || "", updatedAt: Number(item.updatedAt || 0) };
+          }).filter((c) => !isBlocked(c.peerUsername));
+          persistAll(); renderChats();
+        }, () => setSyncStatus("off"));
+      } catch (_) {}
     }
 
     function renderChats() {
-      const q = (document.getElementById("search-chats").value || "").toLowerCase().trim();
-      const list = document.getElementById("chat-list");
-      const filtered = state.chats.filter(c =>
-        !q || c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q) || (c.last || "").toLowerCase().includes(q)
-      );
-      list.innerHTML = filtered.map(c => `
-        <div class="chat-row" onclick="openThread('${c.id}')">
-          <div class="avatar">${(c.name || "?")[0].toUpperCase()}</div>
-          <div class="chat-meta">
-            <div class="chat-top">
-              <span class="chat-name">${escapeHtml(c.name)}</span>
-              <span class="chat-time">${escapeHtml(c.time || "")}</span>
-            </div>
-            <div class="chat-preview">${escapeHtml(c.handle)} · ${escapeHtml(c.last || "")}</div>
-          </div>
-          ${c.unread ? `<span class="badge">${c.unread}</span>` : ""}
-        </div>
-      `).join("");
+      const q = document.getElementById("chat-search").value.trim().toLowerCase();
+      const chatListEl = document.getElementById("chat-list");
+      const visibleChats = chats.filter((c) => !isBlocked(c.peerUsername));
+      const archivedCount = visibleChats.filter((c) => Boolean(c.archived)).length;
+      document.getElementById("archived-count").textContent = String(archivedCount);
+      document.getElementById("archived-toggle").classList.toggle("active", showingArchived);
+      document.getElementById("archived-label").textContent = showingArchived ? "Archived (Back to Inbox)" : "Archived";
+
+      const filtered = visibleChats.filter((c) => {
+        if (Boolean(c.archived) !== showingArchived) return false;
+        const matchesQuery = !q || (c.name || "").toLowerCase().includes(q) || (c.peerUsername || "").toLowerCase().includes(q) || (c.lastMessage || "").toLowerCase().includes(q);
+        if (!matchesQuery) return false;
+        if (activeFilter === "unread") return c.unread > 0;
+        if (activeFilter === "favorites") return Boolean(c.favorite);
+        if (activeFilter === "groups") return Boolean(c.isGroup);
+        return true;
+      }).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      const totalUnread = visibleChats.reduce((sum, c) => sum + (Number(c.unread) || 0), 0);
+      const badge = document.getElementById("nav-unread-badge");
+      badge.textContent = totalUnread; badge.style.display = totalUnread > 0 ? "inline-flex" : "none";
+
+      if (!filtered.length) {
+        chatListEl.innerHTML = showingArchived
+          ? `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:14px;">No archived chats.</div>`
+          : `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5;">No chats yet.<br/>Tap <strong>New chat</strong> to add someone by <strong>@username</strong>.</div>`;
+        return;
+      }
+
+      chatListEl.innerHTML = filtered.map((c) => {
+        const avHtml = c.peerPhoto ? `<img src="${c.peerPhoto}" alt="${escapeHtml(c.name)}" />` : escapeHtml(c.emoji);
+        return `<div class="chat-item" data-id="${escapeHtml(c.id)}"><div class="avatar">${avHtml}</div><div class="chat-body"><div class="chat-top"><span class="chat-name">${escapeHtml(c.name)}${badgeHtml(c.peerUsername || c.name)}</span><span class="chat-time ${c.unread > 0 ? "unread" : ""}">${escapeHtml(c.time)}</span></div><div class="chat-bottom"><span class="chat-preview">${escapeHtml(c.lastMessage || "Tap to chat")}</span>${c.unread > 0 ? `<span class="unread-badge">${c.unread}</span>` : ""}</div></div></div>`;
+      }).join("");
+      chatListEl.querySelectorAll(".chat-item").forEach((item) => item.addEventListener("click", () => openThread(item.dataset.id)));
     }
 
-    function openThread(threadId) {
-      state.activeThread = threadId;
-      const chat = state.chats.find(c => c.id === threadId);
-      if (!chat) return;
-      chat.unread = 0;
-      saveState();
-      document.getElementById("thread-title").textContent = chat.name;
-      document.getElementById("thread-sub").textContent = chat.handle;
-      document.getElementById("broadcast-toggle").checked = (threadId === BROADCAST_THREAD);
-      renderMessages();
-      showScreen("screen-thread");
+    document.getElementById("archived-toggle").addEventListener("click", () => { showingArchived = !showingArchived; renderChats(); });
+
+    const modalBackdrop = document.getElementById("add-user-modal"), targetInput = document.getElementById("target-username-input"), modalFeedback = document.getElementById("add-user-feedback");
+    function openAppModal(mode, payload = null) {
+      modalMode = mode; pendingVipItem = payload; modalFeedback.textContent = ""; modalFeedback.className = "username-status"; targetInput.value = "";
+      const map = {
+        add_user: ["Add by @username", "Enter the person's @username to start a chat.", "@", "enter_username"],
+        status: ["New Status Update", "Shared live on RîDE for 24 hours.", "✨", "What's on your mind?"],
+        group: ["New Group", "Give your group a name.", "👥", "Group name"],
+        edit_sponsor: ["Set Sponsored Update", "Enter sponsor text (or PIN:your_text to publish to Firebase).", "📢", "e.g. 2026:eFootball Season 2 — Join VIP!"],
+        grant_vip: ["Grant Verified ✓", "Enter @username to grant a verified ✓ badge.", "✓", "username"],
+        unblock_user: ["Blocked Users", `Currently blocked: ${(session.blocked || []).map((u) => "@" + u).join(", ") || "None"}. Type a @username to unblock.`, "@", "username_to_unblock"]
+      };
+      const [t, d, p, ph] = map[mode] || map.add_user;
+      document.getElementById("modal-title").textContent = t; document.getElementById("modal-desc").textContent = d;
+      document.getElementById("modal-prefix").textContent = p; targetInput.placeholder = ph;
+      modalBackdrop.classList.add("open"); setTimeout(() => targetInput.focus(), 50);
+    }
+    function closeAppModal() { modalBackdrop.classList.remove("open"); pendingVipItem = null; }
+    document.getElementById("new-chat-btn").addEventListener("click", () => openAppModal("add_user"));
+    document.getElementById("cancel-add-user").addEventListener("click", closeAppModal);
+    document.getElementById("manage-blocked-btn").addEventListener("click", () => openAppModal("unblock_user"));
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeAppModal(); });
+
+    document.getElementById("confirm-add-user").addEventListener("click", async () => {
+      if (modalMode === "unblock_user") {
+        const u = cleanUsername(targetInput.value); if (!u) { closeAppModal(); return; }
+        session.blocked = (session.blocked || []).filter((x) => x !== u); persistAll();
+        if (db && session.userId && navigator.onLine) set(ref(db, `users/${session.userId}/blocked/${u}`), null).catch(() => {});
+        renderChats(); updateProfileUI(); closeAppModal(); showToast(`Unblocked @${u}`); return;
+      }
+      if (modalMode === "edit_sponsor") {
+        const raw = targetInput.value.trim(); if (!raw) return;
+        let textToSave = raw;
+        if (raw.includes(":")) { const [pinPart, ...rest] = raw.split(":"); if (pinPart.trim() === MONETIZATION_CONFIG.adminPin) textToSave = rest.join(":").trim() || raw; }
+        extraState.promo = { title: "Sponsored Spotlight", text: textToSave, cta: "Explore", targetTab: "communities", url: "" };
+        persistAll(); renderPromoUI();
+        if (db && navigator.onLine) set(ref(db, "promotions/active"), extraState.promo).catch(() => {});
+        closeAppModal(); showToast("Sponsored banner updated"); return;
+      }
+      if (modalMode === "grant_vip") {
+        const u = cleanUsername(targetInput.value); if (!isValidUsername(u)) { modalFeedback.textContent = "Enter a valid @username."; modalFeedback.className = "username-status err"; return; }
+        extraState.verifiedHandles[u] = true; if (u === session.username) session.verified = true;
+        persistAll(); updateProfileUI(); renderChats();
+        if (db && navigator.onLine) set(ref(db, `verifiedUsers/${u}`), true).catch(() => {});
+        closeAppModal(); showToast(`Verified ✓ granted to @${u}`); return;
+      }
+      if (modalMode === "status") { const text = targetInput.value.trim(); if (!text) return; await publishStatusLive(text); closeAppModal(); return; }
+      if (modalMode === "group") {
+        const name = targetInput.value.trim(); if (!name) return;
+        const gid = "grp_" + Date.now();
+        chats.unshift({ id: gid, threadId: gid, peerUserId: "", peerUsername: "", name, emoji: (name[0] || "G").toUpperCase(), isGroup: true, favorite: false, archived: false, unread: 0, lastMessage: "Group created", lastSenderId: session.userId || "", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), updatedAt: Date.now() });
+        persistAll(); renderChats(); renderCommunities(); closeAppModal(); showToast(`Group "${name}" created`); return;
+      }
+      const targetU = cleanUsername(targetInput.value);
+      if (!isValidUsername(targetU)) { modalFeedback.textContent = "Enter a valid @username (3–24 chars)."; modalFeedback.className = "username-status err"; return; }
+      if (targetU === session.username) { modalFeedback.textContent = "You cannot add your own @username."; modalFeedback.className = "username-status err"; return; }
+      if (isBlocked(targetU)) { modalFeedback.textContent = `@${targetU} is blocked.`; modalFeedback.className = "username-status err"; return; }
+
+      const peerUserId = usernameToId(targetU), threadId = buildThreadId(session.userId, peerUserId), now = Date.now(), timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      let peerPhoto = null;
+      if (db && navigator.onLine) {
+        try {
+          const snap = await get(ref(db, `usernames/${targetU}`));
+          if (snap.exists()) { if (snap.val().photoData) peerPhoto = snap.val().photoData; if (snap.val().verified || snap.val().isPro) extraState.verifiedHandles[targetU] = true; }
+          await set(ref(db, `users/${session.userId}/chats/${threadId}`), { threadId, peerUserId, peerUsername: targetU, peerPhoto, peerName: `@${targetU}`, unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now });
+          await set(ref(db, `users/${peerUserId}/chats/${threadId}`), { threadId, peerUserId: session.userId, peerUsername: session.username, peerPhoto: session.photoData || null, peerName: `@${session.username}`, unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now });
+        } catch (_) {}
+      }
+      if (!chats.some((c) => c.id === threadId)) { chats.unshift({ id: threadId, threadId, peerUserId, peerUsername: targetU, peerPhoto, name: `@${targetU}`, emoji: targetU[0].toUpperCase(), isGroup: false, favorite: false, archived: false, unread: 0, lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now }); persistAll(); }
+      closeAppModal(); openThread(threadId);
+    });
+
+    function openImagePreview(src) { document.getElementById("img-preview-el").src = src; document.getElementById("img-preview-modal").classList.add("open"); }
+    document.getElementById("close-img-preview").addEventListener("click", () => document.getElementById("img-preview-modal").classList.remove("open"));
+
+    function stopActiveAudio() {
+      if (activeAudioEl) { try { activeAudioEl.pause(); } catch (_) {} activeAudioEl = null; }
+      activeAudioId = null;
+      document.querySelectorAll(".voice-play-btn").forEach((b) => (b.textContent = "▶"));
+      document.querySelectorAll(".voice-bar-fill").forEach((f) => (f.style.width = "0%"));
     }
 
-    function openBroadcast() {
-      openThread(BROADCAST_THREAD);
-    }
+    function renderMessageBubbles(threadId, list) {
+      const box = document.getElementById("messages-box");
+      if (!list || !list.length) { box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px;">No messages yet. Send a message, photo, or voice note!</div>`; return; }
+      box.innerHTML = list.map((m) => {
+        if (m.type === "call") {
+          const isMissed = m.outcome === "missed" || m.outcome === "declined" || m.outcome === "no_answer";
+          return `<div class="call-receipt-bubble ${isMissed ? "missed" : ""}" data-redial-type="${escapeHtml(m.callType || "Voice")}" title="Tap to call back"><span style="font-size:18px;">${m.callType === "Video" ? "🎥" : "📞"}</span><div><div style="font-weight:700;">${escapeHtml(m.label || "Voice call")}</div><div class="call-receipt-meta">${escapeHtml(m.time || "")} · Tap to call back</div></div></div>`;
+        }
+        const fromMe = m.senderId === session.userId;
+        const tickHtml = fromMe ? (m.seen ? `<span class="tick-seen">✓✓ Seen</span>` : (m.delivered || peerOnline) ? `<span class="tick-online">✓✓</span>` : `<span class="tick-offline">✓</span>`) : "";
+        const imgTag = m.imageData ? `<img src="${m.imageData}" class="chat-img" alt="Photo" data-preview-src="${m.imageData}" />` : "";
+        const audioTag = m.audioData ? `<div class="voice-note-row"><button type="button" class="voice-play-btn" data-audio-id="${escapeHtml(m.id)}" data-audio-src="${m.audioData}">▶</button><div class="voice-bar"><div class="voice-bar-fill" id="vbar-${escapeHtml(m.id)}"></div></div><span class="voice-dur">${escapeHtml(formatDuration(m.durationSec || 0))}</span></div>` : "";
+        const textTag = m.text ? `<div>${escapeHtml(m.text)}</div>` : "";
+        return `<div class="bubble ${fromMe ? "out" : "in"}">${imgTag}${audioTag}${textTag}<div class="bubble-time">${escapeHtml(m.time || "")} ${tickHtml}</div></div>`;
+      }).join("");
 
-    function receiptHtml(msg) {
-      if (!msg.mine) return "";
-      if (msg.status === "seen") return `<span class="tick-seen">✓✓</span>`;
-      if (msg.status === "delivered") return `<span>✓✓</span>`;
-      return `<span>✓</span>`;
-    }
-
-    function renderMessages() {
-      const msgs = state.msgs[state.activeThread] || [];
-      const box = document.getElementById("msg-list");
-      box.innerHTML = msgs.map(m => `
-        <div class="msg ${m.mine ? "mine" : ""}">
-          <div class="msg-sender">${escapeHtml(m.sender)}</div>
-          <div class="msg-text">${escapeHtml(m.text)}</div>
-          <div class="msg-foot">
-            <span>${escapeHtml(m.time)}</span>
-            ${receiptHtml(m)}
-          </div>
-        </div>
-      `).join("");
+      box.querySelectorAll("img[data-preview-src]").forEach((img) => img.addEventListener("click", () => openImagePreview(img.dataset.previewSrc)));
+      box.querySelectorAll(".call-receipt-bubble").forEach((el) => el.addEventListener("click", () => startCall(el.dataset.redialType || "Voice")));
+      box.querySelectorAll(".voice-play-btn").forEach((btn) => btn.addEventListener("click", () => {
+        const id = btn.dataset.audioId, src = btn.dataset.audioSrc;
+        if (activeAudioId === id && activeAudioEl) { stopActiveAudio(); return; }
+        stopActiveAudio();
+        const audio = new Audio(src); activeAudioEl = audio; activeAudioId = id; btn.textContent = "❚❚";
+        const fill = document.getElementById("vbar-" + id);
+        audio.ontimeupdate = () => { if (fill && audio.duration) fill.style.width = `${Math.min(100, (audio.currentTime / audio.duration) * 100)}%`; };
+        audio.onended = stopActiveAudio; audio.onerror = stopActiveAudio; audio.play().catch(stopActiveAudio);
+      }));
       box.scrollTop = box.scrollHeight;
     }
 
-    function appendMessageToThread(threadId, msg, previewText) {
-      if (!state.msgs[threadId]) state.msgs[threadId] = [];
-      if (!state.msgs[threadId].some(x => x.id === msg.id)) {
-        state.msgs[threadId].push(msg);
-      }
-      const chat = state.chats.find(c => c.id === threadId);
-      if (chat) {
-        chat.last = previewText || msg.text;
-        chat.time = msg.time;
-        if (!msg.mine && state.activeThread !== threadId) {
-          chat.unread = (chat.unread || 0) + 1;
-        }
-      }
-    }
-
-    function sendMessage() {
-      const input = document.getElementById("msg-input");
-      const text = (input.value || "").trim();
-      if (!text || !state.activeThread) return;
-      if (!state.username) {
-        showScreen("screen-login");
-        return toast("Set your @username first");
-      }
-
-      const now = new Date();
-      const time = now.toTimeString().slice(0, 5);
-      const msg = {
-        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        sender: "@" + state.username,
-        text,
-        time,
-        mine: true,
-        status: "sent"
-      };
-
-      const broadcastAll = document.getElementById("broadcast-toggle").checked || state.activeThread === BROADCAST_THREAD;
-      const targets = broadcastAll ? state.chats.map(c => c.id) : [state.activeThread];
-      targets.forEach(tid => appendMessageToThread(tid, { ...msg, mine: tid === state.activeThread }, text));
-
-      saveState();
-      renderMessages();
-      input.value = "";
-
-      if (channel) {
-        channel.postMessage({ type: "RIDEMSG", targets, msg: { ...msg, mine: false } });
-      }
-
-      setTimeout(() => {
-        targets.forEach(tid => {
-          const arr = state.msgs[tid] || [];
-          const found = arr.find(x => x.id === msg.id);
-          if (found && found.status === "sent") found.status = "delivered";
+    function openThread(threadId) {
+      const chat = chats.find((c) => c.id === threadId || c.threadId === threadId);
+      activeChatId = threadId; peerOnline = false;
+      if (chat && chat.unread > 0) { chat.unread = 0; persistAll(); renderChats(); }
+      const displayTitle = chat ? chat.name : "Chat", handleText = chat && chat.peerUsername ? `@${chat.peerUsername}` : "";
+      renderAvatarContent(document.getElementById("thread-avatar"), displayTitle, chat && chat.peerPhoto);
+      document.getElementById("thread-name").innerHTML = `${escapeHtml(displayTitle)}${badgeHtml(chat && chat.peerUsername)}`;
+      document.getElementById("thread-sub").textContent = handleText || "Chat";
+      const blockBtn = document.getElementById("thread-block-btn");
+      if (blockBtn) blockBtn.style.display = chat && !chat.isGroup && chat.peerUsername ? "flex" : "none";
+      if (unsubActiveMessages) unsubActiveMessages();
+      if (unsubPeerPresence) unsubPeerPresence();
+      stopActiveAudio();
+      renderMessageBubbles(threadId, msgsCache[threadId] || []); showScreen("thread");
+      if (!db || !navigator.onLine) return;
+      if (session.userId) update(ref(db, `users/${session.userId}/chats/${threadId}`), { unread: 0 }).catch(() => {});
+      if (chat && chat.peerUserId) {
+        unsubPeerPresence = onValue(ref(db, `presence/${chat.peerUserId}`), (snap) => {
+          peerOnline = Boolean(snap.exists() && snap.val().online);
+          document.getElementById("thread-sub").textContent = `${handleText} · ${peerOnline ? "Online" : "Offline"}`;
+          renderMessageBubbles(threadId, msgsCache[threadId] || []);
         });
-        saveState();
-        if (state.activeThread) renderMessages();
-      }, 450);
-    }
-
-    function markThreadSeen() {
-      const arr = state.msgs[state.activeThread] || [];
-      arr.forEach(m => { if (m.mine) m.status = "seen"; });
-      saveState();
-      renderMessages();
-      toast("Marked as seen (blue ✓✓)");
-    }
-
-    function openNewChat() {
-      document.getElementById("peer-input").value = "";
-      document.getElementById("new-chat-modal").classList.add("open");
-    }
-
-    function closeNewChat() {
-      document.getElementById("new-chat-modal").classList.remove("open");
-    }
-
-    function createPeerChat() {
-      const clean = normalizeHandle(document.getElementById("peer-input").value);
-      if (!clean) return toast("Enter a @username");
-      const id = "t_" + clean;
-      if (!state.chats.some(c => c.id === id)) {
-        state.chats.unshift({
-          id,
-          name: clean[0].toUpperCase() + clean.slice(1),
-          handle: "@" + clean,
-          time: "Now",
-          unread: 0,
-          last: "Thread opened"
+      }
+      unsubActiveMessages = onValue(ref(db, `threads/${threadId}/messages`), (snap) => {
+        if (activeChatId !== threadId) return;
+        const list = snap.exists() ? Object.entries(snap.val() || {}).map(([key, val]) => ({ id: key, ...val })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)) : [];
+        msgsCache[threadId] = list; persistAll(); renderMessageBubbles(threadId, list);
+        list.forEach((m) => {
+          if (m.senderId && m.senderId !== session.userId) {
+            const updates = {};
+            if (!m.delivered) updates[`threads/${threadId}/messages/${m.id}/delivered`] = true;
+            if (!m.seen) updates[`threads/${threadId}/messages/${m.id}/seen`] = true;
+            if (Object.keys(updates).length) update(ref(db), updates).catch(() => {});
+          }
         });
-        saveState();
-      }
-      closeNewChat();
-      openThread(id);
+      });
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    document.getElementById("thread-block-btn").addEventListener("click", () => { const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (chat && chat.peerUsername) blockPeer(chat.peerUsername); });
+    document.getElementById("back-to-chats").addEventListener("click", () => { activeChatId = null; stopActiveAudio(); if (unsubActiveMessages) unsubActiveMessages(); if (unsubPeerPresence) unsubPeerPresence(); renderChats(); showScreen("chats"); });
 
-    if (channel) {
-      channel.onmessage = (ev) => {
-        const data = ev.data || {};
-        if (data.type === "RIDEMSG" && Array.isArray(data.targets) && data.msg) {
-          data.targets.forEach(tid => appendMessageToThread(tid, { ...data.msg, mine: false }, data.msg.text));
-          saveState();
-          if (state.activeThread && data.targets.includes(state.activeThread)) renderMessages();
-          toast(`New message from ${data.msg.sender}`);
+    async function sendChatPayload({ text = "", imageData = null, audioData = null, durationSec = 0, type = "text", callType = null, outcome = null, label = null, targetThreadId = null }) {
+      const threadId = targetThreadId || activeChatId; if (!threadId || !session.userId) return;
+      const trimmed = (text || "").trim(); if (!trimmed && !imageData && !audioData && type !== "call") return;
+      const chat = chats.find((c) => c.id === threadId || c.threadId === threadId);
+      if (chat && isBlocked(chat.peerUsername)) { showToast("Unblock this user before sending messages."); return; }
+
+      const now = Date.now(), timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), msgId = "msg_" + now + "_" + Math.random().toString(36).slice(2, 6);
+      const msgPayload = { id: msgId, type, senderId: session.userId, senderUsername: session.username, text: trimmed, imageData: imageData || null, audioData: audioData || null, durationSec: durationSec || 0, callType: callType || null, outcome: outcome || null, label: label || null, time: timeStr, createdAt: now, delivered: Boolean(peerOnline && navigator.onLine), seen: false };
+      const previewText = type === "call" ? `📞 ${label || "Call"}` : audioData ? `🎙️ Voice note (${formatDuration(durationSec)})` : imageData ? (trimmed ? `📷 ${trimmed}` : "📷 Photo") : trimmed;
+
+      msgsCache[threadId] = [...(msgsCache[threadId] || []), msgPayload];
+      if (chat) { chat.lastMessage = previewText; chat.lastSenderId = session.userId; chat.time = timeStr; chat.updatedAt = now; }
+      persistAll(); if (activeChatId === threadId) renderMessageBubbles(threadId, msgsCache[threadId]); renderChats();
+
+      const queueItem = { threadId, msgId, msgPayload, peerUserId: chat ? chat.peerUserId : "", previewText };
+      if (!db || !navigator.onLine) { pendingQueue.push(queueItem); persistAll(); return; }
+      try {
+        await set(ref(db, `threads/${threadId}/messages/${msgId}`), msgPayload);
+        await update(ref(db, `users/${session.userId}/chats/${threadId}`), { lastMessage: previewText, lastSenderId: session.userId, time: timeStr, updatedAt: now, unread: 0 });
+        if (chat && chat.peerUserId) {
+          const peerSnap = await get(ref(db, `users/${chat.peerUserId}/chats/${threadId}`));
+          const prevUnread = peerSnap.exists() ? Number(peerSnap.val().unread || 0) : 0;
+          await set(ref(db, `users/${chat.peerUserId}/chats/${threadId}`), { threadId, peerUserId: session.userId, peerUsername: session.username, peerPhoto: session.photoData || null, peerName: `@${session.username}`, lastMessage: previewText, lastSenderId: session.userId, time: timeStr, updatedAt: now, unread: prevUnread + 1 });
         }
-      };
+      } catch (_) { pendingQueue.push(queueItem); persistAll(); }
     }
 
-    window.addEventListener("storage", (ev) => {
-      if (ev.key === KEYS.msgs || ev.key === KEYS.chats) {
-        loadState();
-        if (document.getElementById("screen-chats").classList.contains("active")) renderChats();
-        if (document.getElementById("screen-thread").classList.contains("active")) renderMessages();
+    async function flushPendingQueue() {
+      if (!db || !navigator.onLine || !pendingQueue.length) return;
+      const remaining = [];
+      for (const item of pendingQueue) {
+        try { await set(ref(db, `threads/${item.threadId}/messages/${item.msgId}`), item.msgPayload); await update(ref(db, `users/${session.userId}/chats/${item.threadId}`), { lastMessage: item.previewText || item.msgPayload.text || "", lastSenderId: session.userId, time: item.msgPayload.time, updatedAt: item.msgPayload.createdAt }); } catch (_) { remaining.push(item); }
       }
+      pendingQueue = remaining; persistAll();
+    }
+
+    document.getElementById("thread-form").addEventListener("submit", async (e) => { e.preventDefault(); const input = document.getElementById("thread-input"); const text = input.value; input.value = ""; await sendChatPayload({ text }); });
+    const chatPhotoInput = document.getElementById("chat-photo-input");
+    document.getElementById("attach-photo-btn").addEventListener("click", () => chatPhotoInput.click());
+    chatPhotoInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      try { const dataUrl = await compressImageFile(file); const caption = document.getElementById("thread-input").value; document.getElementById("thread-input").value = ""; await sendChatPayload({ text: caption, imageData: dataUrl }); } catch (_) { showToast("Could not load photo."); }
+      chatPhotoInput.value = "";
     });
 
-    loadState();
-    window.__splashTimer = setTimeout(enterApp, 800);
+    function pickVoiceMime() {
+      if (typeof MediaRecorder === "undefined") return "";
+      for (const m of ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"]) { if (MediaRecorder.isTypeSupported(m)) return m; }
+      return "";
+    }
+    function setRecordingUi(isRec) {
+      document.getElementById("recording-bar").style.display = isRec ? "flex" : "none";
+      document.getElementById("thread-input").style.display = isRec ? "none" : "block";
+      document.getElementById("voice-note-btn").style.display = isRec ? "none" : "flex";
+      document.getElementById("attach-photo-btn").style.display = isRec ? "none" : "flex";
+      document.getElementById("send-text-btn").style.display = isRec ? "none" : "block";
+    }
+
+    document.getElementById("voice-note-btn").addEventListener("click", async () => {
+      if (!activeChatId) return;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        voiceMimeType = pickVoiceMime();
+        mediaRecorder = voiceMimeType ? new MediaRecorder(stream, { mimeType: voiceMimeType }) : new MediaRecorder(stream);
+        voiceChunks = []; voiceSeconds = 0; voiceAction = "send";
+        document.getElementById("recording-timer").textContent = "0:00"; setRecordingUi(true);
+        mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) voiceChunks.push(ev.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop()); clearInterval(voiceTimerId); setRecordingUi(false);
+          if (voiceAction !== "send" || !voiceChunks.length) return;
+          const blob = new Blob(voiceChunks, { type: voiceMimeType || "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = () => sendChatPayload({ audioData: reader.result, durationSec: Math.max(1, voiceSeconds), type: "audio" });
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        voiceTimerId = setInterval(() => {
+          voiceSeconds += 1;
+          document.getElementById("recording-timer").textContent = formatDuration(voiceSeconds);
+          if (voiceSeconds >= MAX_VOICE_SECONDS && mediaRecorder && mediaRecorder.state !== "inactive") { mediaRecorder.stop(); showToast("Max voice note length reached (45s)."); }
+        }, 1000);
+      } catch (_) { showToast("Microphone permission denied."); }
+    });
+    document.getElementById("cancel-voice-btn").addEventListener("click", () => { voiceAction = "cancel"; if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop(); });
+    document.getElementById("send-voice-btn").addEventListener("click", () => { voiceAction = "send"; if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop(); });
+
+    async function flushIceCandidates() {
+      if (!pc || !pc.remoteDescription) return;
+      while (pendingRemoteCandidates.length) { const c = pendingRemoteCandidates.shift(); try { await pc.addIceCandidate(new RTCIceCandidate(c)); } catch (_) {} }
+    }
+
+    function listenForIncomingCalls() {
+      if (!db || !session.userId) return;
+      try {
+        if (unsubIncomingCalls) unsubIncomingCalls();
+        unsubIncomingCalls = onValue(ref(db, `incomingCalls/${session.userId}`), (snap) => {
+          const banner = document.getElementById("incoming-call-banner");
+          if (!snap.exists()) { banner.classList.remove("open"); currentIncomingCall = null; return; }
+          const call = snap.val();
+          if (!call || call.status !== "ringing" || isBlocked(call.fromUsername)) { banner.classList.remove("open"); return; }
+          currentIncomingCall = call;
+          document.getElementById("incoming-call-type").textContent = `Incoming ${call.callType || "Voice"} Call`;
+          document.getElementById("incoming-call-from").textContent = `@${call.fromUsername || "user"}`;
+          banner.classList.add("open"); sendBrowserAlert(`Incoming ${call.callType || "Voice"} Call`, `From @${call.fromUsername || "user"} on RîDE`);
+        });
+      } catch (_) {}
+    }
+
+    document.getElementById("decline-incoming-btn").addEventListener("click", async () => {
+      document.getElementById("incoming-call-banner").classList.remove("open");
+      if (currentIncomingCall && db) {
+        const call = currentIncomingCall;
+        try { await set(ref(db, `calls/${call.callRoomId}/declined`), true); await set(ref(db, `incomingCalls/${session.userId}`), null); } catch (_) {}
+        const tid = call.threadId || call.callRoomId || buildThreadId(session.userId, call.fromUserId || "peer");
+        sendChatPayload({ type: "call", callType: call.callType || "Voice", outcome: "declined", label: `Declined ${call.callType || "voice"} call`, targetThreadId: tid });
+      }
+      currentIncomingCall = null;
+    });
+
+    document.getElementById("accept-incoming-btn").addEventListener("click", async () => {
+      document.getElementById("incoming-call-banner").classList.remove("open");
+      if (currentIncomingCall) { const call = currentIncomingCall; currentIncomingCall = null; await answerCall(call); }
+    });
+
+    async function answerCall(call) {
+      const callRoomId = call.callRoomId;
+      activeCallType = call.callType || "Voice"; currentFacingMode = "user"; callConnected = false; callStartedAt = 0;
+      currentCallRoomId = callRoomId; currentCallThreadId = call.threadId || callRoomId; pendingRemoteCandidates = [];
+      document.getElementById("call-peer-title").textContent = `@${call.fromUsername || "user"}`;
+      document.getElementById("call-status-label").textContent = `${activeCallType} connecting...`;
+      document.getElementById("flip-camera-btn").style.display = activeCallType === "Video" ? "inline-block" : "none";
+      document.getElementById("call-overlay").classList.add("open");
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: activeCallType === "Video" ? { facingMode: currentFacingMode } : false });
+        const localVid = document.getElementById("local-video"); localVid.style.display = activeCallType === "Video" ? "block" : "none"; localVid.srcObject = localStream;
+        pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+        localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
+        pc.ontrack = (ev) => { document.getElementById("remote-video").srcObject = ev.streams[0]; callConnected = true; callStartedAt = Date.now(); document.getElementById("call-status-label").textContent = `${activeCallType} connected`; };
+        pc.onicecandidate = (ev) => { if (ev.candidate && db) push(ref(db, `calls/${callRoomId}/candidates/${session.userId}`), ev.candidate.toJSON()).catch(() => {}); };
+        const offerSnap = await get(ref(db, `calls/${callRoomId}/offer`));
+        if (!offerSnap.exists()) { document.getElementById("call-status-label").textContent = "Call offer expired"; return; }
+        await pc.setRemoteDescription(new RTCSessionDescription(offerSnap.val())); await flushIceCandidates();
+        const answer = await pc.createAnswer(); await pc.setLocalDescription(answer);
+        await set(ref(db, `calls/${callRoomId}/answer`), { type: answer.type, sdp: answer.sdp, from: session.userId });
+        await set(ref(db, `incomingCalls/${session.userId}`), null).catch(() => {});
+        if (call.fromUserId) {
+          if (unsubCallCandidates) unsubCallCandidates();
+          unsubCallCandidates = onValue(ref(db, `calls/${callRoomId}/candidates/${call.fromUserId}`), (cSnap) => {
+            if (!cSnap.exists()) return;
+            Object.values(cSnap.val() || {}).forEach((cand) => { if (pc && pc.remoteDescription) pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {}); else pendingRemoteCandidates.push(cand); });
+          });
+        }
+      } catch (_) { document.getElementById("call-status-label").textContent = `${activeCallType} call active (mic/camera unavailable)`; }
+    }
+
+    async function startCall(callType) {
+      if (!navigator.onLine) { showToast("Internet connection needed to start a call."); return; }
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId) || chats[0];
+      const peerLabel = chat ? chat.name : "@user", peerUserId = chat ? chat.peerUserId : "";
+      const threadId = (chat && (chat.threadId || chat.id)) || activeChatId || buildThreadId(session.userId, peerUserId || "peer");
+      const callRoomId = `${threadId}__${Date.now()}`;
+
+      activeCallType = callType; currentFacingMode = "user"; callConnected = false; callStartedAt = 0;
+      currentCallRoomId = callRoomId; currentCallThreadId = threadId; pendingRemoteCandidates = [];
+
+      document.getElementById("call-peer-title").textContent = peerLabel;
+      document.getElementById("call-status-label").textContent = `${callType} call connecting...`;
+      document.getElementById("flip-camera-btn").style.display = callType === "Video" ? "inline-block" : "none";
+      renderAvatarContent(document.getElementById("call-avatar"), peerLabel, chat && chat.peerPhoto);
+      document.getElementById("call-overlay").classList.add("open");
+
+      extraState.calls.unshift({ id: "c_" + Date.now(), target: peerLabel, type: callType, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      persistAll(); renderCalls();
+
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: callType === "Video" ? { facingMode: currentFacingMode } : false });
+        const localVid = document.getElementById("local-video"); localVid.style.display = callType === "Video" ? "block" : "none"; localVid.srcObject = localStream;
+        pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+        localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
+        pc.ontrack = (ev) => { document.getElementById("remote-video").srcObject = ev.streams[0]; callConnected = true; callStartedAt = Date.now(); document.getElementById("call-status-label").textContent = `${callType} connected`; };
+        if (db && callRoomId) {
+          const sigRef = ref(db, `calls/${callRoomId}`);
+          pc.onicecandidate = (ev) => { if (ev.candidate) push(ref(db, `calls/${callRoomId}/candidates/${session.userId}`), ev.candidate.toJSON()).catch(() => {}); };
+          const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+          await set(ref(db, `calls/${callRoomId}/offer`), { type: offer.type, sdp: offer.sdp, from: session.userId });
+          if (peerUserId) {
+            await set(ref(db, `incomingCalls/${peerUserId}`), { callRoomId, threadId, callType, fromUserId: session.userId, fromUsername: session.username, status: "ringing", createdAt: Date.now() }).catch(() => {});
+            if (unsubCallCandidates) unsubCallCandidates();
+            unsubCallCandidates = onValue(ref(db, `calls/${callRoomId}/candidates/${peerUserId}`), (cSnap) => {
+              if (!cSnap.exists()) return;
+              Object.values(cSnap.val() || {}).forEach((cand) => { if (pc && pc.remoteDescription) pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {}); else pendingRemoteCandidates.push(cand); });
+            });
+          }
+          if (unsubCallSignal) unsubCallSignal();
+          unsubCallSignal = onValue(sigRef, async (snap) => {
+            if (!snap.exists() || !pc) return;
+            const val = snap.val();
+            if (val.declined) { showToast("Call declined"); endCall("declined"); return; }
+            if (val.answer && !pc.currentRemoteDescription) {
+              await pc.setRemoteDescription(new RTCSessionDescription(val.answer)); await flushIceCandidates();
+              callConnected = true; callStartedAt = Date.now(); document.getElementById("call-status-label").textContent = `${callType} connected`;
+            }
+          });
+        }
+      } catch (_) { document.getElementById("call-status-label").textContent = `${callType} call active (mic/camera unavailable or blocked)`; }
+    }
+
+    document.getElementById("flip-camera-btn").addEventListener("click", async () => {
+      if (activeCallType !== "Video" || !pc) return;
+      const nextFacing = currentFacingMode === "user" ? "environment" : "user";
+      try {
+        const nextStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: nextFacing }, audio: false });
+        const nextTrack = nextStream.getVideoTracks()[0];
+        const sender = pc.getSenders().find((s) => s.track && s.track.kind === "video");
+        if (sender && nextTrack) await sender.replaceTrack(nextTrack);
+        if (localStream) { localStream.getVideoTracks().forEach((t) => t.stop()); localStream.removeTrack(...localStream.getVideoTracks()); localStream.addTrack(nextTrack); }
+        document.getElementById("local-video").srcObject = localStream; currentFacingMode = nextFacing;
+        showToast(nextFacing === "environment" ? "Back camera" : "Front camera");
+      } catch (_) { showToast("Could not switch camera on this device."); }
+    });
+
+    function endCall(forcedOutcome = null) {
+      const roomId = currentCallRoomId, threadId = currentCallThreadId, type = activeCallType;
+      const elapsedSec = callConnected && callStartedAt ? Math.max(1, Math.round((Date.now() - callStartedAt) / 1000)) : 0;
+      const outcome = forcedOutcome || (callConnected ? "answered" : "no_answer");
+      const label = outcome === "answered" ? `${type} call · ${formatDuration(elapsedSec)}` : outcome === "declined" ? `Declined ${type.toLowerCase()} call` : `No answer (${type.toLowerCase()} call)`;
+      if (unsubCallSignal) { unsubCallSignal(); unsubCallSignal = null; }
+      if (unsubCallCandidates) { unsubCallCandidates(); unsubCallCandidates = null; }
+      if (pc) { try { pc.close(); } catch (_) {} pc = null; }
+      if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
+      if (db && roomId && navigator.onLine) set(ref(db, `calls/${roomId}`), null).catch(() => {});
+      if (threadId && session.userId) sendChatPayload({ type: "call", callType: type, outcome, durationSec: elapsedSec, label, targetThreadId: threadId });
+      currentCallRoomId = null; currentCallThreadId = null; callConnected = false; callStartedAt = 0; pendingRemoteCandidates = []; isMuted = false;
+      document.getElementById("mute-call-btn").textContent = "🎙️"; document.getElementById("flip-camera-btn").style.display = "none"; document.getElementById("call-overlay").classList.remove("open");
+    }
+
+    document.getElementById("thread-voice-btn").addEventListener("click", () => startCall("Voice"));
+    document.getElementById("thread-video-btn").addEventListener("click", () => startCall("Video"));
+    document.getElementById("quick-voice-call-btn").addEventListener("click", () => startCall("Voice"));
+    document.getElementById("quick-video-call-btn").addEventListener("click", () => startCall("Video"));
+    document.getElementById("hangup-call-btn").addEventListener("click", () => endCall());
+    document.getElementById("mute-call-btn").addEventListener("click", () => { if (!localStream) return; isMuted = !isMuted; localStream.getAudioTracks().forEach((t) => { t.enabled = !isMuted; }); document.getElementById("mute-call-btn").textContent = isMuted ? "🔇" : "🎙️"; });
+
+    function renderUpdates() {
+      const strip = document.getElementById("status-strip"), feed = document.getElementById("status-feed");
+      renderPromoUI();
+      strip.innerHTML = extraState.statuses.map((s) => `<div class="status-chip-item"><div class="avatar ring" style="width:48px;height:48px;font-size:16px;">${escapeHtml((String(s.author || "R").replace(/^@/, "")[0] || "R").toUpperCase())}</div><span>${escapeHtml(s.author || "@rîde")}</span></div>`).join("");
+      feed.innerHTML = extraState.statuses.map((s) => `<div class="card"><p class="card-title"><span>${escapeHtml(s.author || "@rîde")}${badgeHtml(s.author)} <span style="font-size:12px;color:var(--muted);font-weight:400;">· ${escapeHtml(s.time || "")}</span></span></p><p class="card-desc">${escapeHtml(s.text || "")}</p></div>`).join("");
+    }
+    function renderCalls() {
+      document.getElementById("nav-calls-badge").textContent = String(extraState.calls.length);
+      const list = document.getElementById("call-logs-list");
+      list.innerHTML = extraState.calls.length ? extraState.calls.map((c) => `<div class="card"><p class="card-title">${escapeHtml(c.target)} (${escapeHtml(c.type)})</p><p class="card-desc">${escapeHtml(c.time)}</p></div>`).join("") : `<div class="card"><p class="card-desc">No call history yet.</p></div>`;
+    }
+    function renderCommunities() {
+      renderVipCommunities();
+      const groups = chats.filter((c) => c.isGroup), list = document.getElementById("groups-list");
+      list.innerHTML = groups.length ? groups.map((g) => `<div class="card"><p class="card-title">${escapeHtml(g.name)}</p><p class="card-desc">${escapeHtml(g.time)}</p></div>`).join("") : `<div class="card"><p class="card-desc">No free groups created yet.</p></div>`;
+    }
+
+    document.getElementById("post-status-btn").addEventListener("click", () => openAppModal("status"));
+    document.getElementById("create-group-btn").addEventListener("click", () => openAppModal("group"));
+    document.getElementById("edit-sponsor-btn").addEventListener("click", () => openAppModal("edit_sponsor"));
+    document.getElementById("grant-vip-btn").addEventListener("click", () => openAppModal("grant_vip"));
+
+    const profilePhotoInput = document.getElementById("profile-photo-input");
+    document.getElementById("change-photo-btn").addEventListener("click", () => profilePhotoInput.click());
+    profilePhotoInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      try { session.photoData = await compressImageFile(file, 320, 0.75); persistAll(); updateProfileUI(); if (db && session.userId && session.username && navigator.onLine) await registerPresenceAndProfile(); showToast("Profile picture updated"); } catch (_) { showToast("Could not update profile picture"); }
+      profilePhotoInput.value = "";
+    });
+    document.getElementById("change-username-btn").addEventListener("click", () => { document.getElementById("username-input").value = session.username || ""; validateUsernameInput(); showScreen("username"); });
+    document.getElementById("toggle-theme-btn").addEventListener("click", () => { session.theme = session.theme === "light" ? "dark" : "light"; persistAll(); applyTheme(); });
+    document.getElementById("chats-profile-btn").addEventListener("click", () => { showScreen("you"); updateProfileUI(); });
+    document.getElementById("flush-queue-btn").addEventListener("click", async () => { await flushPendingQueue(); showToast(pendingQueue.length ? `${pendingQueue.length} message(s) still queued` : "All offline messages synced!"); });
+
+    document.querySelectorAll(".nav-item").forEach((nav) => nav.addEventListener("click", () => {
+      const tab = nav.dataset.tab; showScreen(tab);
+      if (tab === "updates") renderUpdates(); if (tab === "calls") renderCalls(); if (tab === "communities") renderCommunities(); if (tab === "you") updateProfileUI();
+    }));
+    document.querySelectorAll(".pill-btn").forEach((btn) => btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter; document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active")); btn.classList.add("active"); renderChats();
+    }));
+    document.getElementById("chat-search").addEventListener("input", renderChats);
+
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    applyTheme(); updateProfileUI(); renderPromoUI(); renderChats(); renderUpdates(); renderCalls(); renderCommunities();
+    setSyncStatus(navigator.onLine ? "on" : "off"); initOneSignal(); initFirebase();
   </script>
 </body>
 </html>
