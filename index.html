@@ -76,7 +76,6 @@
     .ri-mark-text { font-size: 38px; font-weight: 900; letter-spacing: -1.5px; color: #ffffff; line-height: 1; user-select: none; }
     .ri-mark-small { width: 44px; height: 44px; border-radius: 13px; font-size: 20px; }
 
-    /* Brand Ribbon Emblem matching screenshot */
     .brand-ribbon-badge {
       width: 46px; height: 46px; border-radius: 14px;
       background: #1b122b;
@@ -121,343 +120,222 @@
     .username-status.err { color: #f87171; }
     .username-status.ok { color: var(--green-bright); }
 
-    /* Screenshot-matched Chats Header & List */
+    /* Chats Header & List */
     #chats-screen, .tab-screen { padding-bottom: 104px; }
-    .ride-top-header {
-      padding: 18px 16px 12px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .ride-brand-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      min-width: 0;
-    }
-    .ride-brand-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-    .ride-wordmark {
-      font-size: 31px;
-      line-height: 1.02;
-      font-weight: 500;
-      letter-spacing: 0.6px;
-      margin: 0;
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-    .ride-sub-status {
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 3px;
-      cursor: pointer;
-    }
-    .me-handle-pill {
-      color: var(--muted);
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .ride-top-header { padding: 18px 16px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .ride-brand-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .ride-brand-stack { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ride-wordmark { font-size: 31px; line-height: 1.02; font-weight: 500; letter-spacing: 0.6px; margin: 0; color: var(--text); font-family: Georgia, "Times New Roman", serif; }
+    .ride-sub-status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 5px; margin-top: 3px; cursor: pointer; }
+    .me-handle-pill { color: var(--muted); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
     .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 9.5px; font-weight: 900; flex-shrink: 0; }
     .pro-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(242, 180, 26, 0.18); color: var(--gold); border: 1px solid rgba(242, 180, 26, 0.4); }
 
     .new-chat-pill {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: none;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 2px;
+      background: var(--accent); color: var(--accent-ink); border: none;
+      border-radius: 999px; padding: 12px 22px; font-size: 15px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
       box-shadow: 0 6px 20px rgba(242, 180, 26, 0.16);
     }
 
-    /* Sponsored Card matching screenshot */
     .promo-banner {
-      margin: 6px 14px 14px;
-      padding: 15px 16px;
-      border-radius: 20px;
-      background: #170f26;
-      border: 1px solid #2b1d42;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
+      margin: 6px 14px 14px; padding: 15px 16px; border-radius: 20px;
+      background: #170f26; border: 1px solid #2b1d42;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
     }
-    body.light-mode .promo-banner {
-      background: var(--surface);
-      border-color: var(--border);
-    }
-    .promo-tag {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 5px;
-    }
-    .promo-text {
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.35;
-    }
-    .promo-cta {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent);
-      background: transparent;
-      border: none;
-      padding: 4px 2px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    body.light-mode .promo-banner { background: var(--surface); border-color: var(--border); }
+    .promo-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px; color: var(--accent); display: block; margin-bottom: 5px; }
+    .promo-text { font-size: 14.5px; font-weight: 500; color: var(--text); line-height: 1.35; }
+    .promo-cta { font-size: 15px; font-weight: 700; color: var(--accent); background: transparent; border: none; padding: 4px 2px; white-space: nowrap; flex-shrink: 0; }
 
     .search-wrap { padding: 0 14px 14px; }
-    .search-box {
-      width: 100%;
-      background: #150d24;
-      border: 1px solid #271a3d;
-      border-radius: 18px;
-      padding: 14px 16px;
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-    }
-    body.light-mode .search-box {
-      background: var(--surface);
-      border-color: var(--border);
-    }
+    .search-box { width: 100%; background: #150d24; border: 1px solid #271a3d; border-radius: 18px; padding: 14px 16px; color: var(--text); font-size: 15px; outline: none; }
+    body.light-mode .search-box { background: var(--surface); border-color: var(--border); }
     .search-box::placeholder { color: #8f84a6; }
 
-    .filter-pills {
-      display: flex;
-      gap: 10px;
-      padding: 0 14px 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .filter-pills { display: flex; gap: 10px; padding: 0 14px 12px; overflow-x: auto; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
-    .pill-btn {
-      flex: 0 0 auto;
-      background: #191029;
-      color: #d7cde8;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    body.light-mode .pill-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-    .pill-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-    }
+    .pill-btn { flex: 0 0 auto; background: #191029; color: #d7cde8; border: 1px solid transparent; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    body.light-mode .pill-btn { background: var(--surface); color: var(--muted); border-color: var(--border); }
+    .pill-btn.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 
-    .archived-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 18px 12px;
-      color: #a99ec0;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-    }
+    .archived-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px 12px; color: #a99ec0; font-size: 15px; font-weight: 500; cursor: pointer; }
     .archived-row.active { color: var(--accent); }
     .archived-left { display: flex; align-items: center; gap: 14px; }
 
-    .chat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 0 12px 12px;
-    }
-    .chat-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 15px;
-      border-radius: 22px;
-      background: #160e25;
-      border: 1px solid #25183b;
-      cursor: pointer;
-    }
-    body.light-mode .chat-item {
-      background: var(--surface);
-      border-color: var(--border);
-    }
+    .chat-list { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 12px; }
+    .chat-item { display: flex; align-items: center; gap: 14px; padding: 14px 15px; border-radius: 22px; background: #160e25; border: 1px solid #25183b; cursor: pointer; }
+    body.light-mode .chat-item { background: var(--surface); border-color: var(--border); }
     .chat-item:active { background: var(--surface-2); }
 
     .avatar {
       width: 52px; height: 52px; border-radius: 17px;
-      background: var(--avatar-bg);
-      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      background: var(--avatar-bg); border: 1.5px solid rgba(255, 255, 255, 0.08);
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; font-weight: 700; color: var(--avatar-ink);
       flex-shrink: 0; overflow: hidden;
     }
-    .avatar.unread-ring {
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 0 1px rgba(242, 180, 26, 0.25);
-    }
+    .avatar.unread-ring { border: 2px solid var(--accent); box-shadow: 0 0 0 1px rgba(242, 180, 26, 0.25); }
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar.ring { box-shadow: 0 0 0 2.5px var(--accent); }
 
     .chat-body { flex: 1; min-width: 0; }
     .chat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-    .chat-name {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .chat-name { font-size: 16.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 5px; }
     .chat-time { font-size: 13px; color: #9f94b6; flex-shrink: 0; font-variant-numeric: tabular-nums; }
     .chat-time.unread { color: var(--accent); font-weight: 700; }
     .chat-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .chat-preview { font-size: 14px; color: #a99ec0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .unread-badge {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 12px;
-      font-weight: 800;
-      min-width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 6px;
-      flex-shrink: 0;
-    }
+    .unread-badge { background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 800; min-width: 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; flex-shrink: 0; }
 
-    /* Floating Pill Bottom Nav matching screenshot */
-    .bottom-nav-wrap {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 456px;
-      z-index: 25;
-      pointer-events: none;
-    }
+    /* Floating Pill Bottom Nav */
+    .bottom-nav-wrap { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; z-index: 25; pointer-events: none; }
     .bottom-nav {
-      pointer-events: auto;
-      height: 70px;
-      background: rgba(24, 16, 40, 0.96);
-      backdrop-filter: blur(14px);
-      border: 1px solid #2e2047;
-      border-radius: 34px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 78px 1fr 1fr;
-      align-items: center;
-      padding: 0 8px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      pointer-events: auto; height: 70px; background: rgba(24, 16, 40, 0.96); backdrop-filter: blur(14px);
+      border: 1px solid #2e2047; border-radius: 34px; display: grid; grid-template-columns: 1fr 1fr 78px 1fr 1fr;
+      align-items: center; padding: 0 8px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
-    body.light-mode .bottom-nav {
-      background: rgba(255, 255, 255, 0.96);
-      border-color: var(--border);
-    }
-    .nav-item {
-      background: transparent;
-      border: none;
-      color: #c7bdda;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 500;
-      cursor: pointer;
-      position: relative;
-      padding: 6px 2px;
-    }
+    body.light-mode .bottom-nav { background: rgba(255, 255, 255, 0.96); border-color: var(--border); }
+    .nav-item { background: transparent; border: none; color: #c7bdda; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11.5px; font-weight: 500; cursor: pointer; position: relative; padding: 6px 2px; }
     body.light-mode .nav-item { color: var(--muted); }
     .nav-item.active { color: var(--text); font-weight: 700; }
     .nav-icon-wrap { position: relative; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
-
-    .nav-center-btn {
-      position: relative;
-      width: 66px;
-      height: 66px;
-      margin: -22px auto 0;
-      border-radius: 50%;
-      border: 4px solid var(--bg);
-      background: var(--accent);
-      color: var(--accent-ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(242, 180, 26, 0.35);
-    }
-    .nav-center-badge {
-      position: absolute;
-      top: -6px;
-      right: -2px;
-      background: #2b213d;
-      color: #ffffff;
-      border: 1.5px solid var(--bg);
-      font-size: 11px;
-      font-weight: 800;
-      min-width: 21px;
-      height: 21px;
-      border-radius: 999px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
-    }
-
-    .nav-pill-badge {
-      position: absolute;
-      top: -6px;
-      right: -13px;
-      background: #261a3b;
-      color: #ffffff;
-      border: 1px solid #3c2b5c;
-      font-size: 10.5px;
-      font-weight: 700;
-      min-width: 19px;
-      height: 19px;
-      border-radius: 999px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-    }
+    .nav-center-btn { position: relative; width: 66px; height: 66px; margin: -22px auto 0; border-radius: 50%; border: 4px solid var(--bg); background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: 0 10px 24px rgba(242, 180, 26, 0.35); }
+    .nav-center-badge { position: absolute; top: -6px; right: -2px; background: #2b213d; color: #ffffff; border: 1.5px solid var(--bg); font-size: 11px; font-weight: 800; min-width: 21px; height: 21px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 5px; }
+    .nav-pill-badge { position: absolute; top: -6px; right: -13px; background: #261a3b; color: #ffffff; border: 1px solid #3c2b5c; font-size: 10.5px; font-weight: 700; min-width: 19px; height: 19px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
     .nav-pill-badge.accent { background: var(--accent); color: var(--accent-ink); border: none; }
 
-    .tab-big-title { font-size: 32px; font-weight: 800; padding: 18px 16px 8px; margin: 0; letter-spacing: -0.4px; }
+    .tab-big-title { font-size: 34px; font-weight: 800; padding: 20px 16px 12px; margin: 0; letter-spacing: -0.5px; }
+
+    /* Updates / Statuses Matching Reference */
+    .updates-strip { display: flex; gap: 16px; padding: 4px 16px 14px; overflow-x: auto; scrollbar-width: none; }
+    .updates-strip::-webkit-scrollbar { display: none; }
+    .status-avatar-item { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 68px; flex-shrink: 0; cursor: pointer; }
+    .status-avatar-ring {
+      width: 58px; height: 58px; border-radius: 50%; padding: 2.5px;
+      background: linear-gradient(135deg, #f2b41a, #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .status-avatar-ring.mine { background: #3b2b59; }
+    .status-avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%; background: #6d4aff; color: #ffffff;
+      border: 2.5px solid var(--bg); display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; overflow: hidden;
+    }
+    .status-avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .status-avatar-label { font-size: 12px; color: var(--muted); max-width: 68px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+
+    .updates-sponsored-bar {
+      margin: 0 14px 16px; padding: 13px 16px; border-radius: 16px;
+      background: #170f26; border: 1px solid #2b1d42;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+    }
+    .updates-section-heading { font-size: 16px; font-weight: 700; color: var(--text); padding: 0 16px 10px; margin: 0; }
+
+    .recent-updates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 0 14px 20px;
+    }
+    .status-tile {
+      position: relative;
+      height: 224px;
+      border-radius: 22px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .status-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.62) 100%);
+      pointer-events: none;
+    }
+    .status-tile > * { position: relative; z-index: 1; }
+    .status-tile-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+    }
+    .status-tile-meta { font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.92); display: flex; align-items: center; gap: 5px; }
+    .status-tile-body { font-size: 18px; font-weight: 800; line-height: 1.24; color: #ffffff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); word-break: break-word; }
+    .status-tile-music {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(13, 8, 22, 0.68); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
+      padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--accent);
+      max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+
+    /* Fullscreen Status Composer Overlay (Matching Reference) */
+    #status-composer-overlay {
+      position: fixed; inset: 0; z-index: 85; display: none; flex-direction: column;
+      background: #663399; color: #ffffff; overflow: hidden;
+    }
+    #status-composer-overlay.open { display: flex; }
+    .composer-bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+    .composer-bg-photo.active { display: block; }
+    .composer-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.68) 100%); pointer-events: none; }
+    .composer-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 10px; }
+    .composer-close { background: rgba(0,0,0,0.28); border: none; color: #ffffff; width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+    .composer-heading { font-size: 18px; font-weight: 700; }
+    .composer-music-pill {
+      position: relative; z-index: 2; margin: 4px auto 0;
+      display: none; align-items: center; gap: 8px;
+      background: rgba(13, 8, 22, 0.72); border: 1px solid rgba(242, 180, 26, 0.55);
+      color: var(--accent); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .composer-music-pill.active { display: inline-flex; }
+    .composer-center { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 24px; }
+    .composer-textarea {
+      width: 100%; background: transparent; border: none; color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif; font-size: 32px; font-weight: 700;
+      line-height: 1.25; text-align: center; resize: none; outline: none;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.45);
+    }
+    .composer-textarea::placeholder { color: rgba(255, 255, 255, 0.86); }
+    .composer-bottom { position: relative; z-index: 2; padding: 14px 18px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .swatch-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .swatch-btn { width: 32px; height: 32px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.45); cursor: pointer; }
+    .swatch-btn.active { border-color: #ffffff; transform: scale(1.14); box-shadow: 0 0 0 2px rgba(0,0,0,0.35); }
+    .composer-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .mode-chip { background: rgba(13, 8, 22, 0.55); border: 1px solid rgba(255,255,255,0.2); color: #ffffff; border-radius: 14px; padding: 10px 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .mode-chip.active { background: #ffffff; color: #19102b; }
+    .composer-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .composer-note { font-size: 12px; line-height: 1.35; color: rgba(255,255,255,0.86); }
+    .share-status-btn { background: var(--accent); color: var(--accent-ink); border: none; border-radius: 999px; padding: 13px 24px; font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+
+    /* Status Viewer Overlay */
+    #status-viewer-overlay { position: fixed; inset: 0; z-index: 90; display: none; flex-direction: column; background: #0d0816; color: #ffffff; }
+    #status-viewer-overlay.open { display: flex; }
+    .viewer-progress-wrap { display: flex; gap: 5px; padding: 14px 14px 8px; position: relative; z-index: 2; }
+    .viewer-progress-track { flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28); overflow: hidden; }
+    .viewer-progress-fill { height: 100%; width: 0%; background: #ffffff; }
+    .viewer-header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 6px 16px; }
+    .viewer-body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+    .viewer-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0d0816; z-index: 0; }
+    .viewer-caption { position: relative; z-index: 2; font-size: 26px; font-weight: 800; line-height: 1.3; text-shadow: 0 3px 16px rgba(0,0,0,0.8); max-width: 400px; }
+    .viewer-music-card {
+      position: relative; z-index: 2; margin-top: 18px;
+      background: rgba(13, 8, 22, 0.78); border: 1px solid rgba(242, 180, 26, 0.55);
+      border-radius: 999px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13.5px; font-weight: 700; color: var(--accent);
+    }
+
+    /* Music Picker Modal */
+    .music-track-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+    .music-track-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+      cursor: pointer; text-align: left; color: var(--text);
+    }
+    .music-track-item.selected { border-color: var(--accent); background: rgba(242, 180, 26, 0.14); }
 
     /* Thread */
     #thread-screen { background: var(--thread-bg); }
@@ -479,16 +357,10 @@
     .tick-online { color: var(--green-bright); font-weight: 700; }
     .tick-offline { color: var(--muted); font-weight: 700; }
 
-    /* Call receipt bubble */
-    .call-receipt-bubble {
-      align-self: center; max-width: 88%; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 9px 14px; display: flex; align-items: center; gap: 10px;
-      cursor: pointer; font-size: 13px;
-    }
+    .call-receipt-bubble { align-self: center; max-width: 88%; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 9px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; }
     .call-receipt-bubble.missed { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
     .call-receipt-meta { font-size: 11px; color: var(--muted); }
 
-    /* Voice note bubble */
     .voice-note-row { display: flex; align-items: center; gap: 8px; min-width: 185px; }
     .voice-play-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
     .voice-bar { flex: 1; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
@@ -511,9 +383,6 @@
     .btn-sm-sec { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; }
     .btn-sm-danger { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.12); color: var(--danger); font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
     .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .status-strip { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 8px; }
-    .status-chip-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; flex-shrink: 0; cursor: pointer; }
-    .status-chip-item span { font-size: 11px; color: var(--muted); max-width: 66px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .profile-row { display: flex; align-items: center; gap: 14px; }
 
     /* Call Screen Overlay */
@@ -529,32 +398,13 @@
     .call-ctrl-btn.end { background: #ef4444; }
     .call-ctrl-btn.accept { background: #22c55e; color: #08150c; }
 
-    /* Incoming Call Banner */
-    #incoming-call-banner {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 440px;
-      background: var(--surface); border: 1.5px solid var(--accent); color: var(--text);
-      border-radius: 18px; padding: 12px 14px;
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      z-index: 95; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-    }
+    #incoming-call-banner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 440px; background: var(--surface); border: 1.5px solid var(--accent); color: var(--text); border-radius: 18px; padding: 12px 14px; display: none; align-items: center; justify-content: space-between; gap: 10px; z-index: 95; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
     #incoming-call-banner.open { display: flex; }
 
-    /* Toast */
-    #toast-banner {
-      position: fixed; top: 36px; left: 50%; transform: translateX(-50%) translateY(-16px);
-      max-width: calc(100% - 32px); width: 380px;
-      background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); border-left: 4px solid var(--accent);
-      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 99;
-    }
+    #toast-banner { position: fixed; top: 36px; left: 50%; transform: translateX(-50%) translateY(-16px); max-width: calc(100% - 32px); width: 380px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 99; }
     #toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 80; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 96; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
     .modal-title { font-size: 18px; font-weight: 700; margin: 0; }
@@ -638,7 +488,7 @@
       <button type="button" id="save-username-btn" class="primary-pill-btn muted-btn">Continue to RîDE</button>
     </section>
 
-    <!-- Chats Screen (Screenshot-matched layout) -->
+    <!-- Chats Screen -->
     <section id="chats-screen" class="screen">
       <div class="ride-top-header">
         <div class="ride-brand-left">
@@ -678,28 +528,25 @@
         <button type="button" class="pill-btn" data-filter="groups">Groups</button>
       </div>
       <div class="archived-row" id="archived-toggle">
-        <div class="archived-left">
-          <span style="font-size:16px;opacity:0.8;">📥</span>
-          <span id="archived-label">Archived</span>
-        </div>
+        <div class="archived-left"><span style="font-size:16px;opacity:0.8;">📥</span><span id="archived-label">Archived</span></div>
         <span id="archived-count">0</span>
       </div>
       <div id="chat-list" class="chat-list"></div>
     </section>
 
-    <!-- Updates Screen -->
+    <!-- Updates Screen (Reference-Matched Grid + Avatar Strip + Photo/Music Statuses) -->
     <section id="updates-screen" class="screen tab-screen">
       <h1 class="tab-big-title">Updates</h1>
-      <div class="tab-section">
-        <div class="status-strip" id="status-strip"></div>
-        <div id="updates-promo-card" class="card sponsored-card"></div>
-        <div class="card">
-          <p class="card-title">Post a Status Update</p>
-          <p class="card-desc">Live 24-hour status shared with everyone on RîDE (₦0 free sync).</p>
-          <button type="button" id="post-status-btn" class="btn-sm-accent">+ New Status</button>
+      <div class="updates-strip" id="status-strip"></div>
+      <div id="updates-promo-bar" class="updates-sponsored-bar" role="button" tabindex="0">
+        <div style="font-size:13.5px;line-height:1.3;">
+          <strong style="color:var(--accent);">Sponsored</strong>
+          <span style="color:var(--muted);"> · Promote your brand on RîDE</span>
         </div>
-        <div id="status-feed"></div>
+        <span style="color:var(--accent);font-weight:700;font-size:13.5px;white-space:nowrap;">Learn More</span>
       </div>
+      <h2 class="updates-section-heading">Recent updates</h2>
+      <div class="recent-updates-grid" id="status-feed"></div>
     </section>
 
     <!-- Calls Screen -->
@@ -758,10 +605,7 @@
         </div>
 
         <div class="card sponsored-card">
-          <p class="card-title">
-            <span>RîDE Pro & Verified ✓</span>
-            <span class="price-tag" id="pro-price-label">₦1,500 / mo</span>
-          </p>
+          <p class="card-title"><span>RîDE Pro & Verified ✓</span><span class="price-tag" id="pro-price-label">₦1,500 / mo</span></p>
           <p class="card-desc" id="pro-status-desc">Get a gold ✓ badge next to your @username, priority community access, and custom profile perks.</p>
           <button type="button" id="upgrade-pro-btn" class="btn-sm-accent">Upgrade to RîDE Pro</button>
         </div>
@@ -784,29 +628,14 @@
       </div>
     </section>
 
-    <!-- Floating Pill Bottom Navigation with Center Yellow Chats Button -->
+    <!-- Floating Pill Bottom Navigation -->
     <div id="main-bottom-nav" class="bottom-nav-wrap" style="display:none;">
       <nav class="bottom-nav" aria-label="Primary Navigation">
-        <button type="button" class="nav-item" data-tab="updates">
-          <div class="nav-icon-wrap">◎</div>
-          <span>Updates</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="calls">
-          <div class="nav-icon-wrap">📞<span class="nav-pill-badge" id="nav-calls-badge">0</span></div>
-          <span>Calls</span>
-        </button>
-        <button type="button" class="nav-center-btn active" data-tab="chats" aria-label="Chats">
-          <span>💬</span>
-          <span class="nav-center-badge" id="nav-unread-badge">0</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="communities">
-          <div class="nav-icon-wrap">👥</div>
-          <span>Communities</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="you">
-          <div class="nav-icon-wrap">👤</div>
-          <span>You</span>
-        </button>
+        <button type="button" class="nav-item" data-tab="updates"><div class="nav-icon-wrap">◎</div><span>Updates</span></button>
+        <button type="button" class="nav-item" data-tab="calls"><div class="nav-icon-wrap">📞<span class="nav-pill-badge" id="nav-calls-badge">0</span></div><span>Calls</span></button>
+        <button type="button" class="nav-center-btn active" data-tab="chats" aria-label="Chats"><span>💬</span><span class="nav-center-badge" id="nav-unread-badge">0</span></button>
+        <button type="button" class="nav-item" data-tab="communities"><div class="nav-icon-wrap">👥</div><span>Communities</span></button>
+        <button type="button" class="nav-item" data-tab="you"><div class="nav-icon-wrap">👤</div><span>You</span></button>
       </nav>
     </div>
 
@@ -840,6 +669,85 @@
       </form>
     </section>
 
+  </div>
+
+  <!-- Fullscreen Status Composer (Reference-Matched) -->
+  <div id="status-composer-overlay">
+    <img id="composer-bg-photo" class="composer-bg-photo" alt="Status photo preview" />
+    <div class="composer-scrim"></div>
+    <div class="composer-top">
+      <button type="button" id="close-status-composer" class="composer-close" aria-label="Close">✕</button>
+      <div class="composer-heading">New status</div>
+      <button type="button" id="clear-status-photo-btn" class="composer-close" style="display:none;font-size:13px;width:auto;padding:0 12px;" title="Remove photo">Remove photo</button>
+    </div>
+    <div id="composer-music-pill" class="composer-music-pill">
+      <span>🎵</span>
+      <span id="composer-music-label">No song selected</span>
+      <button type="button" id="clear-status-music-btn" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:900;">✕</button>
+    </div>
+    <div class="composer-center">
+      <textarea id="status-composer-text" class="composer-textarea" rows="4" maxlength="220" placeholder="What’s on your mind?"></textarea>
+    </div>
+    <div class="composer-bottom">
+      <div class="swatch-row" id="status-swatch-row">
+        <button type="button" class="swatch-btn active" data-color="#663399" style="background:#663399;"></button>
+        <button type="button" class="swatch-btn" data-color="#1b6b5a" style="background:#1b6b5a;"></button>
+        <button type="button" class="swatch-btn" data-color="#2c4fa3" style="background:#2c4fa3;"></button>
+        <button type="button" class="swatch-btn" data-color="#8b4d12" style="background:#8b4d12;"></button>
+        <button type="button" class="swatch-btn" data-color="#8a2846" style="background:#8a2846;"></button>
+      </div>
+      <div class="composer-modes">
+        <button type="button" class="mode-chip active" data-mode="text">Text</button>
+        <button type="button" class="mode-chip" data-mode="photo">Photo</button>
+        <button type="button" class="mode-chip" data-mode="video">Video</button>
+        <button type="button" class="mode-chip" data-mode="music">Music</button>
+      </div>
+      <input type="file" id="status-photo-input" accept="image/*" style="display:none;" />
+      <input type="file" id="status-audio-input" accept="audio/*" style="display:none;" />
+      <div class="composer-footer">
+        <div class="composer-note">Everyone on RîDE · 24 hours<br/>₦0 free sync</div>
+        <button type="button" id="share-status-btn" class="share-status-btn">Share status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Viewer Overlay -->
+  <div id="status-viewer-overlay">
+    <div class="viewer-progress-wrap">
+      <div class="viewer-progress-track"><div class="viewer-progress-fill" id="viewer-progress-fill"></div></div>
+    </div>
+    <div class="viewer-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="avatar" id="viewer-avatar" style="width:36px;height:36px;font-size:14px;border-radius:50%;">R</div>
+        <div>
+          <div id="viewer-author" style="font-size:14px;font-weight:700;">@user</div>
+          <div id="viewer-time" style="font-size:11px;color:rgba(255,255,255,0.75);">Just now</div>
+        </div>
+      </div>
+      <button type="button" id="close-status-viewer" class="composer-close" aria-label="Close">✕</button>
+    </div>
+    <div class="viewer-body" id="viewer-body">
+      <img id="viewer-photo" class="viewer-photo" style="display:none;" alt="Status photo" />
+      <div id="viewer-caption" class="viewer-caption"></div>
+      <div id="viewer-music-card" class="viewer-music-card" style="display:none;">
+        <span>🎵</span>
+        <span id="viewer-music-title">Track</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music Picker Modal -->
+  <div id="music-picker-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="modal-title">Add Music to Status</h3>
+      <p class="modal-desc">Pick a built-in vibe track or upload your own MP3/audio clip.</p>
+      <div class="music-track-list" id="music-track-list"></div>
+      <button type="button" id="upload-status-audio-btn" class="btn-sm-sec" style="margin-top:0;">📁 Upload Audio File (MP3 / M4A)</button>
+      <div class="modal-actions">
+        <button type="button" id="cancel-music-picker" class="btn-ghost">Cancel</button>
+        <button type="button" id="confirm-music-picker" class="btn-accent">Attach Song</button>
+      </div>
+    </div>
   </div>
 
   <!-- Call Screen Overlay -->
@@ -911,6 +819,13 @@
       ]
     };
 
+    const STATUS_MUSIC_PRESETS = [
+      { id: "afro_pulse", title: "Lagos Night Pulse", artist: "RîDE Studio", notes: [220, 277.18, 329.63, 369.99, 329.63, 277.18] },
+      { id: "chill_lofi", title: "Sunday Jollof Lo-Fi", artist: "RîDE Beats", notes: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63] },
+      { id: "matchday_hype", title: "Matchday Anthem", artist: "RîDE Arena", notes: [293.66, 440.0, 587.33, 440.0, 523.25, 587.33] },
+      { id: "sunset_drive", title: "Third Mainland Cruise", artist: "RîDE Synth", notes: [196.0, 246.94, 293.66, 392.0, 293.66, 246.94] }
+    ];
+
     const DAY_MS = 24 * 60 * 60 * 1000;
     const MAX_VOICE_SECONDS = 45;
 
@@ -978,7 +893,7 @@
     });
 
     let db = null, ref = null, set = null, get = null, update = null, push = null, onValue = null, onDisconnect = null;
-    const SESSION_KEY = "ride_session_v3", CACHE_KEY = "ride_chats_cache_v3", MSGS_CACHE_KEY = "ride_msgs_cache_v3", PENDING_QUEUE_KEY = "ride_pending_queue_v3", EXTRA_KEY = "ride_extra_v3";
+    const SESSION_KEY = "ride_session_v3", CACHE_KEY = "ride_chats_cache_v3", MSGS_CACHE_KEY = "ride_msgs_cache_v3", PENDING_QUEUE_KEY = "ride_pending_queue_v3", EXTRA_KEY = "ride_extra_v4";
 
     function safeReadJson(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; } }
 
@@ -990,7 +905,12 @@
     let msgsCache = safeReadJson(MSGS_CACHE_KEY, {});
     let pendingQueue = safeReadJson(PENDING_QUEUE_KEY, []);
     let extraState = safeReadJson(EXTRA_KEY, null) || {
-      statuses: [{ id: "st_1", author: "@rîde", text: "Welcome to RîDE ✨", time: "Now", createdAt: Date.now() }],
+      statuses: [
+        { id: "st_1", author: "@ada", text: "Sunday vibes only", bgColor: "#8a2846", photoData: null, music: null, time: "2h", createdAt: Date.now() - 2 * 3600 * 1000 },
+        { id: "st_2", author: "@tobi", text: "Match day. Who's watching?", bgColor: "#1b6b5a", photoData: null, music: { presetId: "matchday_hype", title: "Matchday Anthem · RîDE Arena" }, time: "4h", createdAt: Date.now() - 4 * 3600 * 1000 },
+        { id: "st_3", author: "@kemi", text: "New week, new goals", bgColor: "#2c4fa3", photoData: null, music: null, time: "6h", createdAt: Date.now() - 6 * 3600 * 1000 },
+        { id: "st_4", author: "@zee", text: "Jollof is ready", bgColor: "#8b4d12", photoData: null, music: { presetId: "chill_lofi", title: "Sunday Jollof Lo-Fi · RîDE Beats" }, time: "9h", createdAt: Date.now() - 9 * 3600 * 1000 }
+      ],
       calls: [],
       promo: { title: "SPONSORED", text: "VIP communities and RîDE Pro", cta: "Explore", targetTab: "communities", url: "" },
       verifiedHandles: {}
@@ -1007,6 +927,16 @@
 
     let mediaRecorder = null, voiceChunks = [], voiceTimerId = null, voiceSeconds = 0, voiceMimeType = "audio/webm", voiceAction = "send";
     let activeAudioEl = null, activeAudioId = null;
+
+    /* Status Composer & Music Synth State */
+    let composerBgColor = "#663399";
+    let composerPhotoData = null;
+    let composerMusic = null; // { presetId?, title, audioData? }
+    let selectedPresetId = STATUS_MUSIC_PRESETS[0].id;
+    let uploadedAudioData = null;
+    let statusAudioPlayer = null;
+    let synthInterval = null;
+    let viewerTimerId = null;
 
     function persistAll() {
       try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (_) {}
@@ -1040,6 +970,12 @@
     }
     function badgeHtml(handle) { return isUserVerified(handle) ? `<span class="verified-badge" title="Verified">✓</span>` : ""; }
     function formatDuration(sec) { const s = Math.max(0, Math.floor(sec || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+    function formatRelativeAge(createdAt) {
+      if (!createdAt) return "Now";
+      const diffHrs = Math.max(0, Math.floor((Date.now() - createdAt) / 3600000));
+      if (diffHrs < 1) return Math.max(1, Math.floor((Date.now() - createdAt) / 60000)) + "m";
+      return diffHrs + "h";
+    }
 
     function setSyncStatus(state) {
       const isOnline = state === "on" && navigator.onLine;
@@ -1050,7 +986,7 @@
       if (lbl) lbl.textContent = isOnline ? "Online" : "Offline";
     }
 
-    function compressImageFile(file, maxSize = 640, quality = 0.72) {
+    function compressImageFile(file, maxSize = 720, quality = 0.74) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -1117,18 +1053,228 @@
         unsubStatuses = onValue(ref(db, "statuses"), (snap) => {
           if (!snap.exists()) return;
           const now = Date.now();
-          extraState.statuses = Object.entries(snap.val() || {}).map(([id, val]) => ({ id, ...val })).filter((s) => !s.createdAt || now - s.createdAt < DAY_MS).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          const remote = Object.entries(snap.val() || {}).map(([id, val]) => ({ id, ...val })).filter((s) => !s.createdAt || now - s.createdAt < DAY_MS);
+          const mergedMap = new Map();
+          extraState.statuses.forEach((s) => mergedMap.set(s.id, s));
+          remote.forEach((s) => mergedMap.set(s.id, { ...mergedMap.get(s.id), ...s }));
+          extraState.statuses = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           persistAll(); renderUpdates();
         });
       } catch (_) {}
     }
 
-    async function publishStatusLive(text) {
-      const item = { id: "st_" + Date.now(), author: session.username ? `@${session.username}` : "@user", text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), createdAt: Date.now() };
-      extraState.statuses.unshift(item); persistAll(); renderUpdates();
-      if (db && navigator.onLine) { try { await set(ref(db, `statuses/${item.id}`), item); } catch (_) {} }
-      showToast("Status posted (24h)");
+    function stopStatusMusic() {
+      if (synthInterval) { clearInterval(synthInterval); synthInterval = null; }
+      if (statusAudioPlayer) { try { statusAudioPlayer.pause(); } catch (_) {} statusAudioPlayer = null; }
     }
+
+    function playStatusMusic(music) {
+      stopStatusMusic();
+      if (!music) return;
+      if (music.audioData) {
+        try {
+          statusAudioPlayer = new Audio(music.audioData);
+          statusAudioPlayer.loop = true;
+          statusAudioPlayer.play().catch(() => {});
+          return;
+        } catch (_) {}
+      }
+      const preset = STATUS_MUSIC_PRESETS.find((p) => p.id === music.presetId) || STATUS_MUSIC_PRESETS[0];
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        let step = 0;
+        const playTone = () => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = preset.notes[step % preset.notes.length];
+          gain.gain.setValueAtTime(0.05, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.36);
+          step++;
+        };
+        playTone();
+        synthInterval = setInterval(playTone, 420);
+        statusAudioPlayer = { pause: () => { try { ctx.close(); } catch (_) {} } };
+      } catch (_) {}
+    }
+
+    async function publishStatusLive({ text, bgColor, photoData, music }) {
+      const now = Date.now();
+      const item = {
+        id: "st_" + now,
+        author: session.username ? `@${session.username}` : "@user",
+        text: text || (photoData ? "" : "Shared a status"),
+        bgColor: bgColor || "#663399",
+        photoData: photoData || null,
+        music: music || null,
+        time: "Just now",
+        createdAt: now
+      };
+      extraState.statuses.unshift(item);
+      persistAll();
+      renderUpdates();
+      if (db && navigator.onLine) {
+        const cloudSafe = { ...item, music: item.music ? { presetId: item.music.presetId || null, title: item.music.title || "Track" } : null };
+        try { await set(ref(db, `statuses/${item.id}`), cloudSafe); } catch (_) {}
+      }
+      showToast("Status shared (24h)");
+    }
+
+    function openStatusComposer(initialMode = "text") {
+      composerBgColor = "#663399";
+      composerPhotoData = null;
+      composerMusic = null;
+      document.getElementById("status-composer-text").value = "";
+      document.getElementById("status-composer-overlay").style.backgroundColor = composerBgColor;
+      const bgImg = document.getElementById("composer-bg-photo");
+      bgImg.src = ""; bgImg.classList.remove("active");
+      document.getElementById("clear-status-photo-btn").style.display = "none";
+      document.getElementById("composer-music-pill").classList.remove("active");
+      document.querySelectorAll("#status-swatch-row .swatch-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      setComposerMode(initialMode);
+      document.getElementById("status-composer-overlay").classList.add("open");
+      if (initialMode === "photo") document.getElementById("status-photo-input").click();
+      if (initialMode === "music") openMusicPicker();
+    }
+
+    function setComposerMode(mode) {
+      document.querySelectorAll("#status-composer-overlay .mode-chip").forEach((btn) => btn.classList.toggle("active", btn.dataset.mode === mode));
+    }
+
+    function openMusicPicker() {
+      const list = document.getElementById("music-track-list");
+      list.innerHTML = STATUS_MUSIC_PRESETS.map((t) => `
+        <button type="button" class="music-track-item ${selectedPresetId === t.id && !uploadedAudioData ? "selected" : ""}" data-preset="${t.id}">
+          <div>
+            <div style="font-weight:700;font-size:14px;">🎵 ${escapeHtml(t.title)}</div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(t.artist)}</div>
+          </div>
+          <span class="price-tag">Preview</span>
+        </button>
+      `).join("");
+      list.querySelectorAll(".music-track-item").forEach((btn) => btn.addEventListener("click", () => {
+        selectedPresetId = btn.dataset.preset;
+        uploadedAudioData = null;
+        list.querySelectorAll(".music-track-item").forEach((b) => b.classList.toggle("selected", b === btn));
+        const preset = STATUS_MUSIC_PRESETS.find((p) => p.id === selectedPresetId);
+        playStatusMusic({ presetId: preset.id, title: preset.title });
+      }));
+      document.getElementById("music-picker-modal").classList.add("open");
+    }
+
+    function openStatusViewer(statusId) {
+      const idx = extraState.statuses.findIndex((s) => s.id === statusId);
+      const st = idx >= 0 ? extraState.statuses[idx] : extraState.statuses[0];
+      if (!st) return;
+      const overlay = document.getElementById("status-viewer-overlay");
+      overlay.style.backgroundColor = st.bgColor || "#0d0816";
+      renderAvatarContent(document.getElementById("viewer-avatar"), st.author, st.author === `@${session.username}` ? session.photoData : null);
+      document.getElementById("viewer-author").textContent = st.author || "@user";
+      document.getElementById("viewer-time").textContent = formatRelativeAge(st.createdAt) + " ago";
+      const photoEl = document.getElementById("viewer-photo");
+      if (st.photoData) { photoEl.src = st.photoData; photoEl.style.display = "block"; }
+      else { photoEl.src = ""; photoEl.style.display = "none"; }
+      document.getElementById("viewer-caption").textContent = st.text || "";
+      const musicCard = document.getElementById("viewer-music-card");
+      if (st.music && st.music.title) {
+        document.getElementById("viewer-music-title").textContent = st.music.title;
+        musicCard.style.display = "inline-flex";
+        playStatusMusic(st.music);
+      } else {
+        musicCard.style.display = "none";
+        stopStatusMusic();
+      }
+      const fill = document.getElementById("viewer-progress-fill");
+      fill.style.transition = "none"; fill.style.width = "0%";
+      overlay.classList.add("open");
+      requestAnimationFrame(() => { fill.style.transition = "width 7s linear"; fill.style.width = "100%"; });
+      clearTimeout(viewerTimerId);
+      viewerTimerId = setTimeout(() => closeStatusViewer(), 7000);
+    }
+
+    function closeStatusViewer() {
+      clearTimeout(viewerTimerId);
+      stopStatusMusic();
+      document.getElementById("status-viewer-overlay").classList.remove("open");
+    }
+
+    document.getElementById("close-status-composer").addEventListener("click", () => { stopStatusMusic(); document.getElementById("status-composer-overlay").classList.remove("open"); });
+    document.getElementById("close-status-viewer").addEventListener("click", closeStatusViewer);
+    document.querySelectorAll("#status-swatch-row .swatch-btn").forEach((btn) => btn.addEventListener("click", () => {
+      composerBgColor = btn.dataset.color;
+      document.getElementById("status-composer-overlay").style.backgroundColor = composerBgColor;
+      document.querySelectorAll("#status-swatch-row .swatch-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    }));
+    document.querySelectorAll("#status-composer-overlay .mode-chip").forEach((btn) => btn.addEventListener("click", () => {
+      const mode = btn.dataset.mode;
+      setComposerMode(mode);
+      if (mode === "photo") document.getElementById("status-photo-input").click();
+      else if (mode === "video") { showToast("Pick a photo or short clip — photo & music statuses sync fastest."); document.getElementById("status-photo-input").click(); }
+      else if (mode === "music") openMusicPicker();
+    }));
+
+    const statusPhotoInput = document.getElementById("status-photo-input");
+    statusPhotoInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      try {
+        composerPhotoData = await compressImageFile(file, 900, 0.78);
+        const bgImg = document.getElementById("composer-bg-photo");
+        bgImg.src = composerPhotoData; bgImg.classList.add("active");
+        document.getElementById("clear-status-photo-btn").style.display = "inline-block";
+        showToast("Photo attached to status");
+      } catch (_) { showToast("Could not load photo."); }
+      statusPhotoInput.value = "";
+    });
+    document.getElementById("clear-status-photo-btn").addEventListener("click", () => {
+      composerPhotoData = null;
+      const bgImg = document.getElementById("composer-bg-photo");
+      bgImg.src = ""; bgImg.classList.remove("active");
+      document.getElementById("clear-status-photo-btn").style.display = "none";
+    });
+
+    const statusAudioInput = document.getElementById("status-audio-input");
+    document.getElementById("upload-status-audio-btn").addEventListener("click", () => statusAudioInput.click());
+    statusAudioInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedAudioData = reader.result;
+        composerMusic = { title: file.name.replace(/\.[^.]+$/, ""), audioData: uploadedAudioData };
+        document.getElementById("composer-music-label").textContent = composerMusic.title;
+        document.getElementById("composer-music-pill").classList.add("active");
+        document.getElementById("music-picker-modal").classList.remove("open");
+        playStatusMusic(composerMusic);
+        showToast("Audio attached to status");
+      };
+      reader.readAsDataURL(file);
+      statusAudioInput.value = "";
+    });
+    document.getElementById("cancel-music-picker").addEventListener("click", () => { stopStatusMusic(); document.getElementById("music-picker-modal").classList.remove("open"); });
+    document.getElementById("confirm-music-picker").addEventListener("click", () => {
+      stopStatusMusic();
+      if (!uploadedAudioData) {
+        const preset = STATUS_MUSIC_PRESETS.find((p) => p.id === selectedPresetId) || STATUS_MUSIC_PRESETS[0];
+        composerMusic = { presetId: preset.id, title: `${preset.title} · ${preset.artist}` };
+      }
+      document.getElementById("composer-music-label").textContent = composerMusic.title;
+      document.getElementById("composer-music-pill").classList.add("active");
+      document.getElementById("music-picker-modal").classList.remove("open");
+    });
+    document.getElementById("clear-status-music-btn").addEventListener("click", () => {
+      composerMusic = null; uploadedAudioData = null; stopStatusMusic();
+      document.getElementById("composer-music-pill").classList.remove("active");
+    });
+    document.getElementById("share-status-btn").addEventListener("click", async () => {
+      const text = document.getElementById("status-composer-text").value.trim();
+      if (!text && !composerPhotoData && !composerMusic) { showToast("Write something, add a photo, or attach music."); return; }
+      stopStatusMusic();
+      await publishStatusLive({ text, bgColor: composerBgColor, photoData: composerPhotoData, music: composerMusic });
+      document.getElementById("status-composer-overlay").classList.remove("open");
+    });
 
     function startBlockedListener() {
       if (!db || !session.userId) return;
@@ -1340,10 +1486,9 @@
       if (bannerTag) bannerTag.textContent = (promo.title || "SPONSORED").toUpperCase();
       if (bannerText) bannerText.textContent = promo.text || "VIP communities and RîDE Pro";
       if (bannerCta) bannerCta.textContent = promo.cta || "Explore";
-      const updatesCard = document.getElementById("updates-promo-card");
-      if (updatesCard) {
-        updatesCard.innerHTML = `<p class="card-title"><span>📢 ${escapeHtml(promo.title || "Sponsored Spotlight")}</span><span class="price-tag">SPONSORED</span></p><p class="card-desc">${escapeHtml(promo.text || "Promote your brand, tournament, or channel on RîDE.")}</p><button type="button" class="btn-sm-accent" id="updates-promo-btn">${escapeHtml(promo.cta || "Learn More")}</button>`;
-        const btn = document.getElementById("updates-promo-btn"); if (btn) btn.addEventListener("click", handlePromoClick);
+      const updatesBar = document.getElementById("updates-promo-bar");
+      if (updatesBar) {
+        updatesBar.innerHTML = `<div style="font-size:13.5px;line-height:1.3;"><strong style="color:var(--accent);">${escapeHtml(promo.title || "Sponsored")}</strong><span style="color:var(--muted);"> · ${escapeHtml(promo.text || "Promote your brand on RîDE")}</span></div><span style="color:var(--accent);font-weight:700;font-size:13.5px;white-space:nowrap;">${escapeHtml(promo.cta || "Learn More")}</span>`;
       }
     }
 
@@ -1354,6 +1499,7 @@
       showScreen(targetTab); if (targetTab === "communities") renderVipCommunities();
     }
     document.getElementById("chats-promo-banner").addEventListener("click", handlePromoClick);
+    document.getElementById("updates-promo-bar").addEventListener("click", handlePromoClick);
 
     function startUserChatsListener() {
       if (!db || !session.userId) return;
@@ -1431,7 +1577,6 @@
       modalMode = mode; pendingVipItem = payload; modalFeedback.textContent = ""; modalFeedback.className = "username-status"; targetInput.value = "";
       const map = {
         add_user: ["Add by @username", "Enter the person's @username to start a chat.", "@", "enter_username"],
-        status: ["New Status Update", "Shared live on RîDE for 24 hours.", "✨", "What's on your mind?"],
         group: ["New Group", "Give your group a name.", "👥", "Group name"],
         edit_sponsor: ["Set Sponsored Update", "Enter sponsor text (or PIN:your_text to publish to Firebase).", "📢", "e.g. 2026:eFootball Season 2 — Join VIP!"],
         grant_vip: ["Grant Verified ✓", "Enter @username to grant a verified ✓ badge.", "✓", "username"],
@@ -1471,7 +1616,6 @@
         if (db && navigator.onLine) set(ref(db, `verifiedUsers/${u}`), true).catch(() => {});
         closeAppModal(); showToast(`Verified ✓ granted to @${u}`); return;
       }
-      if (modalMode === "status") { const text = targetInput.value.trim(); if (!text) return; await publishStatusLive(text); closeAppModal(); return; }
       if (modalMode === "group") {
         const name = targetInput.value.trim(); if (!name) return;
         const gid = "grp_" + Date.now();
@@ -1824,9 +1968,56 @@
     function renderUpdates() {
       const strip = document.getElementById("status-strip"), feed = document.getElementById("status-feed");
       renderPromoUI();
-      strip.innerHTML = extraState.statuses.map((s) => `<div class="status-chip-item"><div class="avatar ring" style="width:48px;height:48px;font-size:16px;">${escapeHtml((String(s.author || "R").replace(/^@/, "")[0] || "R").toUpperCase())}</div><span>${escapeHtml(s.author || "@rîde")}</span></div>`).join("");
-      feed.innerHTML = extraState.statuses.map((s) => `<div class="card"><p class="card-title"><span>${escapeHtml(s.author || "@rîde")}${badgeHtml(s.author)} <span style="font-size:12px;color:var(--muted);font-weight:400;">· ${escapeHtml(s.time || "")}</span></span></p><p class="card-desc">${escapeHtml(s.text || "")}</p></div>`).join("");
+
+      const myPhotoHtml = session.photoData ? `<img src="${session.photoData}" alt="Your status" />` : `+`;
+      const myChip = `
+        <div class="status-avatar-item" id="your-status-chip">
+          <div class="status-avatar-ring mine"><div class="status-avatar-inner">${myPhotoHtml}</div></div>
+          <span class="status-avatar-label">Your status</span>
+        </div>
+      `;
+
+      const seenAuthors = new Set();
+      const authorChips = extraState.statuses.filter((s) => {
+        const key = (s.author || "").toLowerCase();
+        if (!key || seenAuthors.has(key)) return false;
+        seenAuthors.add(key);
+        return true;
+      }).slice(0, 8).map((s) => {
+        const initial = (String(s.author || "R").replace(/^@/, "")[0] || "R").toUpperCase();
+        const av = s.author === `@${session.username}` && session.photoData ? `<img src="${session.photoData}" alt="${escapeHtml(s.author)}" />` : initial;
+        return `
+          <div class="status-avatar-item" data-status-id="${escapeHtml(s.id)}">
+            <div class="status-avatar-ring"><div class="status-avatar-inner">${av}</div></div>
+            <span class="status-avatar-label">${escapeHtml((s.author || "@user").replace(/^@/, ""))}</span>
+          </div>
+        `;
+      }).join("");
+      strip.innerHTML = myChip + authorChips;
+
+      const yourChip = document.getElementById("your-status-chip");
+      if (yourChip) yourChip.addEventListener("click", () => openStatusComposer("text"));
+      strip.querySelectorAll("[data-status-id]").forEach((el) => el.addEventListener("click", () => openStatusViewer(el.dataset.statusId)));
+
+      feed.innerHTML = extraState.statuses.map((s) => {
+        const bg = s.bgColor || "#663399";
+        const photoBg = s.photoData ? `<img src="${s.photoData}" class="status-tile-bg-img" alt="Status photo" />` : "";
+        const musicBadge = s.music && s.music.title ? `<div class="status-tile-music">🎵 ${escapeHtml(s.music.title)}</div>` : "";
+        const who = (s.author || "@user").replace(/^@/, "");
+        return `
+          <div class="status-tile" style="background:${escapeHtml(bg)};" data-status-id="${escapeHtml(s.id)}">
+            ${photoBg}
+            <div class="status-tile-meta">${escapeHtml(who)} · ${escapeHtml(formatRelativeAge(s.createdAt))}</div>
+            <div>
+              ${musicBadge}
+              <div class="status-tile-body">${escapeHtml(s.text || (s.photoData ? "📷 Photo" : ""))}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      feed.querySelectorAll(".status-tile").forEach((el) => el.addEventListener("click", () => openStatusViewer(el.dataset.statusId)));
     }
+
     function renderCalls() {
       const badge = document.getElementById("nav-calls-badge");
       badge.textContent = String(extraState.calls.length);
@@ -1840,7 +2031,6 @@
       list.innerHTML = groups.length ? groups.map((g) => `<div class="card"><p class="card-title">${escapeHtml(g.name)}</p><p class="card-desc">${escapeHtml(g.time)}</p></div>`).join("") : `<div class="card"><p class="card-desc">No free groups created yet.</p></div>`;
     }
 
-    document.getElementById("post-status-btn").addEventListener("click", () => openAppModal("status"));
     document.getElementById("create-group-btn").addEventListener("click", () => openAppModal("group"));
     document.getElementById("edit-sponsor-btn").addEventListener("click", () => openAppModal("edit_sponsor"));
     document.getElementById("grant-vip-btn").addEventListener("click", () => openAppModal("grant_vip"));
