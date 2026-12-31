@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#140d21" />
+  <meta name="theme-color" content="#0d0816" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="RîDE" />
@@ -12,22 +12,22 @@
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <style>
     :root {
-      --bg: #140d21;
-      --surface: #1d142e;
-      --surface-2: #2a1e40;
-      --border: #362752;
-      --text: #f3effa;
-      --muted: #a69bb8;
-      --accent: #f5b924;
+      --bg: #0d0816;
+      --surface: #1b122b;
+      --surface-2: #241838;
+      --border: #2f2048;
+      --text: #f4f0fb;
+      --muted: #b3a7c8;
+      --accent: #f2b41a;
       --accent-ink: #1a1204;
-      --avatar-bg: #c4b5fd;
-      --avatar-ink: #1c1330;
+      --avatar-bg: #c2b2f5;
+      --avatar-ink: #19102b;
       --green: #22c55e;
       --green-bright: #4ade80;
-      --thread-bg: #100a1b;
-      --in-bubble: #241938;
-      --out-bubble: #352254;
-      --gold: #f5b924;
+      --thread-bg: #0d0816;
+      --in-bubble: #1b122b;
+      --out-bubble: #2e1d4a;
+      --gold: #f2b41a;
       --danger: #ef4444;
     }
 
@@ -76,6 +76,16 @@
     .ri-mark-text { font-size: 38px; font-weight: 900; letter-spacing: -1.5px; color: #ffffff; line-height: 1; user-select: none; }
     .ri-mark-small { width: 44px; height: 44px; border-radius: 13px; font-size: 20px; }
 
+    /* Brand Ribbon Emblem matching screenshot */
+    .brand-ribbon-badge {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: #1b122b;
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(242, 180, 26, 0.15);
+    }
+
     /* Splash */
     #splash-screen { justify-content: space-between; align-items: center; padding: 64px 24px 36px; background: var(--bg); color: var(--text); cursor: pointer; }
     .splash-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
@@ -111,69 +121,343 @@
     .username-status.err { color: #f87171; }
     .username-status.ok { color: var(--green-bright); }
 
-    /* Gist-inspired Chats Header & List */
-    #chats-screen, .tab-screen { padding-bottom: 84px; }
-    .chats-header { padding: 14px 16px 6px; display: flex; justify-content: space-between; align-items: center; }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .gist-title-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px 8px; gap: 12px; }
-    .chats-big-title { font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -0.4px; }
-    .tab-big-title { font-size: 32px; font-weight: 800; padding: 18px 16px 8px; margin: 0; letter-spacing: -0.4px; }
+    /* Screenshot-matched Chats Header & List */
+    #chats-screen, .tab-screen { padding-bottom: 104px; }
+    .ride-top-header {
+      padding: 18px 16px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ride-brand-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+    .ride-brand-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .ride-wordmark {
+      font-size: 31px;
+      line-height: 1.02;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      margin: 0;
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .ride-sub-status {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      cursor: pointer;
+    }
+    .me-handle-pill {
+      color: var(--muted);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 9.5px; font-weight: 900; flex-shrink: 0; }
+    .pro-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(242, 180, 26, 0.18); color: var(--gold); border: 1px solid rgba(242, 180, 26, 0.4); }
+
     .new-chat-pill {
-      background: var(--accent); color: var(--accent-ink); border: none;
-      border-radius: 16px; padding: 10px 16px; font-size: 14px; font-weight: 800;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+      box-shadow: 0 6px 20px rgba(242, 180, 26, 0.16);
     }
 
-    .me-handle-bar { padding: 0 16px 10px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
-    .me-handle-pill { color: var(--avatar-bg); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
-    .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 900; flex-shrink: 0; }
-    .pro-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(245, 185, 36, 0.18); color: var(--gold); border: 1px solid rgba(245, 185, 36, 0.4); }
+    /* Sponsored Card matching screenshot */
+    .promo-banner {
+      margin: 6px 14px 14px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: #170f26;
+      border: 1px solid #2b1d42;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    body.light-mode .promo-banner {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    .promo-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 5px;
+    }
+    .promo-text {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .promo-cta {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
-    .promo-banner { margin: 0 16px 12px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
-    .promo-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); display: block; margin-bottom: 2px; }
-    .promo-text { font-size: 12px; color: var(--text); line-height: 1.35; }
-    .promo-cta { font-size: 11px; font-weight: 800; padding: 6px 11px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); white-space: nowrap; flex-shrink: 0; }
+    .search-wrap { padding: 0 14px 14px; }
+    .search-box {
+      width: 100%;
+      background: #150d24;
+      border: 1px solid #271a3d;
+      border-radius: 18px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    body.light-mode .search-box {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    .search-box::placeholder { color: #8f84a6; }
 
-    .search-wrap { padding: 0 16px 10px; }
-    .search-box { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: var(--text); font-size: 15px; outline: none; }
-    .filter-pills { display: flex; gap: 8px; padding: 0 16px 8px; overflow-x: auto; scrollbar-width: none; }
+    .filter-pills {
+      display: flex;
+      gap: 10px;
+      padding: 0 14px 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
     .filter-pills::-webkit-scrollbar { display: none; }
-    .pill-btn { flex: 0 0 auto; background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .pill-btn.active { background: rgba(245, 185, 36, 0.16); color: var(--accent); border-color: rgba(245, 185, 36, 0.45); }
-    .archived-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .pill-btn {
+      flex: 0 0 auto;
+      background: #191029;
+      color: #d7cde8;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.light-mode .pill-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .archived-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px 12px;
+      color: #a99ec0;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
     .archived-row.active { color: var(--accent); }
     .archived-left { display: flex; align-items: center; gap: 14px; }
 
-    .chat-list { display: flex; flex-direction: column; }
-    .chat-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; cursor: pointer; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-    body.light-mode .chat-item { border-bottom-color: rgba(0, 0, 0, 0.06); }
-    .chat-item:active { background: var(--surface); }
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 12px 12px;
+    }
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 15px;
+      border-radius: 22px;
+      background: #160e25;
+      border: 1px solid #25183b;
+      cursor: pointer;
+    }
+    body.light-mode .chat-item {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    .chat-item:active { background: var(--surface-2); }
 
     .avatar {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: var(--avatar-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+      width: 52px; height: 52px; border-radius: 17px;
+      background: var(--avatar-bg);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
       display: flex; align-items: center; justify-content: center;
-      font-size: 19px; font-weight: 800; color: var(--avatar-ink);
+      font-size: 20px; font-weight: 700; color: var(--avatar-ink);
       flex-shrink: 0; overflow: hidden;
+    }
+    .avatar.unread-ring {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 1px rgba(242, 180, 26, 0.25);
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar.ring { box-shadow: 0 0 0 2.5px var(--accent); }
 
     .chat-body { flex: 1; min-width: 0; }
-    .chat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 3px; }
-    .chat-name { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 5px; }
-    .chat-time { font-size: 11.5px; color: var(--muted); flex-shrink: 0; }
+    .chat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .chat-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chat-time { font-size: 13px; color: #9f94b6; flex-shrink: 0; font-variant-numeric: tabular-nums; }
     .chat-time.unread { color: var(--accent); font-weight: 700; }
     .chat-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .chat-preview { font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .unread-badge { background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; flex-shrink: 0; }
+    .chat-preview { font-size: 14px; color: #a99ec0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .unread-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      flex-shrink: 0;
+    }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: 68px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 25; }
-    .nav-item { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer; position: relative; }
-    .nav-item.active { color: var(--accent); }
-    .nav-icon-wrap { position: relative; font-size: 18px; line-height: 1; }
-    .nav-pill-badge { position: absolute; top: -5px; right: -11px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 999px; }
+    /* Floating Pill Bottom Nav matching screenshot */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 456px;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .bottom-nav {
+      pointer-events: auto;
+      height: 70px;
+      background: rgba(24, 16, 40, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid #2e2047;
+      border-radius: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 78px 1fr 1fr;
+      align-items: center;
+      padding: 0 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    body.light-mode .bottom-nav {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: var(--border);
+    }
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: #c7bdda;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      padding: 6px 2px;
+    }
+    body.light-mode .nav-item { color: var(--muted); }
+    .nav-item.active { color: var(--text); font-weight: 700; }
+    .nav-icon-wrap { position: relative; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+
+    .nav-center-btn {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      margin: -22px auto 0;
+      border-radius: 50%;
+      border: 4px solid var(--bg);
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(242, 180, 26, 0.35);
+    }
+    .nav-center-badge {
+      position: absolute;
+      top: -6px;
+      right: -2px;
+      background: #2b213d;
+      color: #ffffff;
+      border: 1.5px solid var(--bg);
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .nav-pill-badge {
+      position: absolute;
+      top: -6px;
+      right: -13px;
+      background: #261a3b;
+      color: #ffffff;
+      border: 1px solid #3c2b5c;
+      font-size: 10.5px;
+      font-weight: 700;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
     .nav-pill-badge.accent { background: var(--accent); color: var(--accent-ink); border: none; }
+
+    .tab-big-title { font-size: 32px; font-weight: 800; padding: 18px 16px 8px; margin: 0; letter-spacing: -0.4px; }
 
     /* Thread */
     #thread-screen { background: var(--thread-bg); }
@@ -218,11 +502,11 @@
     .send-circle { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
 
     .tab-section { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
-    .card.sponsored-card { border-color: rgba(245, 185, 36, 0.4); background: linear-gradient(180deg, rgba(245, 185, 36, 0.08), var(--surface)); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+    .card.sponsored-card { border-color: rgba(242, 180, 26, 0.4); background: linear-gradient(180deg, rgba(242, 180, 26, 0.08), var(--surface)); }
     .card-title { margin: 0 0 6px; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .card-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .price-tag { font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(245, 185, 36, 0.14); padding: 3px 9px; border-radius: 999px; }
+    .price-tag { font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(242, 180, 26, 0.14); padding: 3px 9px; border-radius: 999px; }
     .btn-sm-accent { margin-top: 10px; padding: 10px 14px; border-radius: 12px; border: none; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 13px; cursor: pointer; width: 100%; }
     .btn-sm-sec { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; }
     .btn-sm-danger { margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.12); color: var(--danger); font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
@@ -233,7 +517,7 @@
     .profile-row { display: flex; align-items: center; gap: 14px; }
 
     /* Call Screen Overlay */
-    #call-overlay { position: fixed; inset: 0; background: #100a1b; color: #ffffff; z-index: 75; display: none; flex-direction: column; justify-content: space-between; padding: 36px 24px 42px; }
+    #call-overlay { position: fixed; inset: 0; background: #0d0816; color: #ffffff; z-index: 75; display: none; flex-direction: column; justify-content: space-between; padding: 36px 24px 42px; }
     #call-overlay.open { display: flex; }
     .call-top-info { text-align: center; margin-top: 24px; }
     .call-peer-name { font-size: 26px; font-weight: 800; margin: 14px 0 6px; }
@@ -287,7 +571,7 @@
     .sync-dot.on { display: block; color: var(--accent); }
     .sync-dot.off { display: block; color: #f59e0b; }
 
-    .invite-link-box { font-size: 12px; color: var(--accent); background: var(--surface-2); border: 1px dashed rgba(245, 185, 36, 0.45); border-radius: 10px; padding: 8px 10px; margin-top: 8px; word-break: break-all; }
+    .invite-link-box { font-size: 12px; color: var(--accent); background: var(--surface-2); border: 1px dashed rgba(242, 180, 26, 0.45); border-radius: 10px; padding: 8px 10px; margin-top: 8px; word-break: break-all; }
   </style>
 </head>
 <body>
@@ -354,29 +638,32 @@
       <button type="button" id="save-username-btn" class="primary-pill-btn muted-btn">Continue to RîDE</button>
     </section>
 
-    <!-- Chats Screen (Gist-inspired layout) -->
+    <!-- Chats Screen (Screenshot-matched layout) -->
     <section id="chats-screen" class="screen">
-      <div class="chats-header">
-        <button type="button" id="chats-close-btn" class="circle-btn" aria-label="Updates">✕</button>
-        <div class="header-actions">
-          <button type="button" id="chats-theme-btn" class="circle-btn" aria-label="Theme">🌓</button>
-          <button type="button" id="chats-share-btn" class="circle-btn" aria-label="Share">↑</button>
-          <button type="button" id="chats-profile-btn" class="circle-btn" aria-label="Profile">⋯</button>
+      <div class="ride-top-header">
+        <div class="ride-brand-left">
+          <div class="brand-ribbon-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <path d="M9 26C9 15 14.5 9 23 7" stroke="#f2b41a" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M15 26C15 18 18.8 14 25 12.5" stroke="#f2b41a" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="ride-brand-stack">
+            <h1 class="ride-wordmark">RîDE</h1>
+            <div class="ride-sub-status" id="header-profile-trigger" title="Tap to open profile & settings">
+              <span id="my-username-display" class="me-handle-pill">@user</span>
+              <span>·</span>
+              <span id="my-online-label">Online</span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="gist-title-row">
-        <h1 class="chats-big-title">RîDE</h1>
         <button type="button" id="new-chat-btn" class="new-chat-pill">New chat</button>
-      </div>
-      <div class="me-handle-bar">
-        <span>Signed in as <strong id="my-username-display" class="me-handle-pill">@user</strong></span>
-        <span id="my-online-label">Online</span>
       </div>
 
       <div id="chats-promo-banner" class="promo-banner" role="button" tabindex="0">
         <div>
-          <span class="promo-tag">Sponsored Spotlight</span>
-          <div id="chats-promo-text" class="promo-text">Host paid VIP communities or upgrade to RîDE Pro.</div>
+          <span class="promo-tag" id="chats-promo-tag">SPONSORED</span>
+          <div id="chats-promo-text" class="promo-text">VIP communities and RîDE Pro</div>
         </div>
         <span id="chats-promo-cta" class="promo-cta">Explore</span>
       </div>
@@ -391,7 +678,10 @@
         <button type="button" class="pill-btn" data-filter="groups">Groups</button>
       </div>
       <div class="archived-row" id="archived-toggle">
-        <div class="archived-left"><span>📥</span><span id="archived-label">Archived</span></div>
+        <div class="archived-left">
+          <span style="font-size:16px;opacity:0.8;">📥</span>
+          <span id="archived-label">Archived</span>
+        </div>
         <span id="archived-count">0</span>
       </div>
       <div id="chat-list" class="chat-list"></div>
@@ -494,20 +784,37 @@
       </div>
     </section>
 
-    <!-- Shared Bottom Navigation -->
-    <nav id="main-bottom-nav" class="bottom-nav" aria-label="Primary Navigation" style="display:none;">
-      <button type="button" class="nav-item" data-tab="updates"><div class="nav-icon-wrap">◎</div><span>Updates</span></button>
-      <button type="button" class="nav-item" data-tab="calls"><div class="nav-icon-wrap">📞<span class="nav-pill-badge" id="nav-calls-badge">0</span></div><span>Calls</span></button>
-      <button type="button" class="nav-item" data-tab="communities"><div class="nav-icon-wrap">👥</div><span>Communities</span></button>
-      <button type="button" class="nav-item active" data-tab="chats"><div class="nav-icon-wrap">💬<span class="nav-pill-badge accent" id="nav-unread-badge">0</span></div><span>Chats</span></button>
-      <button type="button" class="nav-item" data-tab="you"><div class="nav-icon-wrap">👤</div><span>You</span></button>
-    </nav>
+    <!-- Floating Pill Bottom Navigation with Center Yellow Chats Button -->
+    <div id="main-bottom-nav" class="bottom-nav-wrap" style="display:none;">
+      <nav class="bottom-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-item" data-tab="updates">
+          <div class="nav-icon-wrap">◎</div>
+          <span>Updates</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="calls">
+          <div class="nav-icon-wrap">📞<span class="nav-pill-badge" id="nav-calls-badge">0</span></div>
+          <span>Calls</span>
+        </button>
+        <button type="button" class="nav-center-btn active" data-tab="chats" aria-label="Chats">
+          <span>💬</span>
+          <span class="nav-center-badge" id="nav-unread-badge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="communities">
+          <div class="nav-icon-wrap">👥</div>
+          <span>Communities</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="you">
+          <div class="nav-icon-wrap">👤</div>
+          <span>You</span>
+        </button>
+      </nav>
+    </div>
 
     <!-- Chat Thread Screen -->
     <section id="thread-screen" class="screen">
       <div class="thread-header">
         <button type="button" id="back-to-chats" class="back-link-btn" aria-label="Back to chats">←</button>
-        <div id="thread-avatar" class="avatar" style="width:38px;height:38px;font-size:16px;">R</div>
+        <div id="thread-avatar" class="avatar" style="width:38px;height:38px;font-size:16px;border-radius:12px;">R</div>
         <div class="thread-meta">
           <div id="thread-name" class="thread-title">Chat</div>
           <div id="thread-sub" class="thread-sub">@username</div>
@@ -609,14 +916,14 @@
 
     function mountPwaManifest() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="512" height="512" rx="128" fill="url(#g)"/><text x="256" y="330" text-anchor="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="220" font-weight="900">Rî</text></svg>`;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c2b2f5"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="512" height="512" rx="128" fill="url(#g)"/><text x="256" y="330" text-anchor="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="220" font-weight="900">Rî</text></svg>`;
         const iconUrl = `data:image/svg+xml,${encodeURIComponent(iconSvg)}`;
         const appleIcon = document.createElement("link");
         appleIcon.rel = "apple-touch-icon"; appleIcon.href = iconUrl;
         document.head.appendChild(appleIcon);
         const manifest = {
           name: "RîDE", short_name: "RîDE", start_url: "./", display: "standalone",
-          background_color: "#140d21", theme_color: "#140d21",
+          background_color: "#0d0816", theme_color: "#0d0816",
           icons: [{ src: iconUrl, sizes: "192x192 512x512", type: "image/svg+xml", purpose: "any maskable" }]
         };
         const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
@@ -685,7 +992,7 @@
     let extraState = safeReadJson(EXTRA_KEY, null) || {
       statuses: [{ id: "st_1", author: "@rîde", text: "Welcome to RîDE ✨", time: "Now", createdAt: Date.now() }],
       calls: [],
-      promo: { title: "Sponsored Spotlight", text: "Host paid VIP communities or upgrade to RîDE Pro.", cta: "Explore", targetTab: "communities", url: "" },
+      promo: { title: "SPONSORED", text: "VIP communities and RîDE Pro", cta: "Explore", targetTab: "communities", url: "" },
       verifiedHandles: {}
     };
     extraState.verifiedHandles = extraState.verifiedHandles || {};
@@ -889,9 +1196,7 @@
 
     document.getElementById("copy-invite-link-btn").addEventListener("click", copyMyInviteLink);
     document.getElementById("share-ride-btn").addEventListener("click", shareRideApp);
-    document.getElementById("chats-share-btn").addEventListener("click", shareRideApp);
-    document.getElementById("chats-close-btn").addEventListener("click", () => { showScreen("updates"); renderUpdates(); });
-    document.getElementById("chats-theme-btn").addEventListener("click", () => { session.theme = session.theme === "light" ? "dark" : "light"; persistAll(); applyTheme(); });
+    document.getElementById("header-profile-trigger").addEventListener("click", () => { showScreen("you"); updateProfileUI(); });
 
     const screens = { splash: document.getElementById("splash-screen"), welcome: document.getElementById("welcome-screen"), username: document.getElementById("username-screen"), chats: document.getElementById("chats-screen"), updates: document.getElementById("updates-screen"), calls: document.getElementById("calls-screen"), communities: document.getElementById("communities-screen"), you: document.getElementById("you-screen"), thread: document.getElementById("thread-screen") };
     const tabScreens = ["chats", "updates", "calls", "communities", "you"];
@@ -900,8 +1205,11 @@
       Object.values(screens).forEach((el) => el.classList.remove("active"));
       if (screens[name]) screens[name].classList.add("active");
       const nav = document.getElementById("main-bottom-nav");
-      nav.style.display = tabScreens.includes(name) ? "grid" : "none";
-      if (tabScreens.includes(name)) { activeTab = name; document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.tab === name)); }
+      nav.style.display = tabScreens.includes(name) ? "block" : "none";
+      if (tabScreens.includes(name)) {
+        activeTab = name;
+        document.querySelectorAll(".bottom-nav [data-tab]").forEach((n) => n.classList.toggle("active", n.dataset.tab === name));
+      }
     }
 
     function finishSplash() {
@@ -1027,8 +1335,10 @@
 
     function renderPromoUI() {
       const promo = extraState.promo || {};
+      const bannerTag = document.getElementById("chats-promo-tag");
       const bannerText = document.getElementById("chats-promo-text"), bannerCta = document.getElementById("chats-promo-cta");
-      if (bannerText) bannerText.textContent = promo.text || "Host paid VIP communities or upgrade to RîDE Pro.";
+      if (bannerTag) bannerTag.textContent = (promo.title || "SPONSORED").toUpperCase();
+      if (bannerText) bannerText.textContent = promo.text || "VIP communities and RîDE Pro";
       if (bannerCta) bannerCta.textContent = promo.cta || "Explore";
       const updatesCard = document.getElementById("updates-promo-card");
       if (updatesCard) {
@@ -1095,8 +1405,21 @@
       }
 
       chatListEl.innerHTML = filtered.map((c) => {
+        const hasUnread = c.unread > 0;
         const avHtml = c.peerPhoto ? `<img src="${c.peerPhoto}" alt="${escapeHtml(c.name)}" />` : escapeHtml(c.emoji);
-        return `<div class="chat-item" data-id="${escapeHtml(c.id)}"><div class="avatar">${avHtml}</div><div class="chat-body"><div class="chat-top"><span class="chat-name">${escapeHtml(c.name)}${badgeHtml(c.peerUsername || c.name)}</span><span class="chat-time ${c.unread > 0 ? "unread" : ""}">${escapeHtml(c.time)}</span></div><div class="chat-bottom"><span class="chat-preview">${escapeHtml(c.lastMessage || "Tap to chat")}</span>${c.unread > 0 ? `<span class="unread-badge">${c.unread}</span>` : ""}</div></div></div>`;
+        return `<div class="chat-item" data-id="${escapeHtml(c.id)}">
+          <div class="avatar ${hasUnread ? "unread-ring" : ""}">${avHtml}</div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <span class="chat-name">${escapeHtml(c.name)}${badgeHtml(c.peerUsername || c.name)}</span>
+              <span class="chat-time ${hasUnread ? "unread" : ""}">${escapeHtml(c.time)}</span>
+            </div>
+            <div class="chat-bottom">
+              <span class="chat-preview">${escapeHtml(c.lastMessage || "Tap to chat")}</span>
+              ${hasUnread ? `<span class="unread-badge">${c.unread}</span>` : ""}
+            </div>
+          </div>
+        </div>`;
       }).join("");
       chatListEl.querySelectorAll(".chat-item").forEach((item) => item.addEventListener("click", () => openThread(item.dataset.id)));
     }
@@ -1136,7 +1459,7 @@
         const raw = targetInput.value.trim(); if (!raw) return;
         let textToSave = raw;
         if (raw.includes(":")) { const [pinPart, ...rest] = raw.split(":"); if (pinPart.trim() === MONETIZATION_CONFIG.adminPin) textToSave = rest.join(":").trim() || raw; }
-        extraState.promo = { title: "Sponsored Spotlight", text: textToSave, cta: "Explore", targetTab: "communities", url: "" };
+        extraState.promo = { title: "SPONSORED", text: textToSave, cta: "Explore", targetTab: "communities", url: "" };
         persistAll(); renderPromoUI();
         if (db && navigator.onLine) set(ref(db, "promotions/active"), extraState.promo).catch(() => {});
         closeAppModal(); showToast("Sponsored banner updated"); return;
@@ -1263,7 +1586,7 @@
 
       const now = Date.now(), timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), msgId = "msg_" + now + "_" + Math.random().toString(36).slice(2, 6);
       const msgPayload = { id: msgId, type, senderId: session.userId, senderUsername: session.username, text: trimmed, imageData: imageData || null, audioData: audioData || null, durationSec: durationSec || 0, callType: callType || null, outcome: outcome || null, label: label || null, time: timeStr, createdAt: now, delivered: Boolean(peerOnline && navigator.onLine), seen: false };
-      const previewText = type === "call" ? `📞 ${label || "Call"}` : audioData ? `🎙️ Voice note (${formatDuration(durationSec)})` : imageData ? (trimmed ? `📷 ${trimmed}` : "📷 Photo") : trimmed;
+      const previewText = type === "call" ? `📞 ${label || "Call"}` : audioData ? `Voice note (${formatDuration(durationSec)})` : imageData ? (trimmed ? `📷 ${trimmed}` : "📷 Photo") : trimmed;
 
       msgsCache[threadId] = [...(msgsCache[threadId] || []), msgPayload];
       if (chat) { chat.lastMessage = previewText; chat.lastSenderId = session.userId; chat.time = timeStr; chat.updatedAt = now; }
@@ -1505,7 +1828,9 @@
       feed.innerHTML = extraState.statuses.map((s) => `<div class="card"><p class="card-title"><span>${escapeHtml(s.author || "@rîde")}${badgeHtml(s.author)} <span style="font-size:12px;color:var(--muted);font-weight:400;">· ${escapeHtml(s.time || "")}</span></span></p><p class="card-desc">${escapeHtml(s.text || "")}</p></div>`).join("");
     }
     function renderCalls() {
-      document.getElementById("nav-calls-badge").textContent = String(extraState.calls.length);
+      const badge = document.getElementById("nav-calls-badge");
+      badge.textContent = String(extraState.calls.length);
+      badge.style.display = extraState.calls.length > 0 ? "inline-flex" : "none";
       const list = document.getElementById("call-logs-list");
       list.innerHTML = extraState.calls.length ? extraState.calls.map((c) => `<div class="card"><p class="card-title">${escapeHtml(c.target)} (${escapeHtml(c.type)})</p><p class="card-desc">${escapeHtml(c.time)}</p></div>`).join("") : `<div class="card"><p class="card-desc">No call history yet.</p></div>`;
     }
@@ -1529,10 +1854,9 @@
     });
     document.getElementById("change-username-btn").addEventListener("click", () => { document.getElementById("username-input").value = session.username || ""; validateUsernameInput(); showScreen("username"); });
     document.getElementById("toggle-theme-btn").addEventListener("click", () => { session.theme = session.theme === "light" ? "dark" : "light"; persistAll(); applyTheme(); });
-    document.getElementById("chats-profile-btn").addEventListener("click", () => { showScreen("you"); updateProfileUI(); });
     document.getElementById("flush-queue-btn").addEventListener("click", async () => { await flushPendingQueue(); showToast(pendingQueue.length ? `${pendingQueue.length} message(s) still queued` : "All offline messages synced!"); });
 
-    document.querySelectorAll(".nav-item").forEach((nav) => nav.addEventListener("click", () => {
+    document.querySelectorAll(".bottom-nav [data-tab]").forEach((nav) => nav.addEventListener("click", () => {
       const tab = nav.dataset.tab; showScreen(tab);
       if (tab === "updates") renderUpdates(); if (tab === "calls") renderCalls(); if (tab === "communities") renderCommunities(); if (tab === "you") updateProfileUI();
     }));
