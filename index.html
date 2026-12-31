@@ -156,7 +156,6 @@
     .search-box { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 13px 16px; color: var(--text); font-size: 15px; outline: none; }
     .search-box::placeholder { color: var(--muted); }
 
-    /* Fixed height & clean horizontal scroll so pills never clip */
     .filter-pills {
       display: flex; align-items: center; gap: 9px;
       padding: 2px 12px 12px; min-height: 50px;
@@ -170,7 +169,6 @@
     }
     .pill-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 800; }
 
-    /* Clean Archived Card Row */
     .archived-row {
       display: flex; align-items: center; justify-content: space-between;
       margin: 0 12px 10px; padding: 12px 16px; border-radius: 18px;
@@ -759,7 +757,7 @@
       measurementId: "G-PMGKCLW2CY"
     };
 
-    const ONESIGNAL_CONFIG = { appId: "" };
+    const ONESIGNAL_CONFIG = { appId: "32b51a04-9235-48fa-96d3-8162788b67aa" };
 
     const MONETIZATION_CONFIG = {
       paystackPublicKey: "pk_test_replace_with_your_paystack_key",
@@ -821,7 +819,7 @@
       window.OneSignalDeferred = window.OneSignalDeferred || [];
       window.OneSignalDeferred.push(async function(OneSignal) {
         try {
-          await OneSignal.init({ appId: ONESIGNAL_CONFIG.appId, serviceWorkerParam: { scope: "/" }, serviceWorkerPath: "OneSignalSDKWorker.js" });
+          await OneSignal.init({ appId: ONESIGNAL_CONFIG.appId, serviceWorkerParam: { scope: "/R-DE.-/" }, serviceWorkerPath: "OneSignalSDKWorker.js" });
           oneSignalReady = true;
           if (session.username) await OneSignal.login(cleanUsername(session.username));
         } catch (_) {}
