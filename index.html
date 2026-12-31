@@ -293,12 +293,43 @@
     /* Thread */
     #thread-screen { background: var(--thread-bg); }
     .thread-header { background: var(--surface); padding: 10px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+    .thread-header.wa-header { background: transparent; border-bottom: none; padding: 10px 12px; gap: 10px; }
+    .wa-back-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .wa-contact-pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px 5px 6px; cursor: pointer; text-align: left; }
+    .wa-call-cluster { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
+    .wa-call-cluster .call-action-btn { border: none; background: transparent; width: 38px; height: 36px; font-size: 16px; }
     .back-link-btn { background: transparent; border: none; color: var(--text); font-size: 20px; padding: 4px 6px; cursor: pointer; }
     .thread-meta { flex: 1; min-width: 0; }
     .thread-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
     .thread-sub { font-size: 11.5px; color: var(--muted); }
     .call-action-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .call-action-btn.danger { color: var(--danger); }
+
+    /* Contact Info Screen */
+    .ci-topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 8px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
+    .ci-title { font-size: 17px; font-weight: 700; }
+    .ci-pill-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .ci-hero { display: flex; flex-direction: column; align-items: center; padding: 12px 20px 18px; text-align: center; }
+    .ci-note-bubble { position: relative; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 18px; max-width: 280px; margin-bottom: 12px; cursor: pointer; }
+    .ci-note-bubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); border-width: 7px 7px 0; border-style: solid; border-color: var(--surface-2) transparent transparent; }
+    .ci-avatar-lg { width: 104px; height: 104px; border-radius: 50%; font-size: 38px; border: 3px solid var(--border); }
+    .ci-name { font-size: 26px; font-weight: 800; margin: 12px 0 2px; }
+    .ci-handle { font-size: 15px; color: var(--muted); }
+    .ci-quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 4px 24px 18px; }
+    .ci-quick-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; background: transparent; border: none; color: var(--text); font-size: 13px; cursor: pointer; }
+    .ci-quick-circle { width: 54px; height: 54px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .ci-group { margin: 0 14px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+    .ci-row { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 15px; cursor: pointer; }
+    .ci-row:last-child { border-bottom: none; }
+    .ci-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .ci-row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ci-row-val { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .ci-section-label { padding: 8px 18px 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .ci-switch { width: 46px; height: 28px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); position: relative; flex-shrink: 0; transition: background 0.2s; }
+    .ci-switch.on { background: var(--green); border-color: var(--green); }
+    .ci-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+    .ci-switch.on::after { transform: translateX(18px); }
+    .ci-danger-text { color: #34d399; font-weight: 600; }
 
     .messages-box { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
     .bubble { max-width: 82%; padding: 8px 11px; border-radius: 14px; font-size: 14px; line-height: 1.35; word-break: break-word; }
@@ -591,16 +622,19 @@
 
     <!-- Chat Thread Screen -->
     <section id="thread-screen" class="screen">
-      <div class="thread-header">
-        <button type="button" id="back-to-chats" class="back-link-btn" aria-label="Back to chats">←</button>
-        <div id="thread-avatar" class="avatar" style="width:38px;height:38px;font-size:16px;border-radius:12px;">R</div>
-        <div class="thread-meta">
-          <div id="thread-name" class="thread-title">Chat</div>
-          <div id="thread-sub" class="thread-sub">@username</div>
+      <div class="thread-header wa-header">
+        <button type="button" id="back-to-chats" class="wa-back-btn" aria-label="Back to chats">‹</button>
+        <button type="button" id="open-contact-info-btn" class="wa-contact-pill">
+          <div id="thread-avatar" class="avatar" style="width:38px;height:38px;font-size:15px;border-radius:50%;">R</div>
+          <div class="thread-meta">
+            <div id="thread-name" class="thread-title">Chat</div>
+            <div id="thread-sub" class="thread-sub">tap for contact info</div>
+          </div>
+        </button>
+        <div class="wa-call-cluster">
+          <button type="button" id="thread-video-btn" class="call-action-btn" aria-label="Video Call">🎥</button>
+          <button type="button" id="thread-voice-btn" class="call-action-btn" aria-label="Voice Call">📞</button>
         </div>
-        <button type="button" id="thread-video-btn" class="call-action-btn" aria-label="Video Call">🎥</button>
-        <button type="button" id="thread-voice-btn" class="call-action-btn" aria-label="Voice Call">📞</button>
-        <button type="button" id="thread-block-btn" class="call-action-btn danger" aria-label="Block User" title="Block User">🚫</button>
       </div>
       <div id="messages-box" class="messages-box"></div>
       <form id="thread-form" class="thread-composer">
@@ -617,6 +651,55 @@
         <button type="button" id="voice-note-btn" class="circle-btn" style="width:38px;height:38px;font-size:16px;" aria-label="Record Voice Note">🎙️</button>
         <button type="submit" id="send-text-btn" class="send-circle" aria-label="Send">➤</button>
       </form>
+    </section>
+
+    <!-- Contact Info Screen -->
+    <section id="contact-info-screen" class="screen">
+      <div class="ci-topbar">
+        <button type="button" id="ci-back-btn" class="wa-back-btn" aria-label="Back">‹</button>
+        <div class="ci-title">Contact info</div>
+        <button type="button" id="ci-edit-btn" class="ci-pill-btn">Edit</button>
+      </div>
+      <div class="ci-hero">
+        <div id="ci-note-bubble" class="ci-note-bubble" title="Tap to edit note">Tap to set a status note ✨</div>
+        <div id="ci-avatar" class="avatar ci-avatar-lg">R</div>
+        <div id="ci-name" class="ci-name">@user</div>
+        <div id="ci-handle" class="ci-handle">@user</div>
+      </div>
+      <div class="ci-quick-actions">
+        <button type="button" id="ci-voice-btn" class="ci-quick-btn"><div class="ci-quick-circle">📞</div><span>Voice</span></button>
+        <button type="button" id="ci-video-btn" class="ci-quick-btn"><div class="ci-quick-circle">🎥</div><span>Video</span></button>
+        <button type="button" id="ci-search-btn" class="ci-quick-btn"><div class="ci-quick-circle">🔍</div><span>Search</span></button>
+      </div>
+      <div class="ci-group">
+        <button type="button" id="ci-media-row" class="ci-row"><div class="ci-row-left"><span>🖼️</span><span>Media, links and docs</span></div><span class="ci-row-val" id="ci-media-count">0 ›</span></button>
+        <button type="button" id="ci-storage-row" class="ci-row"><div class="ci-row-left"><span>🗄️</span><span>Free up storage</span></div><span class="ci-row-val" id="ci-storage-size">0 KB ›</span></button>
+        <button type="button" id="ci-starred-row" class="ci-row"><div class="ci-row-left"><span>☆</span><span>Starred</span></div><span class="ci-row-val">None ›</span></button>
+      </div>
+      <div class="ci-group">
+        <button type="button" id="ci-mute-row" class="ci-row"><div class="ci-row-left"><span>🔔</span><span>Notifications</span></div><span class="ci-row-val" id="ci-mute-val">On ›</span></button>
+        <button type="button" id="ci-theme-row" class="ci-row"><div class="ci-row-left"><span>🎨</span><span>Chat theme</span></div><span class="ci-row-val" id="ci-theme-val">Default ›</span></button>
+        <button type="button" id="ci-save-row" class="ci-row"><div class="ci-row-left"><span>⬇️</span><span>Save to Photos</span></div><span class="ci-row-val" id="ci-save-val">Default ›</span></button>
+      </div>
+      <div class="ci-group">
+        <button type="button" id="ci-disappear-row" class="ci-row"><div class="ci-row-left"><span>🕒</span><span>Disappearing messages</span></div><span class="ci-row-val" id="ci-disappear-val">Off ›</span></button>
+        <button type="button" id="ci-lang-row" class="ci-row"><div class="ci-row-left"><span>📄</span><div><div>Transcript language</div><div class="ci-row-sub" id="ci-lang-val">English (Nigeria)</div></div></div><span>›</span></button>
+        <button type="button" id="ci-lock-row" class="ci-row"><div class="ci-row-left"><span>🔒</span><div><div>Lock chat</div><div class="ci-row-sub">Lock and hide this chat on this device.</div></div></div><span class="ci-switch" id="ci-lock-switch"></span></button>
+        <button type="button" id="ci-restrict-row" class="ci-row"><div class="ci-row-left"><span>🛡️</span><span>Restricted chat</span></div><span class="ci-row-val" id="ci-restrict-val">Off ›</span></button>
+        <button type="button" id="ci-enc-row" class="ci-row"><div class="ci-row-left"><span>🔐</span><div><div>Encryption</div><div class="ci-row-sub">Messages and calls are synced over Firebase. Tap to verify.</div></div></div><span>›</span></button>
+      </div>
+      <div class="ci-section-label">Groups in common</div>
+      <div class="ci-group">
+        <button type="button" id="ci-create-group-row" class="ci-row"><div class="ci-row-left"><span>＋</span><span id="ci-create-group-label">Create group</span></div></button>
+        <button type="button" id="ci-add-group-row" class="ci-row"><div class="ci-row-left"><span>👥</span><span>Add to group</span></div></button>
+      </div>
+      <div class="ci-group">
+        <button type="button" id="ci-share-row" class="ci-row"><span class="ci-danger-text">Share contact</span></button>
+        <button type="button" id="ci-fav-row" class="ci-row"><span class="ci-danger-text" id="ci-fav-label">Add to Favourites</span></button>
+      </div>
+      <div class="ci-group" style="margin-bottom:28px;">
+        <button type="button" id="ci-block-row" class="ci-row"><span style="color:var(--danger);font-weight:700;">Block contact</span></button>
+      </div>
     </section>
 
   </div>
@@ -863,9 +946,11 @@
       ],
       calls: [],
       promo: { title: "SPONSORED", text: "VIP communities and RîDE Pro", cta: "Explore", targetTab: "communities", url: "" },
-      verifiedHandles: {}
+      verifiedHandles: {},
+      contactMeta: {}
     };
     extraState.verifiedHandles = extraState.verifiedHandles || {};
+    extraState.contactMeta = extraState.contactMeta || {};
     extraState.statuses = (Array.isArray(extraState.statuses) ? extraState.statuses : []).filter((s) => !s.createdAt || Date.now() - s.createdAt < DAY_MS);
 
     let activeFilter = "all", showingArchived = false, activeTab = "chats", activeChatId = null;
@@ -1282,7 +1367,18 @@
     document.getElementById("share-ride-btn").addEventListener("click", shareRideApp);
     document.getElementById("header-profile-trigger").addEventListener("click", () => { showScreen("you"); updateProfileUI(); });
 
-    const screens = { splash: document.getElementById("splash-screen"), welcome: document.getElementById("welcome-screen"), username: document.getElementById("username-screen"), chats: document.getElementById("chats-screen"), updates: document.getElementById("updates-screen"), calls: document.getElementById("calls-screen"), communities: document.getElementById("communities-screen"), you: document.getElementById("you-screen"), thread: document.getElementById("thread-screen") };
+    const screens = {
+      splash: document.getElementById("splash-screen"),
+      welcome: document.getElementById("welcome-screen"),
+      username: document.getElementById("username-screen"),
+      chats: document.getElementById("chats-screen"),
+      updates: document.getElementById("updates-screen"),
+      calls: document.getElementById("calls-screen"),
+      communities: document.getElementById("communities-screen"),
+      you: document.getElementById("you-screen"),
+      thread: document.getElementById("thread-screen"),
+      contactInfo: document.getElementById("contact-info-screen")
+    };
     const tabScreens = ["chats", "updates", "calls", "communities", "you"];
 
     function showScreen(name) {
@@ -1628,9 +1724,7 @@
       const displayTitle = chat ? chat.name : "Chat", handleText = chat && chat.peerUsername ? `@${chat.peerUsername}` : "";
       renderAvatarContent(document.getElementById("thread-avatar"), displayTitle, chat && chat.peerPhoto);
       document.getElementById("thread-name").innerHTML = `${escapeHtml(displayTitle)}${badgeHtml(chat && chat.peerUsername)}`;
-      document.getElementById("thread-sub").textContent = handleText || "Chat";
-      const blockBtn = document.getElementById("thread-block-btn");
-      if (blockBtn) blockBtn.style.display = chat && !chat.isGroup && chat.peerUsername ? "flex" : "none";
+      document.getElementById("thread-sub").textContent = "tap for contact info";
       if (unsubActiveMessages) unsubActiveMessages();
       if (unsubPeerPresence) unsubPeerPresence();
       stopActiveAudio();
@@ -1640,7 +1734,7 @@
       if (chat && chat.peerUserId) {
         unsubPeerPresence = onValue(ref(db, `presence/${chat.peerUserId}`), (snap) => {
           peerOnline = Boolean(snap.exists() && snap.val().online);
-          document.getElementById("thread-sub").textContent = `${handleText} · ${peerOnline ? "Online" : "Offline"}`;
+          document.getElementById("thread-sub").textContent = peerOnline ? "Online · tap for contact info" : "tap for contact info";
           renderMessageBubbles(threadId, msgsCache[threadId] || []);
         });
       }
@@ -1659,8 +1753,115 @@
       });
     }
 
-    document.getElementById("thread-block-btn").addEventListener("click", () => { const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (chat && chat.peerUsername) blockPeer(chat.peerUsername); });
     document.getElementById("back-to-chats").addEventListener("click", () => { activeChatId = null; stopActiveAudio(); if (unsubActiveMessages) unsubActiveMessages(); if (unsubPeerPresence) unsubPeerPresence(); renderChats(); showScreen("chats"); });
+
+    function getContactMeta(key) {
+      const m = extraState.contactMeta[key] || {};
+      return {
+        note: m.note || "Tap to set a status note ✨",
+        muted: Boolean(m.muted),
+        theme: m.theme || "Default",
+        savePhotos: m.savePhotos || "Default",
+        disappear: m.disappear || "Off",
+        lang: m.lang || "English (Nigeria)",
+        locked: Boolean(m.locked),
+        restricted: Boolean(m.restricted)
+      };
+    }
+
+    function openContactInfo() {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId);
+      if (!chat) return;
+      const key = chat.peerUsername || chat.id;
+      const meta = getContactMeta(key);
+      const msgs = msgsCache[chat.threadId || chat.id] || [];
+      const mediaCount = msgs.filter((m) => m.imageData).length;
+      const approxBytes = JSON.stringify(msgs).length;
+
+      renderAvatarContent(document.getElementById("ci-avatar"), chat.name, chat.peerPhoto);
+      document.getElementById("ci-note-bubble").textContent = meta.note;
+      document.getElementById("ci-name").innerHTML = `${escapeHtml(chat.name)}${badgeHtml(chat.peerUsername)}`;
+      document.getElementById("ci-handle").textContent = chat.peerUsername ? `@${chat.peerUsername}` : "Group chat";
+      document.getElementById("ci-media-count").textContent = `${mediaCount} ›`;
+      document.getElementById("ci-storage-size").textContent = `${Math.max(1, Math.round(approxBytes / 1024))} KB ›`;
+      document.getElementById("ci-mute-val").textContent = meta.muted ? "Muted ›" : "On ›";
+      document.getElementById("ci-theme-val").textContent = `${meta.theme} ›`;
+      document.getElementById("ci-save-val").textContent = `${meta.savePhotos} ›`;
+      document.getElementById("ci-disappear-val").textContent = `${meta.disappear} ›`;
+      document.getElementById("ci-lang-val").textContent = meta.lang;
+      document.getElementById("ci-restrict-val").textContent = meta.restricted ? "On ›" : "Off ›";
+      document.getElementById("ci-lock-switch").classList.toggle("on", meta.locked);
+      document.getElementById("ci-create-group-label").textContent = chat.peerUsername ? `Create group with @${chat.peerUsername}` : "Create group";
+      document.getElementById("ci-fav-label").textContent = chat.favorite ? "Remove from Favourites" : "Add to Favourites";
+      showScreen("contactInfo");
+    }
+
+    document.getElementById("open-contact-info-btn").addEventListener("click", openContactInfo);
+    document.getElementById("ci-back-btn").addEventListener("click", () => showScreen("thread"));
+    document.getElementById("ci-voice-btn").addEventListener("click", () => { showScreen("thread"); startCall("Voice"); });
+    document.getElementById("ci-video-btn").addEventListener("click", () => { showScreen("thread"); startCall("Video"); });
+    document.getElementById("ci-search-btn").addEventListener("click", () => { showScreen("thread"); document.getElementById("thread-input").focus(); showToast("Scroll up in the thread to browse messages."); });
+
+    function editCurrentContactNote() {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
+      const key = chat.peerUsername || chat.id;
+      const next = prompt("Set status note for this contact:", getContactMeta(key).note);
+      if (next === null) return;
+      extraState.contactMeta[key] = { ...getContactMeta(key), note: next.trim() || "Tap to set a status note ✨" };
+      persistAll(); openContactInfo();
+    }
+    document.getElementById("ci-edit-btn").addEventListener("click", editCurrentContactNote);
+    document.getElementById("ci-note-bubble").addEventListener("click", editCurrentContactNote);
+
+    document.getElementById("ci-mute-row").addEventListener("click", () => {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
+      const key = chat.peerUsername || chat.id, meta = getContactMeta(key);
+      extraState.contactMeta[key] = { ...meta, muted: !meta.muted }; persistAll(); openContactInfo(); showToast(!meta.muted ? "Notifications muted" : "Notifications on");
+    });
+    document.getElementById("ci-theme-row").addEventListener("click", () => {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
+      const key = chat.peerUsername || chat.id, meta = getContactMeta(key);
+      const order = ["Default", "Gold", "Violet", "Emerald"];
+      const next = order[(order.indexOf(meta.theme) + 1) % order.length];
+      extraState.contactMeta[key] = { ...meta, theme: next }; persistAll(); openContactInfo(); showToast(`Chat theme: ${next}`);
+    });
+    document.getElementById("ci-disappear-row").addEventListener("click", () => {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
+      const key = chat.peerUsername || chat.id, meta = getContactMeta(key);
+      const order = ["Off", "24 hours", "7 days"];
+      const next = order[(order.indexOf(meta.disappear) + 1) % order.length];
+      extraState.contactMeta[key] = { ...meta, disappear: next }; persistAll(); openContactInfo(); showToast(`Disappearing messages: ${next}`);
+    });
+    document.getElementById("ci-lock-row").addEventListener("click", () => {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
+      const key = chat.peerUsername || chat.id, meta = getContactMeta(key);
+      extraState.contactMeta[key] = { ...meta, locked: !meta.locked }; persistAll(); openContactInfo(); showToast(!meta.locked ? "Chat locked on this device" : "Chat unlocked");
+    });
+    document.getElementById("ci-restrict-row").addEventListener("click", () => {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
+      const key = chat.peerUsername || chat.id, meta = getContactMeta(key);
+      extraState.contactMeta[key] = { ...meta, restricted: !meta.restricted }; persistAll(); openContactInfo(); showToast(!meta.restricted ? "Restricted chat enabled" : "Restricted chat off");
+    });
+    document.getElementById("ci-enc-row").addEventListener("click", () => showToast(`Thread ID: ${activeChatId || "local"} · Synced via Firebase RTDB`));
+    document.getElementById("ci-create-group-row").addEventListener("click", () => openAppModal("group"));
+    document.getElementById("ci-add-group-row").addEventListener("click", () => openAppModal("group"));
+    document.getElementById("ci-share-row").addEventListener("click", copyMyInviteLink);
+    document.getElementById("ci-fav-row").addEventListener("click", () => {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
+      chat.favorite = !chat.favorite; persistAll(); renderChats(); openContactInfo(); showToast(chat.favorite ? "Added to Favourites" : "Removed from Favourites");
+    });
+    document.getElementById("ci-block-row").addEventListener("click", () => {
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId);
+      if (chat && chat.peerUsername) blockPeer(chat.peerUsername);
+    });
+    document.getElementById("ci-media-row").addEventListener("click", () => {
+      const msgs = msgsCache[activeChatId] || [];
+      const firstImg = msgs.find((m) => m.imageData);
+      if (firstImg) openImagePreview(firstImg.imageData);
+      else showToast("No photos shared in this chat yet.");
+    });
+    document.getElementById("ci-storage-row").addEventListener("click", () => showToast("Local chat cache is stored in browser storage."));
+    document.getElementById("ci-starred-row").addEventListener("click", () => showToast("Starred messages aren't enabled yet."));
 
     async function sendChatPayload({ text = "", imageData = null, audioData = null, durationSec = 0, type = "text", callType = null, outcome = null, label = null, targetThreadId = null }) {
       const threadId = targetThreadId || activeChatId; if (!threadId || !session.userId) return;
