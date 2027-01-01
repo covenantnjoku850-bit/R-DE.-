@@ -126,12 +126,17 @@
     .ride-brand-stack { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .ride-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .ride-wordmark { font-size: 30px; line-height: 1; font-weight: 500; letter-spacing: 0.4px; margin: 0; color: var(--text); font-family: Georgia, "Times New Roman", serif; }
-    .sync-pill {
-      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
-      white-space: nowrap;
+
+    /* Inbuilt/hidden live sync pill */
+    .sync-pill { display: none; }
+
+    /* New Year 2027 polish */
+    .ny-badge {
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(242, 180, 26, 0.24), rgba(139, 92, 246, 0.28));
+      border: 1px solid rgba(242, 180, 26, 0.55); color: var(--accent); white-space: nowrap;
     }
-    .sync-pill.off { color: #d97706; }
+
     .ride-sub-status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 5px; cursor: pointer; }
     .me-handle-pill { color: var(--muted); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
     .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 9.5px; font-weight: 900; flex-shrink: 0; }
@@ -284,6 +289,11 @@
     .viewer-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0d0816; z-index: 0; }
     .viewer-caption { position: relative; z-index: 2; font-size: 26px; font-weight: 800; line-height: 1.3; text-shadow: 0 3px 16px rgba(0,0,0,0.8); max-width: 400px; }
     .viewer-music-card { position: relative; z-index: 2; margin-top: 18px; background: rgba(13, 8, 22, 0.78); border: 1px solid rgba(242, 180, 26, 0.55); border-radius: 999px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+    .viewer-footer { position: relative; z-index: 3; padding: 12px 16px 26px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, transparent, rgba(13, 8, 22, 0.88)); }
+    .viewer-reactions { display: flex; justify-content: center; gap: 10px; }
+    .viewer-react-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(27, 18, 43, 0.78); font-size: 19px; cursor: pointer; }
+    .viewer-reply-row { display: flex; gap: 8px; }
+    .viewer-reply-input { flex: 1; background: rgba(27, 18, 43, 0.88); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; padding: 10px 14px; color: #fff; font-size: 14px; outline: none; }
 
     /* Music Picker Modal */
     .music-track-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
@@ -298,12 +308,10 @@
     .wa-contact-pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px 5px 6px; cursor: pointer; text-align: left; }
     .wa-call-cluster { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
     .wa-call-cluster .call-action-btn { border: none; background: transparent; width: 38px; height: 36px; font-size: 16px; }
-    .back-link-btn { background: transparent; border: none; color: var(--text); font-size: 20px; padding: 4px 6px; cursor: pointer; }
     .thread-meta { flex: 1; min-width: 0; }
     .thread-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
     .thread-sub { font-size: 11.5px; color: var(--muted); }
     .call-action-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    .call-action-btn.danger { color: var(--danger); }
 
     /* Clean Contact Info Screen */
     #contact-info-screen { background: var(--bg); padding-bottom: 36px; }
@@ -347,11 +355,13 @@
     .media-link-card { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 13px; word-break: break-all; }
 
     .messages-box { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .bubble { max-width: 82%; padding: 8px 11px; border-radius: 14px; font-size: 14px; line-height: 1.35; word-break: break-word; }
+    .bubble { max-width: 82%; padding: 8px 11px; border-radius: 14px; font-size: 14px; line-height: 1.35; word-break: break-word; position: relative; }
     .bubble.in { align-self: flex-start; background: var(--in-bubble); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
     .bubble.out { align-self: flex-end; background: var(--out-bubble); border: 1px solid rgba(196, 181, 253, 0.22); border-bottom-right-radius: 4px; }
+    .bubble.starred { border-color: rgba(242, 180, 26, 0.65); }
     .bubble img.chat-img { display: block; max-width: 100%; max-height: 240px; border-radius: 10px; margin-bottom: 6px; cursor: pointer; object-fit: cover; }
     .bubble-time { font-size: 10px; color: var(--muted); text-align: right; margin-top: 3px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .star-tag { color: var(--accent); font-size: 11px; }
     .tick-seen { color: #38bdf8; font-weight: 700; }
     .tick-online { color: var(--green-bright); font-weight: 700; }
     .tick-offline { color: var(--muted); font-weight: 700; }
@@ -495,6 +505,7 @@
             <div class="ride-title-row">
               <h1 class="ride-wordmark">RîDE</h1>
               <span id="sync-pill" class="sync-pill">● live sync</span>
+              <span id="ny-2027-badge" class="ny-badge">2027 Edition</span>
             </div>
             <div class="ride-sub-status" id="header-profile-trigger" title="Tap to open profile & settings">
               <span id="my-username-display" class="me-handle-pill">@user</span>
@@ -718,7 +729,7 @@
             <span class="ci-row-icon">☆</span>
             <span class="ci-row-text">Starred</span>
           </div>
-          <div class="ci-row-right"><span>None</span><span class="ci-chevron">›</span></div>
+          <div class="ci-row-right"><span id="ci-starred-count">None</span><span class="ci-chevron">›</span></div>
         </button>
       </div>
 
@@ -769,7 +780,7 @@
             <span class="ci-row-icon">🔒</span>
             <div class="ci-row-text">
               <div>Lock chat</div>
-              <div class="ci-row-sub">Lock and hide this chat on this device.</div>
+              <div class="ci-row-sub">Require a 4-digit PIN to open this chat.</div>
             </div>
           </div>
           <span class="ci-switch" id="ci-lock-switch"></span>
@@ -906,6 +917,18 @@
         <span id="viewer-music-title">Track</span>
       </div>
     </div>
+    <div class="viewer-footer">
+      <div class="viewer-reactions" id="viewer-reactions">
+        <button type="button" class="viewer-react-btn" data-emoji="🔥">🔥</button>
+        <button type="button" class="viewer-react-btn" data-emoji="❤️">❤️</button>
+        <button type="button" class="viewer-react-btn" data-emoji="😂">😂</button>
+        <button type="button" class="viewer-react-btn" data-emoji="👏">👏</button>
+      </div>
+      <div class="viewer-reply-row">
+        <input type="text" id="viewer-reply-input" class="viewer-reply-input" placeholder="Reply to status..." />
+        <button type="button" id="viewer-reply-send" class="send-circle" aria-label="Send reply">➤</button>
+      </div>
+    </div>
   </div>
 
   <!-- Music Picker Modal -->
@@ -983,7 +1006,7 @@
 
     const MONETIZATION_CONFIG = {
       paystackPublicKey: "pk_test_replace_with_your_paystack_key",
-      adminPin: "2026",
+      adminPin: "2027",
       proPriceNgn: 1500,
       vipCommunities: [
         { id: "vip_efootball_league", name: "RîDE eFootball Champions VIP", priceNgn: 1000, description: "Fixtures, matchday rooms, and tournament bracket chat.", paymentLink: "" },
@@ -1065,7 +1088,7 @@
     });
 
     let db = null, ref = null, set = null, get = null, update = null, push = null, onValue = null, onDisconnect = null;
-    const SESSION_KEY = "ride_session_v4", CACHE_KEY = "ride_chats_cache_v4", MSGS_CACHE_KEY = "ride_msgs_cache_v4", PENDING_QUEUE_KEY = "ride_pending_queue_v4", EXTRA_KEY = "ride_extra_v5";
+    const SESSION_KEY = "ride_session_v4", CACHE_KEY = "ride_chats_cache_v4", MSGS_CACHE_KEY = "ride_msgs_cache_v4", PENDING_QUEUE_KEY = "ride_pending_queue_v4", EXTRA_KEY = "ride_extra_v6";
 
     function safeReadJson(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; } }
 
@@ -1078,23 +1101,27 @@
     let pendingQueue = safeReadJson(PENDING_QUEUE_KEY, []);
     let extraState = safeReadJson(EXTRA_KEY, null) || {
       statuses: [
-        { id: "st_1", author: "@ada", text: "Sunday vibes only", bgColor: "#8a2846", photoData: null, music: null, time: "2h", createdAt: Date.now() - 2 * 3600 * 1000 },
-        { id: "st_2", author: "@tobi", text: "Match day. Who's watching?", bgColor: "#1b6b5a", photoData: null, music: { presetId: "matchday_hype", title: "Matchday Anthem · RîDE Arena" }, time: "4h", createdAt: Date.now() - 4 * 3600 * 1000 },
-        { id: "st_3", author: "@kemi", text: "New week, new goals", bgColor: "#2c4fa3", photoData: null, music: null, time: "6h", createdAt: Date.now() - 6 * 3600 * 1000 },
-        { id: "st_4", author: "@zee", text: "Jollof is ready", bgColor: "#8b4d12", photoData: null, music: { presetId: "chill_lofi", title: "Sunday Jollof Lo-Fi · RîDE Beats" }, time: "9h", createdAt: Date.now() - 9 * 3600 * 1000 }
+        { id: "st_1", author: "@ada", text: "2027 vibes only ✨", bgColor: "#8a2846", photoData: null, music: null, reactions: {}, time: "2h", createdAt: Date.now() - 2 * 3600 * 1000 },
+        { id: "st_2", author: "@tobi", text: "Match day. Who's watching?", bgColor: "#1b6b5a", photoData: null, music: { presetId: "matchday_hype", title: "Matchday Anthem · RîDE Arena" }, reactions: {}, time: "4h", createdAt: Date.now() - 4 * 3600 * 1000 },
+        { id: "st_3", author: "@kemi", text: "New year, new goals", bgColor: "#2c4fa3", photoData: null, music: null, reactions: {}, time: "6h", createdAt: Date.now() - 6 * 3600 * 1000 },
+        { id: "st_4", author: "@zee", text: "Jollof is ready", bgColor: "#8b4d12", photoData: null, music: { presetId: "chill_lofi", title: "Sunday Jollof Lo-Fi · RîDE Beats" }, reactions: {}, time: "9h", createdAt: Date.now() - 9 * 3600 * 1000 }
       ],
       calls: [],
       promo: { title: "SPONSORED", text: "VIP communities and RîDE Pro", cta: "Explore", targetTab: "communities", url: "" },
       verifiedHandles: {},
-      contactMeta: {}
+      contactMeta: {},
+      starredIds: [],
+      chatPin: null
     };
     extraState.verifiedHandles = extraState.verifiedHandles || {};
     extraState.contactMeta = extraState.contactMeta || {};
+    extraState.starredIds = Array.isArray(extraState.starredIds) ? extraState.starredIds : [];
     extraState.statuses = (Array.isArray(extraState.statuses) ? extraState.statuses : []).filter((s) => !s.createdAt || Date.now() - s.createdAt < DAY_MS);
 
     let activeFilter = "all", showingArchived = false, activeTab = "chats", activeChatId = null;
-    let unsubUserChats = null, unsubActiveMessages = null, unsubPeerPresence = null, unsubCallSignal = null, unsubCallCandidates = null, unsubIncomingCalls = null, unsubStatuses = null, unsubPromo = null, unsubEntitlements = null, unsubBlocked = null;
-    let peerOnline = false, modalMode = "add_user", pendingVipItem = null;
+    let unsubUserChats = null, unsubActiveMessages = null, unsubPeerPresence = null, unsubTyping = null, unsubCallSignal = null, unsubCallCandidates = null, unsubIncomingCalls = null, unsubStatuses = null, unsubPromo = null, unsubEntitlements = null, unsubBlocked = null;
+    let peerOnline = false, peerTyping = false, modalMode = "add_user", pendingVipItem = null;
+    let activeViewerStatus = null;
 
     let pc = null, localStream = null, isMuted = false, currentFacingMode = "user", activeCallType = "Voice", callStartedAt = 0, callConnected = false;
     let pendingRemoteCandidates = [], currentIncomingCall = null, currentCallRoomId = null, currentCallThreadId = null;
@@ -1145,11 +1172,12 @@
       return diffHrs + "h";
     }
 
+    // Inbuilt live sync: keeps presence & offline state active without rendering a visible pill
     function setSyncStatus(state) {
       const isOnline = state === "on" && navigator.onLine;
       document.body.classList.toggle("is-offline", !navigator.onLine);
       const pill = document.getElementById("sync-pill");
-      if (pill) { pill.className = "sync-pill " + (isOnline ? "on" : "off"); pill.textContent = isOnline ? "● live sync" : "● offline"; }
+      if (pill) pill.style.display = "none";
       const lbl = document.getElementById("my-online-label");
       if (lbl) lbl.textContent = isOnline ? "Online" : "Offline";
     }
@@ -1279,6 +1307,7 @@
         bgColor: bgColor || "#663399",
         photoData: photoData || null,
         music: music || null,
+        reactions: {},
         time: "Just now",
         createdAt: now
       };
@@ -1334,6 +1363,7 @@
       const idx = extraState.statuses.findIndex((s) => s.id === statusId);
       const st = idx >= 0 ? extraState.statuses[idx] : extraState.statuses[0];
       if (!st) return;
+      activeViewerStatus = st;
       const overlay = document.getElementById("status-viewer-overlay");
       overlay.style.backgroundColor = st.bgColor || "#0d0816";
       renderAvatarContent(document.getElementById("viewer-avatar"), st.author, st.author === `@${session.username}` ? session.photoData : null);
@@ -1355,18 +1385,67 @@
       const fill = document.getElementById("viewer-progress-fill");
       fill.style.transition = "none"; fill.style.width = "0%";
       overlay.classList.add("open");
-      requestAnimationFrame(() => { fill.style.transition = "width 7s linear"; fill.style.width = "100%"; });
+      requestAnimationFrame(() => { fill.style.transition = "width 9s linear"; fill.style.width = "100%"; });
       clearTimeout(viewerTimerId);
-      viewerTimerId = setTimeout(() => closeStatusViewer(), 7000);
+      viewerTimerId = setTimeout(() => closeStatusViewer(), 9000);
     }
 
     function closeStatusViewer() {
       clearTimeout(viewerTimerId); stopStatusMusic();
+      activeViewerStatus = null;
       document.getElementById("status-viewer-overlay").classList.remove("open");
     }
 
     document.getElementById("close-status-composer").addEventListener("click", () => { stopStatusMusic(); document.getElementById("status-composer-overlay").classList.remove("open"); });
     document.getElementById("close-status-viewer").addEventListener("click", closeStatusViewer);
+
+    document.querySelectorAll("#viewer-reactions .viewer-react-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!activeViewerStatus) return;
+        const emoji = btn.dataset.emoji;
+        if (navigator.vibrate) navigator.vibrate(12);
+        activeViewerStatus.reactions = activeViewerStatus.reactions || {};
+        activeViewerStatus.reactions[emoji] = (activeViewerStatus.reactions[emoji] || 0) + 1;
+        persistAll();
+        showToast(`Reacted ${emoji} to ${activeViewerStatus.author || "status"}`);
+        if (db && navigator.onLine && activeViewerStatus.id) {
+          update(ref(db, `statuses/${activeViewerStatus.id}/reactions`), { [emoji]: activeViewerStatus.reactions[emoji] }).catch(() => {});
+        }
+      });
+    });
+
+    async function sendStatusReply() {
+      const input = document.getElementById("viewer-reply-input");
+      const text = (input.value || "").trim();
+      if (!text || !activeViewerStatus || !session.userId) return;
+      const authorHandle = cleanUsername(activeViewerStatus.author || "");
+      if (!authorHandle || authorHandle === session.username) {
+        showToast("Can't reply to your own status in a DM.");
+        return;
+      }
+      const peerUserId = usernameToId(authorHandle);
+      const threadId = buildThreadId(session.userId, peerUserId);
+      const now = Date.now();
+      const timeStr = new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      if (!chats.some((c) => c.id === threadId)) {
+        chats.unshift({
+          id: threadId, threadId, peerUserId, peerUsername: authorHandle, peerPhoto: null,
+          name: `@${authorHandle}`, emoji: authorHandle[0].toUpperCase(),
+          isGroup: false, favorite: false, archived: false, unread: 0,
+          lastMessage: "", lastSenderId: "", time: timeStr, updatedAt: now
+        });
+      }
+      const quote = activeViewerStatus.text || "Photo";
+      input.value = "";
+      closeStatusViewer();
+      openThread(threadId);
+      await sendChatPayload({ text: `↩️ Status: "${quote}" — ${text}`, targetThreadId: threadId });
+    }
+    document.getElementById("viewer-reply-send").addEventListener("click", sendStatusReply);
+    document.getElementById("viewer-reply-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); sendStatusReply(); }
+    });
+
     document.querySelectorAll("#status-swatch-row .swatch-btn").forEach((btn) => btn.addEventListener("click", () => {
       composerBgColor = btn.dataset.color;
       document.getElementById("status-composer-overlay").style.backgroundColor = composerBgColor;
@@ -1461,6 +1540,7 @@
       activeChatId = null;
       if (unsubActiveMessages) { unsubActiveMessages(); unsubActiveMessages = null; }
       if (unsubPeerPresence) { unsubPeerPresence(); unsubPeerPresence = null; }
+      if (unsubTyping) { unsubTyping(); unsubTyping = null; }
       renderChats(); showScreen("chats"); showToast(`Blocked @${clean}`);
     }
 
@@ -1693,6 +1773,12 @@
       } catch (_) {}
     }
 
+    function isChatLocked(chat) {
+      if (!chat) return false;
+      const key = chat.peerUsername || chat.id;
+      return Boolean((extraState.contactMeta[key] || {}).locked);
+    }
+
     function renderChats() {
       const q = document.getElementById("chat-search").value.trim().toLowerCase();
       const chatListEl = document.getElementById("chat-list");
@@ -1727,16 +1813,17 @@
 
       chatListEl.innerHTML = filtered.map((c) => {
         const hasUnread = c.unread > 0;
+        const locked = isChatLocked(c);
         const avHtml = c.peerPhoto ? `<img src="${c.peerPhoto}" alt="${escapeHtml(c.name)}" />` : escapeHtml(c.emoji);
         return `<div class="chat-item" data-id="${escapeHtml(c.id)}">
           <div class="avatar ${hasUnread ? "unread-ring" : ""}">${avHtml}</div>
           <div class="chat-body">
             <div class="chat-top">
-              <span class="chat-name">${escapeHtml(c.name)}${badgeHtml(c.peerUsername || c.name)}</span>
+              <span class="chat-name">${escapeHtml(c.name)}${badgeHtml(c.peerUsername || c.name)}${locked ? ` <span style="font-size:12px;">🔒</span>` : ""}</span>
               <span class="chat-time ${hasUnread ? "unread" : ""}">${escapeHtml(c.time)}</span>
             </div>
             <div class="chat-bottom">
-              <span class="chat-preview">${escapeHtml(c.lastMessage || "Tap to chat")}</span>
+              <span class="chat-preview">${escapeHtml(locked ? "Locked chat · Tap to unlock" : (c.lastMessage || "Tap to chat"))}</span>
               ${hasUnread ? `<span class="unread-badge">${c.unread}</span>` : ""}
             </div>
           </div>
@@ -1753,7 +1840,7 @@
       const map = {
         add_user: ["Add by @username", "Enter the person's @username to start a chat.", "@", "enter_username"],
         group: ["New Group", "Give your group a name.", "👥", "Group name"],
-        edit_sponsor: ["Set Sponsored Update", "Enter sponsor text (or PIN:your_text to publish to Firebase).", "📢", "e.g. 2026:eFootball Season 2 — Join VIP!"],
+        edit_sponsor: ["Set Sponsored Update", "Enter sponsor text (or PIN:your_text to publish to Firebase).", "📢", "e.g. 2027:eFootball Season — Join VIP!"],
         grant_vip: ["Grant Verified ✓", "Enter @username to grant a verified ✓ badge.", "✓", "username"],
         unblock_user: ["Blocked Users", `Currently blocked: ${(session.blocked || []).map((u) => "@" + u).join(", ") || "None"}. Type a @username to unblock.`, "@", "username_to_unblock"]
       };
@@ -1826,6 +1913,15 @@
       document.querySelectorAll(".voice-bar-fill").forEach((f) => (f.style.width = "0%"));
     }
 
+    function toggleStarMessage(msgId) {
+      if (!msgId) return;
+      const idx = extraState.starredIds.indexOf(msgId);
+      if (idx >= 0) { extraState.starredIds.splice(idx, 1); showToast("Removed from Starred"); }
+      else { extraState.starredIds.push(msgId); showToast("Starred message ★"); }
+      persistAll();
+      if (activeChatId) renderMessageBubbles(activeChatId, msgsCache[activeChatId] || []);
+    }
+
     function renderMessageBubbles(threadId, list) {
       const box = document.getElementById("messages-box");
       if (!list || !list.length) { box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px;">No messages yet. Send a message, photo, or voice note!</div>`; return; }
@@ -1835,13 +1931,17 @@
           return `<div class="call-receipt-bubble ${isMissed ? "missed" : ""}" data-redial-type="${escapeHtml(m.callType || "Voice")}" title="Tap to call back"><span style="font-size:18px;">${m.callType === "Video" ? "🎥" : "📞"}</span><div><div style="font-weight:700;">${escapeHtml(m.label || "Voice call")}</div><div class="call-receipt-meta">${escapeHtml(m.time || "")} · Tap to call back</div></div></div>`;
         }
         const fromMe = m.senderId === session.userId;
+        const isStarred = extraState.starredIds.includes(m.id);
         const tickHtml = fromMe ? (m.seen ? `<span class="tick-seen">✓✓ Seen</span>` : (m.delivered || peerOnline) ? `<span class="tick-online">✓✓</span>` : `<span class="tick-offline">✓</span>`) : "";
         const imgTag = m.imageData ? `<img src="${m.imageData}" class="chat-img" alt="Photo" data-preview-src="${m.imageData}" />` : "";
         const audioTag = m.audioData ? `<div class="voice-note-row"><button type="button" class="voice-play-btn" data-audio-id="${escapeHtml(m.id)}" data-audio-src="${m.audioData}">▶</button><div class="voice-bar"><div class="voice-bar-fill" id="vbar-${escapeHtml(m.id)}"></div></div><span class="voice-dur">${escapeHtml(formatDuration(m.durationSec || 0))}</span></div>` : "";
         const textTag = m.text ? `<div>${escapeHtml(m.text)}</div>` : "";
-        return `<div class="bubble ${fromMe ? "out" : "in"}">${imgTag}${audioTag}${textTag}<div class="bubble-time">${escapeHtml(m.time || "")} ${tickHtml}</div></div>`;
+        return `<div class="bubble ${fromMe ? "out" : "in"} ${isStarred ? "starred" : ""}" data-msg-id="${escapeHtml(m.id)}">${imgTag}${audioTag}${textTag}<div class="bubble-time">${isStarred ? `<span class="star-tag">★</span>` : ""}<span>${escapeHtml(m.time || "")}</span> ${tickHtml}</div></div>`;
       }).join("");
 
+      box.querySelectorAll(".bubble[data-msg-id]").forEach((el) => {
+        el.addEventListener("dblclick", () => toggleStarMessage(el.dataset.msgId));
+      });
       box.querySelectorAll("img[data-preview-src]").forEach((img) => img.addEventListener("click", () => openImagePreview(img.dataset.previewSrc)));
       box.querySelectorAll(".call-receipt-bubble").forEach((el) => el.addEventListener("click", () => startCall(el.dataset.redialType || "Voice")));
       box.querySelectorAll(".voice-play-btn").forEach((btn) => btn.addEventListener("click", () => {
@@ -1856,16 +1956,38 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    function updateThreadSubLabel(chat) {
+      const sub = document.getElementById("thread-sub");
+      if (!sub) return;
+      if (peerTyping) {
+        sub.textContent = "typing...";
+      } else if (peerOnline) {
+        sub.textContent = "Online · tap for contact info";
+      } else {
+        sub.textContent = "tap for contact info";
+      }
+    }
+
     function openThread(threadId) {
       const chat = chats.find((c) => c.id === threadId || c.threadId === threadId);
-      activeChatId = threadId; peerOnline = false;
+      if (chat && isChatLocked(chat)) {
+        const entered = prompt("Enter your 4-digit chat PIN to unlock:");
+        if (entered === null) return;
+        if (!extraState.chatPin || entered.trim() !== extraState.chatPin) {
+          showToast("Incorrect PIN.");
+          return;
+        }
+      }
+
+      activeChatId = threadId; peerOnline = false; peerTyping = false;
       if (chat && chat.unread > 0) { chat.unread = 0; persistAll(); renderChats(); }
       const displayTitle = chat ? chat.name : "Chat";
       renderAvatarContent(document.getElementById("thread-avatar"), displayTitle, chat && chat.peerPhoto);
       document.getElementById("thread-name").innerHTML = `${escapeHtml(displayTitle)}${badgeHtml(chat && chat.peerUsername)}`;
-      document.getElementById("thread-sub").textContent = "tap for contact info";
+      updateThreadSubLabel(chat);
       if (unsubActiveMessages) unsubActiveMessages();
       if (unsubPeerPresence) unsubPeerPresence();
+      if (unsubTyping) unsubTyping();
       stopActiveAudio();
       renderMessageBubbles(threadId, msgsCache[threadId] || []); showScreen("thread");
       if (!db || !navigator.onLine) return;
@@ -1873,8 +1995,13 @@
       if (chat && chat.peerUserId) {
         unsubPeerPresence = onValue(ref(db, `presence/${chat.peerUserId}`), (snap) => {
           peerOnline = Boolean(snap.exists() && snap.val().online);
-          document.getElementById("thread-sub").textContent = peerOnline ? "Online · tap for contact info" : "tap for contact info";
+          updateThreadSubLabel(chat);
           renderMessageBubbles(threadId, msgsCache[threadId] || []);
+        });
+        unsubTyping = onValue(ref(db, `typing/${threadId}/${chat.peerUserId}`), (snap) => {
+          const val = snap.val();
+          peerTyping = Boolean(val && Date.now() - (val.at || 0) < 3500);
+          updateThreadSubLabel(chat);
         });
       }
       unsubActiveMessages = onValue(ref(db, `threads/${threadId}/messages`), (snap) => {
@@ -1892,7 +2019,27 @@
       });
     }
 
-    document.getElementById("back-to-chats").addEventListener("click", () => { activeChatId = null; stopActiveAudio(); if (unsubActiveMessages) unsubActiveMessages(); if (unsubPeerPresence) unsubPeerPresence(); renderChats(); showScreen("chats"); });
+    document.getElementById("back-to-chats").addEventListener("click", () => {
+      activeChatId = null; peerTyping = false; stopActiveAudio();
+      if (unsubActiveMessages) unsubActiveMessages();
+      if (unsubPeerPresence) unsubPeerPresence();
+      if (unsubTyping) unsubTyping();
+      renderChats(); showScreen("chats");
+    });
+
+    // Typing presence indicator
+    let typingTimeout = null;
+    const threadInputEl = document.getElementById("thread-input");
+    if (threadInputEl) {
+      threadInputEl.addEventListener("input", () => {
+        if (!db || !activeChatId || !session.userId || !navigator.onLine) return;
+        set(ref(db, `typing/${activeChatId}/${session.userId}`), { username: session.username, at: Date.now() }).catch(() => {});
+        clearTimeout(typingTimeout);
+        typingTimeout = setTimeout(() => {
+          set(ref(db, `typing/${activeChatId}/${session.userId}`), null).catch(() => {});
+        }, 1800);
+      });
+    }
 
     function getContactMeta(key) {
       const m = extraState.contactMeta[key] || {};
@@ -1970,6 +2117,7 @@
       const meta = getContactMeta(key);
       const msgs = getThreadMessagesForActiveChat();
       const mediaCount = msgs.filter((m) => m.imageData).length;
+      const starredCount = msgs.filter((m) => extraState.starredIds.includes(m.id)).length;
       const approxBytes = JSON.stringify(msgs).length;
 
       renderAvatarContent(document.getElementById("ci-avatar"), chat.name, chat.peerPhoto);
@@ -1977,6 +2125,7 @@
       document.getElementById("ci-name").innerHTML = `${escapeHtml(chat.name)}${badgeHtml(chat.peerUsername)}`;
       document.getElementById("ci-handle").textContent = chat.peerUsername ? `@${chat.peerUsername}` : "Group chat";
       document.getElementById("ci-media-count").textContent = String(mediaCount);
+      document.getElementById("ci-starred-count").textContent = starredCount ? String(starredCount) : "None";
       document.getElementById("ci-storage-size").textContent = `${Math.max(1, Math.round(approxBytes / 1024))} KB`;
       document.getElementById("ci-mute-val").textContent = meta.muted ? "Muted" : "On";
       document.getElementById("ci-theme-val").textContent = meta.theme;
@@ -1994,7 +2143,7 @@
     document.getElementById("ci-back-btn").addEventListener("click", () => showScreen("thread"));
     document.getElementById("ci-voice-btn").addEventListener("click", () => { showScreen("thread"); startCall("Voice"); });
     document.getElementById("ci-video-btn").addEventListener("click", () => { showScreen("thread"); startCall("Video"); });
-    document.getElementById("ci-search-btn").addEventListener("click", () => { showScreen("thread"); document.getElementById("thread-input").focus(); showToast("Scroll up in the thread to browse messages."); });
+    document.getElementById("ci-search-btn").addEventListener("click", () => { showScreen("thread"); document.getElementById("thread-input").focus(); showToast("Double-tap any message to star it ★"); });
 
     function editCurrentContactNote() {
       const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
@@ -2029,7 +2178,21 @@
     document.getElementById("ci-lock-row").addEventListener("click", () => {
       const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
       const key = chat.peerUsername || chat.id, meta = getContactMeta(key);
-      extraState.contactMeta[key] = { ...meta, locked: !meta.locked }; persistAll(); openContactInfo(); showToast(!meta.locked ? "Chat locked on this device" : "Chat unlocked");
+      if (!meta.locked) {
+        const pin = prompt("Set a 4-digit PIN to lock this chat:", extraState.chatPin || "");
+        if (pin === null) return;
+        const cleanPin = pin.trim();
+        if (!/^\d{4}$/.test(cleanPin)) { showToast("PIN must be 4 digits."); return; }
+        extraState.chatPin = cleanPin;
+        extraState.contactMeta[key] = { ...meta, locked: true };
+        persistAll(); renderChats(); openContactInfo(); showToast("Chat locked with 4-digit PIN");
+      } else {
+        const entered = prompt("Enter your 4-digit PIN to unlock:");
+        if (entered === null) return;
+        if (entered.trim() !== extraState.chatPin) { showToast("Incorrect PIN."); return; }
+        extraState.contactMeta[key] = { ...meta, locked: false };
+        persistAll(); renderChats(); openContactInfo(); showToast("Chat unlocked");
+      }
     });
     document.getElementById("ci-restrict-row").addEventListener("click", () => {
       const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
@@ -2056,7 +2219,11 @@
       const msgs = getThreadMessagesForActiveChat();
       showToast(`${msgs.length} cached message(s) in this thread.`);
     });
-    document.getElementById("ci-starred-row").addEventListener("click", () => showToast("Starred messages aren't enabled yet."));
+    document.getElementById("ci-starred-row").addEventListener("click", () => {
+      const msgs = getThreadMessagesForActiveChat().filter((m) => extraState.starredIds.includes(m.id));
+      if (!msgs.length) { showToast("Double-tap any message in the chat to star it."); return; }
+      showToast(`★ ${msgs.map((m) => m.text || "Media").slice(0, 2).join(" · ")}`);
+    });
 
     async function sendChatPayload({ text = "", imageData = null, audioData = null, durationSec = 0, type = "text", callType = null, outcome = null, label = null, targetThreadId = null }) {
       const threadId = targetThreadId || activeChatId; if (!threadId || !session.userId) return;
@@ -2071,6 +2238,9 @@
       msgsCache[threadId] = [...(msgsCache[threadId] || []), msgPayload];
       if (chat) { chat.lastMessage = previewText; chat.lastSenderId = session.userId; chat.time = timeStr; chat.updatedAt = now; }
       persistAll(); if (activeChatId === threadId) renderMessageBubbles(threadId, msgsCache[threadId]); renderChats();
+      if (navigator.vibrate) navigator.vibrate(10);
+
+      if (db && navigator.onLine) set(ref(db, `typing/${threadId}/${session.userId}`), null).catch(() => {});
 
       const queueItem = { threadId, msgId, msgPayload, peerUserId: chat ? chat.peerUserId : "", previewText };
       if (!db || !navigator.onLine) { pendingQueue.push(queueItem); persistAll(); return; }
@@ -2339,10 +2509,12 @@
         const photoBg = s.photoData ? `<img src="${s.photoData}" class="status-tile-bg-img" alt="Status photo" />` : "";
         const musicBadge = s.music && s.music.title ? `<div class="status-tile-music">🎵 ${escapeHtml(s.music.title)}</div>` : "";
         const who = (s.author || "@user").replace(/^@/, "");
+        const rx = s.reactions || {};
+        const rxText = Object.entries(rx).filter(([, v]) => v > 0).map(([k, v]) => `${k}${v > 1 ? v : ""}`).join(" ");
         return `
           <div class="status-tile" style="background:${escapeHtml(bg)};" data-status-id="${escapeHtml(s.id)}">
             ${photoBg}
-            <div class="status-tile-meta">${escapeHtml(who)} · ${escapeHtml(formatRelativeAge(s.createdAt))}</div>
+            <div class="status-tile-meta">${escapeHtml(who)} · ${escapeHtml(formatRelativeAge(s.createdAt))}${rxText ? ` · ${escapeHtml(rxText)}` : ""}</div>
             <div>
               ${musicBadge}
               <div class="status-tile-body">${escapeHtml(s.text || (s.photoData ? "📷 Photo" : ""))}</div>
