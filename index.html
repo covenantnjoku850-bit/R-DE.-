@@ -127,10 +127,7 @@
     .ride-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .ride-wordmark { font-size: 30px; line-height: 1; font-weight: 500; letter-spacing: 0.4px; margin: 0; color: var(--text); font-family: Georgia, "Times New Roman", serif; }
 
-    /* Inbuilt/hidden live sync pill */
     .sync-pill { display: none; }
-
-    /* New Year 2027 polish */
     .ny-badge {
       font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
       background: linear-gradient(135deg, rgba(242, 180, 26, 0.24), rgba(139, 92, 246, 0.28));
@@ -230,14 +227,15 @@
     .nav-center-badge { position: absolute; top: -6px; right: -2px; background: #2b213d; color: #ffffff; border: 1.5px solid var(--bg); font-size: 11px; font-weight: 800; min-width: 21px; height: 21px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 5px; }
     .nav-pill-badge { position: absolute; top: -6px; right: -13px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 10.5px; font-weight: 700; min-width: 19px; height: 19px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
 
-    .tab-big-title { font-size: 34px; font-weight: 800; padding: 24px 16px 12px; margin: 0; letter-spacing: -0.5px; }
+    .tab-big-title { font-size: 34px; font-weight: 800; padding: 24px 16px 12px; margin: 0; letter-spacing: -0.5px; flex-shrink: 0; }
 
-    /* Updates / Statuses (fixed spacing & no clipping) */
-    .updates-strip {
+    /* Updates / Statuses */
+    #status-strip.updates-strip {
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 8px 16px 18px;
+      min-height: 102px;
+      padding: 10px 16px 18px;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -286,8 +284,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .updates-section-heading { font-size: 16px; font-weight: 700; color: var(--text); padding: 0 16px 10px; margin: 0; }
-    .recent-updates-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px 110px; }
+    .updates-section-heading { font-size: 16px; font-weight: 700; color: var(--text); padding: 0 16px 10px; margin: 0; flex-shrink: 0; }
+    .recent-updates-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px 110px; flex-shrink: 0; }
     .status-tile { position: relative; height: 224px; border-radius: 22px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
     .status-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.62) 100%); pointer-events: none; }
     .status-tile > * { position: relative; z-index: 1; }
@@ -2007,13 +2005,9 @@
     function updateThreadSubLabel(chat) {
       const sub = document.getElementById("thread-sub");
       if (!sub) return;
-      if (peerTyping) {
-        sub.textContent = "typing...";
-      } else if (peerOnline) {
-        sub.textContent = "Online · tap for contact info";
-      } else {
-        sub.textContent = "tap for contact info";
-      }
+      if (peerTyping) sub.textContent = "typing...";
+      else if (peerOnline) sub.textContent = "Online · tap for contact info";
+      else sub.textContent = "tap for contact info";
     }
 
     function openThread(threadId) {
@@ -2021,12 +2015,8 @@
       if (chat && isChatLocked(chat)) {
         const entered = prompt("Enter your 4-digit chat PIN to unlock:");
         if (entered === null) return;
-        if (!extraState.chatPin || entered.trim() !== extraState.chatPin) {
-          showToast("Incorrect PIN.");
-          return;
-        }
+        if (!extraState.chatPin || entered.trim() !== extraState.chatPin) { showToast("Incorrect PIN."); return; }
       }
-
       activeChatId = threadId; peerOnline = false; peerTyping = false;
       if (chat && chat.unread > 0) { chat.unread = 0; persistAll(); renderChats(); }
       const displayTitle = chat ? chat.name : "Chat";
@@ -2043,8 +2033,7 @@
       if (chat && chat.peerUserId) {
         unsubPeerPresence = onValue(ref(db, `presence/${chat.peerUserId}`), (snap) => {
           peerOnline = Boolean(snap.exists() && snap.val().online);
-          updateThreadSubLabel(chat);
-          renderMessageBubbles(threadId, msgsCache[threadId] || []);
+          updateThreadSubLabel(chat); renderMessageBubbles(threadId, msgsCache[threadId] || []);
         });
         unsubTyping = onValue(ref(db, `typing/${threadId}/${chat.peerUserId}`), (snap) => {
           const val = snap.val();
@@ -2082,98 +2071,60 @@
         if (!db || !activeChatId || !session.userId || !navigator.onLine) return;
         set(ref(db, `typing/${activeChatId}/${session.userId}`), { username: session.username, at: Date.now() }).catch(() => {});
         clearTimeout(typingTimeout);
-        typingTimeout = setTimeout(() => {
-          set(ref(db, `typing/${activeChatId}/${session.userId}`), null).catch(() => {});
-        }, 1800);
+        typingTimeout = setTimeout(() => { set(ref(db, `typing/${activeChatId}/${session.userId}`), null).catch(() => {}); }, 1800);
       });
     }
 
     function getContactMeta(key) {
       const m = extraState.contactMeta[key] || {};
       return {
-        note: m.note || "Tap to set a status note ✨",
-        muted: Boolean(m.muted),
-        theme: m.theme || "Default",
-        savePhotos: m.savePhotos || "Default",
-        disappear: m.disappear || "Off",
-        lang: m.lang || "English (Nigeria)",
-        locked: Boolean(m.locked),
-        restricted: Boolean(m.restricted)
+        note: m.note || "Tap to set a status note ✨", muted: Boolean(m.muted), theme: m.theme || "Default",
+        savePhotos: m.savePhotos || "Default", disappear: m.disappear || "Off", lang: m.lang || "English (Nigeria)",
+        locked: Boolean(m.locked), restricted: Boolean(m.restricted)
       };
     }
 
     function getThreadMessagesForActiveChat() {
       const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId);
       const keys = [activeChatId, chat && chat.threadId, chat && chat.id].filter(Boolean);
-      for (const k of keys) {
-        if (Array.isArray(msgsCache[k]) && msgsCache[k].length) return msgsCache[k];
-      }
+      for (const k of keys) { if (Array.isArray(msgsCache[k]) && msgsCache[k].length) return msgsCache[k]; }
       return [];
     }
 
     let currentMediaTab = "media";
     function renderMediaVault(tab = "media") {
       currentMediaTab = tab;
-      document.querySelectorAll("#media-vault-modal .media-tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.mtab === tab);
-      });
-      const msgs = getThreadMessagesForActiveChat();
-      const body = document.getElementById("media-vault-body");
+      document.querySelectorAll("#media-vault-modal .media-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.mtab === tab));
+      const msgs = getThreadMessagesForActiveChat(), body = document.getElementById("media-vault-body");
       if (tab === "media") {
         const photos = msgs.filter((m) => m.imageData);
-        if (!photos.length) {
-          body.innerHTML = `<p class="modal-desc">No photos shared in this chat yet.</p>`;
-          return;
-        }
+        if (!photos.length) { body.innerHTML = `<p class="modal-desc">No photos shared in this chat yet.</p>`; return; }
         body.innerHTML = `<div class="media-grid">${photos.map((m) => `<img src="${m.imageData}" class="media-thumb" alt="Shared photo" />`).join("")}</div>`;
-        body.querySelectorAll(".media-thumb").forEach((img) => {
-          img.addEventListener("click", () => {
-            document.getElementById("media-vault-modal").classList.remove("open");
-            openImagePreview(img.src);
-          });
-        });
+        body.querySelectorAll(".media-thumb").forEach((img) => img.addEventListener("click", () => { document.getElementById("media-vault-modal").classList.remove("open"); openImagePreview(img.src); }));
       } else if (tab === "links") {
-        const urlRegex = /(https?:\/\/[^\s]+)/gi;
-        const links = [];
-        msgs.forEach((m) => {
-          const matches = String(m.text || "").match(urlRegex) || [];
-          matches.forEach((u) => links.push({ url: u, time: m.time || "" }));
-        });
-        body.innerHTML = links.length
-          ? `<div class="media-list">${links.map((l) => `<a class="media-link-card" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.url)}<div class="ci-row-sub">${escapeHtml(l.time)}</div></a>`).join("")}</div>`
-          : `<p class="modal-desc">No links shared in this chat yet.</p>`;
+        const urlRegex = /(https?:\/\/[^\s]+)/gi, links = [];
+        msgs.forEach((m) => (String(m.text || "").match(urlRegex) || []).forEach((u) => links.push({ url: u, time: m.time || "" })));
+        body.innerHTML = links.length ? `<div class="media-list">${links.map((l) => `<a class="media-link-card" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.url)}<div class="ci-row-sub">${escapeHtml(l.time)}</div></a>`).join("")}</div>` : `<p class="modal-desc">No links shared in this chat yet.</p>`;
       } else {
         const docs = msgs.filter((m) => m.audioData);
-        body.innerHTML = docs.length
-          ? `<div class="media-list">${docs.map((d) => `<div class="media-link-card">🎙️ Voice note (${escapeHtml(formatDuration(d.durationSec || 0))})<div class="ci-row-sub">${escapeHtml(d.time || "")}</div></div>`).join("")}</div>`
-          : `<p class="modal-desc">No voice notes or docs in this chat yet.</p>`;
+        body.innerHTML = docs.length ? `<div class="media-list">${docs.map((d) => `<div class="media-link-card">🎙️ Voice note (${escapeHtml(formatDuration(d.durationSec || 0))})<div class="ci-row-sub">${escapeHtml(d.time || "")}</div></div>`).join("")}</div>` : `<p class="modal-desc">No voice notes or docs in this chat yet.</p>`;
       }
     }
 
-    document.querySelectorAll("#media-vault-modal .media-tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => renderMediaVault(btn.dataset.mtab));
-    });
-    document.getElementById("close-media-vault").addEventListener("click", () => {
-      document.getElementById("media-vault-modal").classList.remove("open");
-    });
+    document.querySelectorAll("#media-vault-modal .media-tab-btn").forEach((btn) => btn.addEventListener("click", () => renderMediaVault(btn.dataset.mtab)));
+    document.getElementById("close-media-vault").addEventListener("click", () => document.getElementById("media-vault-modal").classList.remove("open"));
 
     function openContactInfo() {
-      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId);
-      if (!chat) return;
-      const key = chat.peerUsername || chat.id;
-      const meta = getContactMeta(key);
-      const msgs = getThreadMessagesForActiveChat();
-      const mediaCount = msgs.filter((m) => m.imageData).length;
-      const starredCount = msgs.filter((m) => extraState.starredIds.includes(m.id)).length;
-      const approxBytes = JSON.stringify(msgs).length;
-
+      const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId); if (!chat) return;
+      const key = chat.peerUsername || chat.id, meta = getContactMeta(key), msgs = getThreadMessagesForActiveChat();
+      const mediaCount = msgs.filter((m) => m.imageData).length, starredCount = msgs.filter((m) => extraState.starredIds.includes(m.id)).length;
       renderAvatarContent(document.getElementById("ci-avatar"), chat.name, chat.peerPhoto);
       document.getElementById("ci-note-bubble").textContent = meta.note;
       document.getElementById("ci-name").innerHTML = `${escapeHtml(chat.name)}${badgeHtml(chat.peerUsername)}`;
       document.getElementById("ci-handle").textContent = chat.peerUsername ? `@${chat.peerUsername}` : "Group chat";
       document.getElementById("ci-media-count").textContent = String(mediaCount);
       document.getElementById("ci-starred-count").textContent = starredCount ? String(starredCount) : "None";
-      document.getElementById("ci-storage-size").textContent = `${Math.max(1, Math.round(approxBytes / 1024))} KB`;
+      document.getElementById("ci-storage-size").textContent = `${Math.max(1, Math.round(JSON.stringify(msgs).length / 1024))} KB`;
       document.getElementById("ci-mute-val").textContent = meta.muted ? "Muted" : "On";
       document.getElementById("ci-theme-val").textContent = meta.theme;
       document.getElementById("ci-save-val").textContent = meta.savePhotos;
@@ -2230,8 +2181,7 @@
         if (pin === null) return;
         const cleanPin = pin.trim();
         if (!/^\d{4}$/.test(cleanPin)) { showToast("PIN must be 4 digits."); return; }
-        extraState.chatPin = cleanPin;
-        extraState.contactMeta[key] = { ...meta, locked: true };
+        extraState.chatPin = cleanPin; extraState.contactMeta[key] = { ...meta, locked: true };
         persistAll(); renderChats(); openContactInfo(); showToast("Chat locked with 4-digit PIN");
       } else {
         const entered = prompt("Enter your 4-digit PIN to unlock:");
@@ -2258,14 +2208,8 @@
       const chat = chats.find((c) => c.id === activeChatId || c.threadId === activeChatId);
       if (chat && chat.peerUsername) blockPeer(chat.peerUsername);
     });
-    document.getElementById("ci-media-row").addEventListener("click", () => {
-      renderMediaVault("media");
-      document.getElementById("media-vault-modal").classList.add("open");
-    });
-    document.getElementById("ci-storage-row").addEventListener("click", () => {
-      const msgs = getThreadMessagesForActiveChat();
-      showToast(`${msgs.length} cached message(s) in this thread.`);
-    });
+    document.getElementById("ci-media-row").addEventListener("click", () => { renderMediaVault("media"); document.getElementById("media-vault-modal").classList.add("open"); });
+    document.getElementById("ci-storage-row").addEventListener("click", () => showToast(`${getThreadMessagesForActiveChat().length} cached message(s) in this thread.`));
     document.getElementById("ci-starred-row").addEventListener("click", () => {
       const msgs = getThreadMessagesForActiveChat().filter((m) => extraState.starredIds.includes(m.id));
       if (!msgs.length) { showToast("Double-tap any message in the chat to star it."); return; }
